@@ -1,11 +1,11 @@
 %global debug_package %{nil}
 
-%global commit      b150a709afbc090191ff06a9622a45ebe847d553
-%global commits     219
-%global snapdate    20261127
+%global commit      63f6ed63e3e27d862954b0888987c2ec423fe154
+%global commits     224
+%global snapdate    20261128
 %global tag         2.1.3
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
-%global common_commit cf5a679c24e1f3e92f6247fd1e7f8c82a2e88b00
+%global common_commit 81ab27c55fece59670b2ae2473f7b3f3a55b4d61
 
 Name:               dux-files-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
