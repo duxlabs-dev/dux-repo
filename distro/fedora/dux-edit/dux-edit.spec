@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:               dux-edit
-Version:            0.1.0
+Version:            0.2.0
 Release:            1%{?dist}
 Summary:            Text and document editor for the Dux Labs desktop
 
@@ -100,5 +100,8 @@ install -Dm644 completions/dux-edit.fish \
 %{_datadir}/fish/vendor_completions.d/dux-edit.fish
 
 %changelog
+* Mon Nov 30 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.2.0-1
+- update to 0.2.0
+
 * Tue Nov 17 2026 Dux Labs <DuxLabsDev@gmail.com> - 0.1.0-1
 - Initial stable package
