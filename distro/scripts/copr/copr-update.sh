@@ -640,20 +640,21 @@ if [[ -n "$LATEST_COMMIT" ]]; then
             echo "   Commit count: $COMMIT_COUNT (fallback delta from $CURRENT_COUNT)"
         fi
 
-        sed -i "s/^%global commit\s\+.*/%global commit      $LATEST_COMMIT/" "$SPEC_FILE"
-        sed -i "s/^%global commits\s\+.*/%global commits     $COMMIT_COUNT/" "$SPEC_FILE"
-        sed -i "s/^%global snapdate\s\+.*/%global snapdate    $LATEST_SNAPDATE/" "$SPEC_FILE"
-
-        COMMON_COMMIT=$(curl -sL "https://api.github.com/repos/$UPSTREAM_REPO/contents/dux-qml-common?ref=$LATEST_COMMIT" | jq -r '.sha // empty')
-        if [[ -n "$COMMON_COMMIT" ]]; then
+        # Submodule commit must be resolved before the spec is touched (Source1 must match Source0).
+        COMMON_COMMIT=$(curl -sL ${GITHUB_TOKEN:+-H "Authorization: token $GITHUB_TOKEN"} \
+            "https://api.github.com/repos/$UPSTREAM_REPO/contents/dux-qml-common?ref=$LATEST_COMMIT" | jq -r 'select(.type == "submodule") | .sha // empty') || COMMON_COMMIT=""
+        if [[ -z "$COMMON_COMMIT" ]]; then
+            echo "   ⚠ Could not resolve dux-qml-common submodule commit for $LATEST_COMMIT; retrying next run"
+        else
+            sed -i "s/^%global commit\s\+.*/%global commit      $LATEST_COMMIT/" "$SPEC_FILE"
+            sed -i "s/^%global commits\s\+.*/%global commits     $COMMIT_COUNT/" "$SPEC_FILE"
+            sed -i "s/^%global snapdate\s\+.*/%global snapdate    $LATEST_SNAPDATE/" "$SPEC_FILE"
             sed -i "s/^%global common_commit\s\+.*/%global common_commit $COMMON_COMMIT/" "$SPEC_FILE"
             echo "   dux-qml-common pinned: ${COMMON_COMMIT:0:7}"
-        else
-            echo "   ⚠ Could not resolve dux-qml-common submodule commit for $LATEST_COMMIT"
-        fi
 
-        UPDATED=$((UPDATED + 1))
-        UPDATED_PACKAGES+=("dux-calendar-git: ${CURRENT_COMMIT:0:7} → ${LATEST_SHORT_COMMIT}")
+            UPDATED=$((UPDATED + 1))
+            UPDATED_PACKAGES+=("dux-calendar-git: ${CURRENT_COMMIT:0:7} → ${LATEST_SHORT_COMMIT}")
+        fi
     else
         if [[ -n "$REPO_COMMIT_TOTAL" && "$REPO_COMMIT_TOTAL" != "0" ]]; then
             CURRENT_COUNT=$(grep -oP '^%global commits\s+\K[0-9]+' "$SPEC_FILE" || echo "0")
@@ -800,20 +801,21 @@ if [[ -n "$LATEST_COMMIT" ]]; then
             echo "   Commit count: $COMMIT_COUNT (fallback delta from $CURRENT_COUNT)"
         fi
 
-        sed -i "s/^%global commit\s\+.*/%global commit      $LATEST_COMMIT/" "$SPEC_FILE"
-        sed -i "s/^%global commits\s\+.*/%global commits     $COMMIT_COUNT/" "$SPEC_FILE"
-        sed -i "s/^%global snapdate\s\+.*/%global snapdate    $LATEST_SNAPDATE/" "$SPEC_FILE"
-
-        COMMON_COMMIT=$(curl -sL "https://api.github.com/repos/$UPSTREAM_REPO/contents/dux-qml-common?ref=$LATEST_COMMIT" | jq -r '.sha // empty')
-        if [[ -n "$COMMON_COMMIT" ]]; then
+        # Submodule commit must be resolved before the spec is touched (Source1 must match Source0).
+        COMMON_COMMIT=$(curl -sL ${GITHUB_TOKEN:+-H "Authorization: token $GITHUB_TOKEN"} \
+            "https://api.github.com/repos/$UPSTREAM_REPO/contents/dux-qml-common?ref=$LATEST_COMMIT" | jq -r 'select(.type == "submodule") | .sha // empty') || COMMON_COMMIT=""
+        if [[ -z "$COMMON_COMMIT" ]]; then
+            echo "   ⚠ Could not resolve dux-qml-common submodule commit for $LATEST_COMMIT; retrying next run"
+        else
+            sed -i "s/^%global commit\s\+.*/%global commit      $LATEST_COMMIT/" "$SPEC_FILE"
+            sed -i "s/^%global commits\s\+.*/%global commits     $COMMIT_COUNT/" "$SPEC_FILE"
+            sed -i "s/^%global snapdate\s\+.*/%global snapdate    $LATEST_SNAPDATE/" "$SPEC_FILE"
             sed -i "s/^%global common_commit\s\+.*/%global common_commit $COMMON_COMMIT/" "$SPEC_FILE"
             echo "   dux-qml-common pinned: ${COMMON_COMMIT:0:7}"
-        else
-            echo "   ⚠ Could not resolve dux-qml-common submodule commit for $LATEST_COMMIT"
-        fi
 
-        UPDATED=$((UPDATED + 1))
-        UPDATED_PACKAGES+=("dux-files-git: ${CURRENT_COMMIT:0:7} → ${LATEST_SHORT_COMMIT}")
+            UPDATED=$((UPDATED + 1))
+            UPDATED_PACKAGES+=("dux-files-git: ${CURRENT_COMMIT:0:7} → ${LATEST_SHORT_COMMIT}")
+        fi
     else
         if [[ -n "$REPO_COMMIT_TOTAL" && "$REPO_COMMIT_TOTAL" != "0" ]]; then
             CURRENT_COUNT=$(grep -oP '^%global commits\s+\K[0-9]+' "$SPEC_FILE" || echo "0")
@@ -957,20 +959,21 @@ if [[ -n "$LATEST_COMMIT" ]]; then
             echo "   Commit count: $COMMIT_COUNT (fallback delta from $CURRENT_COUNT)"
         fi
 
-        sed -i "s/^%global commit\s\+.*/%global commit      $LATEST_COMMIT/" "$SPEC_FILE"
-        sed -i "s/^%global commits\s\+.*/%global commits     $COMMIT_COUNT/" "$SPEC_FILE"
-        sed -i "s/^%global snapdate\s\+.*/%global snapdate    $LATEST_SNAPDATE/" "$SPEC_FILE"
-
-        COMMON_COMMIT=$(curl -sL "https://api.github.com/repos/$UPSTREAM_REPO/contents/dux-qml-common?ref=$LATEST_COMMIT" | jq -r '.sha // empty')
-        if [[ -n "$COMMON_COMMIT" ]]; then
+        # Submodule commit must be resolved before the spec is touched (Source1 must match Source0).
+        COMMON_COMMIT=$(curl -sL ${GITHUB_TOKEN:+-H "Authorization: token $GITHUB_TOKEN"} \
+            "https://api.github.com/repos/$UPSTREAM_REPO/contents/dux-qml-common?ref=$LATEST_COMMIT" | jq -r 'select(.type == "submodule") | .sha // empty') || COMMON_COMMIT=""
+        if [[ -z "$COMMON_COMMIT" ]]; then
+            echo "   ⚠ Could not resolve dux-qml-common submodule commit for $LATEST_COMMIT; retrying next run"
+        else
+            sed -i "s/^%global commit\s\+.*/%global commit      $LATEST_COMMIT/" "$SPEC_FILE"
+            sed -i "s/^%global commits\s\+.*/%global commits     $COMMIT_COUNT/" "$SPEC_FILE"
+            sed -i "s/^%global snapdate\s\+.*/%global snapdate    $LATEST_SNAPDATE/" "$SPEC_FILE"
             sed -i "s/^%global common_commit\s\+.*/%global common_commit $COMMON_COMMIT/" "$SPEC_FILE"
             echo "   dux-qml-common pinned: ${COMMON_COMMIT:0:7}"
-        else
-            echo "   ⚠ Could not resolve dux-qml-common submodule commit for $LATEST_COMMIT"
-        fi
 
-        UPDATED=$((UPDATED + 1))
-        UPDATED_PACKAGES+=("dux-edit-git: ${CURRENT_COMMIT:0:7} → ${LATEST_SHORT_COMMIT}")
+            UPDATED=$((UPDATED + 1))
+            UPDATED_PACKAGES+=("dux-edit-git: ${CURRENT_COMMIT:0:7} → ${LATEST_SHORT_COMMIT}")
+        fi
     else
         if [[ -n "$REPO_COMMIT_TOTAL" && "$REPO_COMMIT_TOTAL" != "0" ]]; then
             CURRENT_COUNT=$(grep -oP '^%global commits\s+\K[0-9]+' "$SPEC_FILE" || echo "0")
@@ -1123,7 +1126,7 @@ if [[ -n "$LATEST_COMMIT" ]]; then
 
         # Submodule commit must be resolved before the spec is touched (Source1 must match Source0).
         COMMON_COMMIT=$(curl -sL ${GITHUB_TOKEN:+-H "Authorization: token $GITHUB_TOKEN"} \
-            "https://api.github.com/repos/$UPSTREAM_REPO/contents/dux-qml-common?ref=$LATEST_COMMIT" | jq -r '.sha // empty')
+            "https://api.github.com/repos/$UPSTREAM_REPO/contents/dux-qml-common?ref=$LATEST_COMMIT" | jq -r 'select(.type == "submodule") | .sha // empty') || COMMON_COMMIT=""
         if [[ -z "$COMMON_COMMIT" ]]; then
             echo "   ⚠ Could not resolve dux-qml-common submodule commit for $LATEST_COMMIT; retrying next run"
         else
