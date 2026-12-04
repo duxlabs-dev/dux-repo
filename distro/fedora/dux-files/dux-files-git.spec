@@ -5,11 +5,11 @@
 %global snapdate    20261204
 %global tag         2.1.3
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
-%global common_commit f87f159f4ab32bf4ed24a75a77e1d822834094f2
+%global common_commit 3447923f5e95a679e0eb357decb8f57260e6c31c
 
 Name:               dux-files-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            File manager for the Dux Labs desktop (git)
 
 License:            MIT
@@ -136,5 +136,8 @@ install -Dm644 completions/dfiles.fish \
 %{_datadir}/fish/vendor_completions.d/dfiles.fish
 
 %changelog
+* Fri Dec 04 2026 purian23 <purian23@gmail.com> - 2.1.3+git241.49528e62-2
+- Rebuild with the matching dux-qml-common pin
+
 * Tue Oct 20 2026 Dux Labs <DuxLabsDev@gmail.com> - 0.0.1+git64.14d39823-1
 - Initial git package (commit 14d39823)

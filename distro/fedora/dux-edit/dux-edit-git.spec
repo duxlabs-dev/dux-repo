@@ -5,11 +5,11 @@
 %global snapdate    20261204
 %global tag         0.2.3
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
-%global common_commit f87f159f4ab32bf4ed24a75a77e1d822834094f2
+%global common_commit 3447923f5e95a679e0eb357decb8f57260e6c31c
 
 Name:               dux-edit-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
-Release:            1%{?dist}
+Release:            2%{?dist}
 Summary:            Text and document editor for the Dux Labs desktop (git)
 
 License:            MIT
@@ -115,5 +115,8 @@ install -Dm644 completions/dux-edit.fish \
 %{_datadir}/fish/vendor_completions.d/dux-edit.fish
 
 %changelog
+* Fri Dec 04 2026 purian23 <purian23@gmail.com> - 0.2.3+git33.a1edf761-2
+- Rebuild with the matching dux-qml-common pin
+
 * Wed Nov 18 2026 Dux Labs <DuxLabsDev@gmail.com> - 0.1.0+git15.67ad782e-1
 - Initial git package (commit 67ad782e)

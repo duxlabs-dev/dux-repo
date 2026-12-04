@@ -5,11 +5,11 @@
 %global snapdate    20261204
 %global tag         2.1.3
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
-%global common_commit f87f159f4ab32bf4ed24a75a77e1d822834094f2
+%global common_commit 3447923f5e95a679e0eb357decb8f57260e6c31c
 
 Name:               dankcalendar-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
-Release:            2%{?dist}
+Release:            3%{?dist}
 Summary:            Calendar app for the Dux Labs desktop (git)
 
 License:            MIT
@@ -102,6 +102,9 @@ install -Dm644 completions/dcal.fish \
 %{_datadir}/fish/vendor_completions.d/dcal.fish
 
 %changelog
+* Fri Dec 04 2026 purian23 <purian23@gmail.com> - 2.1.3+git342.4a919fb9-3
+- Rebuild with the matching dux-qml-common pin
+
 * Mon Jul 13 2026 Avenge Media <AvengeMedia.US@gmail.com> - 0.2.4+git86.5be85575-2
 - Build with -tags withshell; stop installing QML (UI embedded in binary)
 * Mon Jun 15 2025 Avenge Media <AvengeMedia.US@gmail.com> - 0.1.2+git14.677116ed-1
