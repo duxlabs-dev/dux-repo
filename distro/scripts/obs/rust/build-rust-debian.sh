@@ -8,37 +8,42 @@
 #   2. Pack both into a 3.0 (quilt) orig.tar.xz
 #   3. debian/rules extracts the current-arch toolchain at OBS build time
 #
-# Debian 13 rustc is 1.85; niri 26.4 requires rustc 1.87. OBS has no network
-# during the package build, so the binaries must be in the source package.
+# Debian 13 rustc is 1.85, older than some of our Rust packages need. OBS has
+# no network during the package build, so the binaries must be in the source
+# package. Each rustNNN package pins its version with build.rust_version in
+# obs-packages.yaml, and its debian/changelog must carry the same version.
 #
 # Usage:
-#   ./build-rust-debian.sh rust187 /tmp/output
+#   ./build-rust-debian.sh rust1100 /tmp/output
 #
 # ==============================================================================
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# shellcheck source=../lib/common.sh
-source "$SCRIPT_DIR/../lib/common.sh"
+# shellcheck source=../lib/package-config.sh
+source "$SCRIPT_DIR/../lib/package-config.sh"
 
 init_common
 
 if [[ $# -lt 1 ]]; then
-    echo "Usage: $0 <rust187> [output_dir]"
+    echo "Usage: $0 <rustNNN> [output_dir]"
     exit 1
 fi
 
 PACKAGE="$1"
 OUTPUT_DIR="${2:-/tmp/rust-build}"
 
-if [[ "$PACKAGE" != "rust187" ]]; then
-    log_error "Package must be rust187"
+if [[ "$(get_build_language "$PACKAGE")" != "rust-bin" ]]; then
+    log_error "$PACKAGE is not a rust-bin toolchain package in obs-packages.yaml"
     exit 1
 fi
 
-RUST_VERSION="1.87.0"
-DEBIAN_VERSION="${RUST_VERSION}-1"
+RUST_VERSION=$(load_package_config "$PACKAGE" | yq eval '.build.rust_version // ""' -)
+if [[ -z "$RUST_VERSION" ]]; then
+    log_error "$PACKAGE has no build.rust_version in obs-packages.yaml"
+    exit 1
+fi
 # Component tarballs (rustc+cargo+std) are much smaller than the full
 # rust-VERSION-ARCH bundle, which also ships docs/clippy/rustfmt.
 RUST_COMPONENTS=(rustc cargo rust-std)
@@ -46,6 +51,12 @@ RUST_ARCHES=(x86_64 aarch64)
 
 REPO_ROOT="$(cd "$SCRIPT_DIR/../../../.." && pwd)"
 DEBIAN_SRC_DIR="$REPO_ROOT/distro/debian/${PACKAGE}"
+
+DEBIAN_VERSION=$(dpkg-parsechangelog -l "$DEBIAN_SRC_DIR/debian/changelog" -SVersion)
+if [[ "${DEBIAN_VERSION%-*}" != "$RUST_VERSION" ]]; then
+    log_error "$PACKAGE changelog version $DEBIAN_VERSION does not match rust_version $RUST_VERSION"
+    exit 1
+fi
 RUST_DL_CACHE="${RUST_CACHE_DIR:-$HOME/.cache/danklinux-${PACKAGE}}"
 
 log_info "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"

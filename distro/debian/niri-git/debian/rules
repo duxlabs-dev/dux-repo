@@ -3,13 +3,13 @@
 export CARGO_HOME = $(CURDIR)/.cargo
 NCPU := $(shell nproc)
 
-# Debian 13 rustc is 1.85; niri 26.4 needs 1.87. rust187 installs the
-# official toolchain here. Testing/Unstable keep using distro rustc.
-RUST187_BIN := /usr/lib/rust-1.87.0/bin
-ifneq ($(wildcard $(RUST187_BIN)/cargo),)
-export PATH := $(RUST187_BIN):$(PATH)
-export CARGO := $(RUST187_BIN)/cargo
-export RUSTC := $(RUST187_BIN)/rustc
+# Debian 13 rustc is 1.85; niri main needs 1.88. rust1100 installs the
+# official toolchain under /usr/lib/rust-*. Testing/Unstable keep using distro rustc.
+RUST_BIN := $(firstword $(wildcard /usr/lib/rust-1.100.*/bin))
+ifneq ($(RUST_BIN),)
+export PATH := $(RUST_BIN):$(PATH)
+export CARGO := $(RUST_BIN)/cargo
+export RUSTC := $(RUST_BIN)/rustc
 endif
 
 %:

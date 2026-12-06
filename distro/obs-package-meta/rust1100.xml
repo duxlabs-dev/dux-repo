@@ -1,0 +1,10 @@
+<package name="rust1100" project="home:duxlabs-dev:dux-repo">
+  <title>Rust 1.100 official toolchain (Debian 13)</title>
+  <description>Official Rust 1.100 binaries for OBS Debian builds. Debian 13 rustc is 1.85; the niri and xwayland-satellite -git snapshots need 1.88. openSUSE already has a new enough rustc, so this package is Debian-only.</description>
+  <build>
+    <disable repository="openSUSE_Tumbleweed"/>
+    <disable repository="openSUSE_Slowroll"/>
+    <disable repository="16.0"/>
+    <disable repository="16.1"/>
+  </build>
+</package>

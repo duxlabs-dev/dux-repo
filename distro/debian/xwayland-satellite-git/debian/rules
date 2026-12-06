@@ -2,6 +2,15 @@
 
 # Use project's .cargo/config.toml
 
+# Debian 13 rustc is 1.85; xwayland-satellite main needs 1.88. rust1100 installs
+# the official toolchain under /usr/lib/rust-*. Testing/Unstable keep using distro rustc.
+RUST_BIN := $(firstword $(wildcard /usr/lib/rust-1.100.*/bin))
+ifneq ($(RUST_BIN),)
+export PATH := $(RUST_BIN):$(PATH)
+export CARGO := $(RUST_BIN)/cargo
+export RUSTC := $(RUST_BIN)/rustc
+endif
+
 %:
 	dh $@
 

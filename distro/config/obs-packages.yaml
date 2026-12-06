@@ -50,6 +50,18 @@ packages:
       language: rust-bin
       rust_version: "1.87.0"
 
+  rust1100:
+    type: toolchain
+    owners: [duxlabs]
+    upstream:
+      repo: rust-lang/rust
+      source_type: rust_dist
+    distros:
+      - debian
+    build:
+      language: rust-bin
+      rust_version: "1.100.1"
+
   zig16:
     type: toolchain
     upstream:
@@ -727,6 +739,7 @@ groups:
     - niri  # niri stable is Debian-only; OpenSUSE uses niri-git
     - matugen-snapshot
     - rust187
+    - rust1100
 
   opensuse-only:
     - cli11

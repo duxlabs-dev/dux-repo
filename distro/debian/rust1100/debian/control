@@ -1,0 +1,18 @@
+Source: rust1100
+Section: devel
+Priority: optional
+Maintainer: Dux Labs <DuxLabsDev@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               xz-utils
+Standards-Version: 4.6.2
+Homepage: https://www.rust-lang.org/
+
+Package: rust1100
+Architecture: amd64 arm64
+Depends: ${misc:Depends}
+Description: Rust 1.100 compiler and cargo (official binaries)
+ Official Rust 1.100 toolchain repackaged for Dux Labs OBS builds.
+ Debian 13 ships rustc 1.85, older than what the niri and
+ xwayland-satellite -git snapshots need. This package installs rustc and
+ cargo under /usr/lib/rust-<version>/ so packages can use them without
+ replacing the distro toolchain.

@@ -1,0 +1,7 @@
+rust1100 (1.100.1-1) unstable; urgency=medium
+
+  * Official Rust 1.100.1 binaries for Debian 13 OBS builds
+  * niri-git and xwayland-satellite-git need rustc >= 1.88; Debian 13 has 1.85
+  * Installs to /usr/lib/rust-1.100.1 without replacing distro rustc
+
+ -- Dux Labs <DuxLabsDev@gmail.com>  Sun, 06 Dec 2026 00:00:00 -0500

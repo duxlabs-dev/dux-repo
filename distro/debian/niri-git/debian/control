@@ -3,8 +3,8 @@ Section: x11
 Priority: optional
 Maintainer: Avenge Media <AvengeMedia.US@gmail.com>
 Build-Depends: debhelper-compat (= 13),
-               rustc (>= 1.87) | rust187,
-               cargo (>= 1.87) | rust187,
+               rustc (>= 1.88) | rust1100,
+               cargo (>= 1.88) | rust1100,
                pkg-config,
                libudev-dev,
                libwayland-dev,
