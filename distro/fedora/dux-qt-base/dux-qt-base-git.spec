@@ -1,14 +1,14 @@
 # dux-qt-base git snapshots (Fedora/Copr). Conflicts with stable dux-qt-base. The Obsoletes below are temporary, to move users off stable onto this package (the -git packages require it); drop them before any stable package requires dux-qt-base.
 # %%global commit/commits/snapdate/tag are rewritten by copr-update.sh; tag is one patch above the latest stable release.
 
-%global commit      f6514dfab2bdeb4d71e53f70431af3f55288e9de
-%global commits     983
-%global snapdate    20261130
-%global tag         0.4.76
+%global commit      fd3f447a053e46a7ba52ac662e4f997c6ffe579f
+%global commits     986
+%global snapdate    20261206
+%global tag         0.4.77
 
 Name:           dux-qt-base-git
 Version:        %{tag}^%{commits}.git%(c=%{commit}; echo ${c:0:7})
-Release:        2%{?dist}
+Release:        1%{?dist}
 Summary:        Quickshell QML runtime as a shared library with a C entry point (git)
 
 License:        LGPL-3.0-only
@@ -100,6 +100,9 @@ use `#cgo pkg-config: dux-qt-base`.
 %{_libdir}/pkgconfig/dux-qt-base.pc
 
 %changelog
+* Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.77^986.gitfd3f447-1
+- update to 0.4.77^986.gitfd3f447
+
 * Sat Dec 05 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.76^983.gitf6514df-2
 - rebuild for qt6-qtbase-6.12.0-2.fc46 (rawhide)
 

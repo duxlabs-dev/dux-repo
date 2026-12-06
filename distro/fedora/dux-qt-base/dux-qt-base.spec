@@ -1,6 +1,6 @@
 Name:           dux-qt-base
-Version:        0.4.75
-Release:        2%{?dist}
+Version:        0.4.76
+Release:        1%{?dist}
 Summary:        Quickshell QML runtime as a shared library with a C entry point
 
 License:        LGPL-3.0-only
@@ -88,6 +88,9 @@ use `#cgo pkg-config: dux-qt-base`.
 %{_libdir}/pkgconfig/dux-qt-base.pc
 
 %changelog
+* Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.76-1
+- update to 0.4.76
+
 * Sat Dec 05 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.75-2
 - rebuild for qt6-qtbase-6.12.0-2.fc46 (rawhide)
 
