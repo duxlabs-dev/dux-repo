@@ -3,7 +3,7 @@
 # Icon theme generator for the Dux Labs desktop: a standard-library Python
 # script that DMS runs to rebuild the theme from the current Material colors.
 pkgname=dux-icons
-version=0.2.0
+version=0.3.0
 revision=1
 build_style=gnu-makefile
 make_install_args="PREFIX=/usr"
@@ -15,7 +15,7 @@ license="MIT, Apache-2.0"
 homepage="https://github.com/duxlabs-dev/dux-icons"
 changelog="https://github.com/duxlabs-dev/dux-icons/releases"
 distfiles="https://github.com/duxlabs-dev/dux-icons/archive/v${version}/dux-icons-${version}.tar.gz"
-checksum=c7c1ab7e3e3677dbd12835e97928e317a36c59553ad4ce364a242ee66e6a9f13
+checksum=b71b5ec0d4b0fa430291e951dbb2b386ffc89f37916f52065463671581c5b6a0
 wrksrc="dux-icons-${version}"
 
 do_build() {
