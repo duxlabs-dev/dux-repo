@@ -5,7 +5,7 @@
 
 Name:               quickshell
 Version:            %{tag}
-Release:            6%{?dist}
+Release:            7%{?dist}
 Summary:            Flexible QtQuick based desktop shell toolkit
 
 License:            LGPL-3.0-only AND GPL-3.0-only
@@ -97,6 +97,11 @@ Wayland and X11.
 %{_libdir}/qt6/qml/Quickshell
 
 %changelog
+* Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.2-7
+- rebuild for qt6-qtbase-6.12.1-1.fc46 (rawhide),
+  qt6-qtdeclarative-6.12.1-1.fc46 (rawhide), qt6-qtwayland-6.12.1-1.fc46
+  (rawhide)
+
 * Sat Dec 05 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.2-6
 - rebuild for qt6-qtbase-6.12.0-2.fc46 (rawhide)
 
