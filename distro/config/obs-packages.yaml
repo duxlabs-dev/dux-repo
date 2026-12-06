@@ -197,7 +197,8 @@ packages:
       - debian
       - opensuse
     build:
-      language: python
+      # Zero-dependency Go module: nothing to vendor, distro Go meets go.mod
+      language: go
     tarball:
       directory_name: "dux-icons-{version}"
       compression: gz

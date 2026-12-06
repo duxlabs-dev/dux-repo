@@ -1,5 +1,7 @@
+%global debug_package %{nil}
+
 Name:           dux-icons
-Version:        0.1.3
+Version:        0.3.0
 Release:        1%{?dist}
 Summary:        Icon theme generator that follows your Material colors
 
@@ -8,12 +10,9 @@ License:        MIT AND Apache-2.0
 URL:            https://github.com/duxlabs-dev/dux-icons
 Source0:        dux-icons-%{version}.tar.gz
 
-BuildArch:      noarch
-
+BuildRequires:  go >= 1.23
 BuildRequires:  make
-BuildRequires:  python3-base
 
-Requires:       python3-base
 # Fallback theme for names Dux Icons does not draw; branding packages must not be hard-required
 Recommends:     hicolor-icon-theme
 
@@ -27,21 +26,27 @@ wallpaper or theme change; elsewhere run dux-icons with the colors to use.
 %setup -q -n dux-icons-%{version}
 
 %build
-# Nothing to build: the generator is a standard-library Python script
+export GOTOOLCHAIN=local
+export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/dux-icons ./cmd/dux-icons
 
 %install
-%make_install PREFIX=%{_prefix}
-sed -i '1s|^#!/usr/bin/env python3|#!/usr/bin/python3|' %{buildroot}%{_datadir}/dux-icons/scripts/build.py
+install -Dm755 bin/dux-icons %{buildroot}%{_bindir}/dux-icons
 
 %check
-python3 -m unittest
+export GOTOOLCHAIN=local
+export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+CGO_ENABLED=0 make test
 
 %files
 %license LICENSE NOTICE
 %doc README.md
 %{_bindir}/dux-icons
-%{_datadir}/dux-icons
 
 %changelog
+* Sat Dec 05 2026 Dux Labs <DuxLabsDev@gmail.com> - 0.3.0-1
+- update to 0.3.0
+- Build the Go rewrite: arch-specific single binary, no Python runtime
+
 * Fri Nov 20 2026 Dux Labs <DuxLabsDev@gmail.com> - 0.1.3-1
 - Initial stable package

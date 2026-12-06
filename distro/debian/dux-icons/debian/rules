@@ -1,21 +1,26 @@
 #!/usr/bin/make -f
 
+export GOCACHE = $(CURDIR)/.cache/go-build
+export GOPATH = $(CURDIR)/.go
+export HOME = $(CURDIR)
+export GOTOOLCHAIN = local
+export GOFLAGS = -buildmode=pie -trimpath -mod=readonly -modcacherw
+export CGO_ENABLED = 0
+
 %:
 	dh $@
 
 override_dh_auto_build:
-	# Nothing to build: the generator is a standard-library Python script
+	go build -ldflags="-s -w" -o bin/dux-icons ./cmd/dux-icons
 
 override_dh_auto_install:
-	$(MAKE) install PREFIX=/usr DESTDIR=$(CURDIR)/debian/dux-icons
-	sed -i '1s|^#!/usr/bin/env python3|#!/usr/bin/python3|' \
-		debian/dux-icons/usr/share/dux-icons/scripts/build.py
+	install -Dm755 bin/dux-icons debian/dux-icons/usr/bin/dux-icons
 
 override_dh_auto_test:
 ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
-	python3 -m unittest
+	$(MAKE) test
 endif
 
 override_dh_auto_clean:
-	find . -name __pycache__ -prune -exec rm -rf {} +
+	rm -rf bin .cache .go
 	dh_auto_clean

@@ -1,3 +1,5 @@
+%global debug_package %{nil}
+
 Name:               dux-icons
 Version:            0.3.0
 Release:            1%{?dist}
@@ -8,12 +10,9 @@ License:            MIT AND Apache-2.0
 URL:                https://github.com/duxlabs-dev/dux-icons
 Source0:            %{url}/archive/v%{version}/dux-icons-%{version}.tar.gz
 
-BuildArch:          noarch
-
+BuildRequires:      golang >= 1.23
 BuildRequires:      make
-BuildRequires:      python3
 
-Requires:           python3
 Requires:           hicolor-icon-theme
 
 %description
@@ -26,24 +25,27 @@ wallpaper or theme change; elsewhere run dux-icons with the colors to use.
 %autosetup -n dux-icons-%{version} -p1
 
 %build
-# Nothing to build: the generator is a standard-library Python script
+export GOTOOLCHAIN=auto
+export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+CGO_ENABLED=0 go build -ldflags="-s -w" -o bin/dux-icons ./cmd/dux-icons
 
 %install
-%make_install PREFIX=%{_prefix}
-sed -i '1s|^#!/usr/bin/env python3|#!%{python3}|' %{buildroot}%{_datadir}/dux-icons/scripts/build.py
+install -Dm755 bin/dux-icons %{buildroot}%{_bindir}/dux-icons
 
 %check
-%{python3} -m unittest
+export GOTOOLCHAIN=auto
+export GOFLAGS="-buildmode=pie -trimpath -mod=readonly -modcacherw"
+CGO_ENABLED=0 make test
 
 %files
 %license LICENSE NOTICE
 %doc README.md
 %{_bindir}/dux-icons
-%{_datadir}/dux-icons
 
 %changelog
-* Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.0-1
+* Sat Dec 05 2026 Dux Labs <DuxLabsDev@gmail.com> - 0.3.0-1
 - update to 0.3.0
+- Build the Go rewrite: arch-specific single binary, no Python runtime
 
 * Sun Nov 22 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.2.0-1
 - update to 0.2.0

@@ -1118,11 +1118,35 @@ case "$PACKAGE_KIND" in
     dux-icons)
         info "Downloading dux-icons source..."
         VERSION=$(dpkg-parsechangelog -S Version | sed 's/-[^-]*$//' | sed 's/ppa[0-9]*$//')
-        if [ ! -f "scripts/build.py" ]; then
+        if [ ! -f "go.mod" ]; then
             wget -O dux-icons-download.tar.gz "https://github.com/duxlabs-dev/dux-icons/archive/refs/tags/v${VERSION}.tar.gz"
             tar -xzf dux-icons-download.tar.gz --strip-components=1
             rm dux-icons-download.tar.gz
             success "dux-icons source extracted"
+        fi
+
+        # Launchpad builders are offline and a series' golang-go may be older than go.mod
+        # (Noble ships 1.22): bundle the toolchain debian/rules puts first on PATH.
+        if [ ! -d ".go-toolchain/amd64/go" ] || [ ! -d ".go-toolchain/arm64/go" ]; then
+            GO_VER=$(go_toolchain_version "go.mod" || true)
+            if [ -z "$GO_VER" ]; then
+                error "Could not resolve a Go toolchain release from go.mod"
+                exit 1
+            fi
+            info "Bundling Go ${GO_VER} toolchain for offline Launchpad builds..."
+            rm -rf .go-toolchain
+            mkdir -p .go-toolchain
+            for arch in amd64 arm64; do
+                GO_TGZ="go${GO_VER}.linux-${arch}.tar.gz"
+                if ! curl -fsSL -o ".go-toolchain/${GO_TGZ}" "https://go.dev/dl/${GO_TGZ}"; then
+                    error "Failed to download https://go.dev/dl/${GO_TGZ}"
+                    exit 1
+                fi
+                mkdir -p ".go-toolchain/${arch}"
+                tar -C ".go-toolchain/${arch}" -xzf ".go-toolchain/${GO_TGZ}"
+                rm -f ".go-toolchain/${GO_TGZ}"
+            done
+            success "Go toolchain bundled"
         fi
         ;;
     cpptrace)

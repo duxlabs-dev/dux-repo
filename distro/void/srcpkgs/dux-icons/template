@@ -1,14 +1,16 @@
 # Template file for 'dux-icons'
 #
-# Icon theme generator for the Dux Labs desktop: a standard-library Python
-# script that DMS runs to rebuild the theme from the current Material colors.
+# Icon theme generator for the Dux Labs desktop: a single Go binary with its
+# art embedded, which DMS runs to rebuild the theme from the current Material colors.
 pkgname=dux-icons
 version=0.3.0
 revision=1
-build_style=gnu-makefile
-make_install_args="PREFIX=/usr"
-checkdepends="python3"
-depends="python3 hicolor-icon-theme"
+build_style=go
+go_import_path="github.com/duxlabs-dev/dux-icons"
+go_package="${go_import_path}/cmd/dux-icons"
+# Same package set as 'make test'
+make_check_target=". ./internal/... ./cmd/..."
+depends="hicolor-icon-theme"
 short_desc="Icon theme generator that follows your Material colors"
 maintainer="Dux Labs <DuxLabsDev@gmail.com>"
 license="MIT, Apache-2.0"
@@ -18,18 +20,7 @@ distfiles="https://github.com/duxlabs-dev/dux-icons/archive/v${version}/dux-icon
 checksum=b71b5ec0d4b0fa430291e951dbb2b386ffc89f37916f52065463671581c5b6a0
 wrksrc="dux-icons-${version}"
 
-do_build() {
-	# Nothing to build: the generator is a standard-library Python script
-	:
-}
-
-do_check() {
-	python3 -m unittest
-}
-
 post_install() {
-	vsed -i '1s|^#!/usr/bin/env python3|#!/usr/bin/python3|' \
-		"${DESTDIR}/usr/share/dux-icons/scripts/build.py"
 	vlicense LICENSE
 	vlicense NOTICE
 }
