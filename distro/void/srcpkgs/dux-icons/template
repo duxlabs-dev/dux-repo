@@ -3,7 +3,7 @@
 # Icon theme generator for the Dux Labs desktop: a single Go binary with its
 # art embedded, which DMS runs to rebuild the theme from the current Material colors.
 pkgname=dux-icons
-version=0.3.0
+version=0.3.1
 revision=1
 build_style=go
 go_import_path="github.com/duxlabs-dev/dux-icons"
@@ -17,7 +17,7 @@ license="MIT, Apache-2.0"
 homepage="https://github.com/duxlabs-dev/dux-icons"
 changelog="https://github.com/duxlabs-dev/dux-icons/releases"
 distfiles="https://github.com/duxlabs-dev/dux-icons/archive/v${version}/dux-icons-${version}.tar.gz"
-checksum=b71b5ec0d4b0fa430291e951dbb2b386ffc89f37916f52065463671581c5b6a0
+checksum=a16f5a18221691a5e77dbd786125eae76e55ee072fd0bace73e0f1174e947aa6
 wrksrc="dux-icons-${version}"
 
 post_install() {
