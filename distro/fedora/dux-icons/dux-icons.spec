@@ -1,5 +1,5 @@
 Name:               dux-icons
-Version:            0.2.0
+Version:            0.3.0
 Release:            1%{?dist}
 Summary:            Icon theme generator that follows your Material colors
 
@@ -42,6 +42,9 @@ sed -i '1s|^#!/usr/bin/env python3|#!%{python3}|' %{buildroot}%{_datadir}/dux-ic
 %{_datadir}/dux-icons
 
 %changelog
+* Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.0-1
+- update to 0.3.0
+
 * Sun Nov 22 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.2.0-1
 - update to 0.2.0
 
