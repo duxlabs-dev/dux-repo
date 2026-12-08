@@ -12,6 +12,7 @@ Source0:        dux-edit.tar.gz
 BuildRequires:  make
 
 Requires:       (libdux-qt-base0-git or libdux-qt-base0)
+Recommends:     libdux-qt-base0-git
 Requires:       libQt6Quick6
 Recommends:     polkit
 Recommends:     hunspell

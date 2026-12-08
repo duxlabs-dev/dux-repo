@@ -1,4 +1,4 @@
-# dux-qt-base git snapshots (Fedora/Copr). Conflicts with stable dux-qt-base and provides its name, so packages that require dux-qt-base accept either one.
+# dux-qt-base git snapshots (Fedora/Copr). Conflicts with stable dux-qt-base; packages that need the runtime accept either one.
 # %%global commit/commits/snapdate/tag are rewritten by copr-update.sh; tag is one patch above the latest stable release.
 
 %global commit      937fcdbe00495707e23eb9e060c88aaaabcd538e
@@ -8,7 +8,7 @@
 
 Name:           dux-qt-base-git
 Version:        %{tag}^%{commits}.git%(c=%{commit}; echo ${c:0:7})
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Quickshell QML runtime as a shared library with a C entry point (git)
 
 License:        LGPL-3.0-only
@@ -50,7 +50,6 @@ BuildRequires:  wayland-devel
 Requires:       qt6-qtwayland%{?_isa}
 Recommends:     qt6-qtsvg%{?_isa}
 
-Provides:       dux-qt-base = %{version}-%{release}
 Conflicts:      dux-qt-base
 
 %description
@@ -62,7 +61,6 @@ embed it. QML modules are compiled into the library.
 Summary:        Development files for %{name}
 Requires:       %{name}%{?_isa} = %{version}-%{release}
 Requires:       pkgconfig
-Provides:       dux-qt-base-devel = %{version}-%{release}
 Conflicts:      dux-qt-base-devel
 
 %description    devel

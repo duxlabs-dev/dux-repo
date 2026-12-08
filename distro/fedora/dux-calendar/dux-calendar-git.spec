@@ -9,7 +9,7 @@
 
 Name:               dux-calendar-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
-Release:            4%{?dist}
+Release:            5%{?dist}
 Summary:            Calendar app for the Dux Labs desktop (git)
 
 License:            MIT
@@ -22,6 +22,7 @@ BuildRequires:      git-core
 BuildRequires:      systemd-rpm-macros
 
 Requires:          (dux-qt-base-git or dux-qt-base)
+Recommends:        dux-qt-base-git
 Requires:          libsecret
 Requires:          qt6-qtdeclarative
 

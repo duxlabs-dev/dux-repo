@@ -15,7 +15,7 @@
 Name:           dux-greeter-git
 Epoch:          2
 Version:        %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        %{pkg_summary}
 
 License:        MIT
@@ -31,6 +31,7 @@ BuildRequires:  systemd-rpm-macros
 Requires:       greetd
 Requires(post): greetd
 Requires:       (dux-qt-base-git or dux-qt-base)
+Recommends:     dux-qt-base-git
 Requires:       policycoreutils-python-utils
 Requires(pre):  shadow-utils
 Requires(post): shadow-utils

@@ -12,6 +12,7 @@ Source1:        https://github.com/duxlabs-dev/dux-edit/releases/download/v%{ver
 Source2:        https://github.com/duxlabs-dev/dux-edit/releases/download/v%{version}/dux-edit-linux-arm64.gz
 
 Requires:       (libdux-qt-base0 >= 0.4.3 or libdux-qt-base0-git >= 0.4.3)
+Recommends:     libdux-qt-base0
 Requires:       libQt6Quick6
 Recommends:     polkit
 Recommends:     hunspell

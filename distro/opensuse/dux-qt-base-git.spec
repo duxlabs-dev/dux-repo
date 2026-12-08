@@ -57,7 +57,6 @@ embed it. QML modules are compiled into the library.
 Summary:        Quickshell QML runtime shared library (git)
 Requires:       qt6-wayland
 Recommends:     qt6-svg-imports
-Provides:       libdux-qt-base%{sover} = %{version}-%{release}
 Conflicts:      libdux-qt-base%{sover}
 
 %description -n %{libname}
@@ -69,7 +68,6 @@ embed it. QML modules are compiled into the library.
 Summary:        Development files for %{name}
 Requires:       %{libname} = %{version}-%{release}
 Requires:       pkgconfig
-Provides:       dux-qt-base-devel = %{version}-%{release}
 Conflicts:      dux-qt-base-devel
 
 %description    devel

@@ -9,7 +9,7 @@
 
 Name:               dux-edit-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
-Release:            2%{?dist}
+Release:            3%{?dist}
 Summary:            Text and document editor for the Dux Labs desktop (git)
 
 License:            MIT
@@ -22,6 +22,7 @@ BuildRequires:      git-core
 BuildRequires:      make
 
 Requires:          (dux-qt-base-git or dux-qt-base)
+Recommends:        dux-qt-base-git
 Requires:          qt6-qtdeclarative
 Recommends:        polkit
 Recommends:        hunspell
