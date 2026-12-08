@@ -42,7 +42,7 @@ Multi-Arch: same
 Depends: ${shlibs:Depends},
          ${misc:Depends},
          qt6-wayland
-Recommends: libqt6svg6
+Recommends: qt6-svg-plugins
 Description: Quickshell QML runtime as a shared library (git)
  libdux-qt-base is the quickshell QML runtime built as a shared library with
  a C entry point. dqb_main() runs the quickshell command line inside the
