@@ -11,7 +11,7 @@ Vcs-Git: https://github.com/duxlabs-dev/dux-edit.git
 Package: dux-edit-git
 Architecture: any
 Depends: ${misc:Depends},
-         libdux-qt-base0-git,
+         libdux-qt-base0-git | libdux-qt-base0,
          libqt6quick6
 Recommends: polkitd,
             pkexec,

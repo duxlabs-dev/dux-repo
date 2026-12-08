@@ -11,7 +11,7 @@ Vcs-Git: https://github.com/duxlabs-dev/dux-edit.git
 Package: dux-edit
 Architecture: amd64 arm64
 Depends: ${misc:Depends},
-         libdux-qt-base0 (>= 0.4.3),
+         libdux-qt-base0 (>= 0.4.3) | libdux-qt-base0-git (>= 0.4.3),
          libqt6quick6
 Recommends: polkitd,
             pkexec,

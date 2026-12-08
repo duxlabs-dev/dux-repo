@@ -13,7 +13,7 @@ Source0:            %{url}/releases/download/v%{version}/dux-edit-%{version}.tar
 BuildRequires:      golang
 BuildRequires:      make
 
-Requires:          dux-qt-base >= 0.4.3
+Requires:          (dux-qt-base >= 0.4.3 or dux-qt-base-git >= 0.4.3)
 Requires:          qt6-qtdeclarative
 Recommends:        polkit
 Recommends:        hunspell
