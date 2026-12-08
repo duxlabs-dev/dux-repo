@@ -1,4 +1,4 @@
-# dux-qt-base git snapshots (openSUSE/OBS). Conflicts with stable dux-qt-base and provides its name, so packages that require dux-qt-base accept either one.
+# dux-qt-base git snapshots (openSUSE/OBS). Conflicts with stable libdux-qt-base0; packages that need the runtime accept either one.
 # Source tarball and Version are prepared by obs-build-opensuse.sh.
 
 %global sover 0
