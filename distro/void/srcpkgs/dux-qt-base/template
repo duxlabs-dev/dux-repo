@@ -1,6 +1,6 @@
 # Template file for 'dux-qt-base'
 pkgname=dux-qt-base
-version=0.4.77
+version=0.4.78
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=RelWithDebInfo
@@ -21,7 +21,7 @@ license="LGPL-3.0-only"
 homepage="https://github.com/duxlabs-dev/dux-qt-base"
 changelog="https://github.com/duxlabs-dev/dux-qt-base/releases"
 distfiles="https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v${version}.tar.gz"
-checksum=40c326ce9808c132bd5de5ded7b8f725cea5bc5b08d5ba03b31d003d10502189
+checksum=96fc5872f50a83d1f8ff2da1fae5cf3c5afce223541628c17bcac68c846d7f78
 
 post_install() {
 	vlicense LICENSE
