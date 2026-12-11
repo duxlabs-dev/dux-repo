@@ -1,9 +1,9 @@
 # dux-qt-base git snapshots (Fedora/Copr). Conflicts with stable dux-qt-base; packages that need the runtime accept either one.
 # %%global commit/commits/snapdate/tag are rewritten by copr-update.sh; tag is one patch above the latest stable release.
 
-%global commit      17eca704a80476826200766a295b3bc5e8b8288e
-%global commits     993
-%global snapdate    20261210
+%global commit      d02219b47e1eee7ef571329c68622d0b258ca7b4
+%global commits     994
+%global snapdate    20261211
 %global tag         0.4.78
 
 Name:           dux-qt-base-git
@@ -96,6 +96,9 @@ use `#cgo pkg-config: dux-qt-base`.
 %{_libdir}/pkgconfig/dux-qt-base.pc
 
 %changelog
+* Fri Dec 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^994.gitd02219b-1
+- update to 0.4.78^994.gitd02219b
+
 * Fri Dec 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^993.git17eca70-1
 - update to 0.4.78^993.git17eca70
 
