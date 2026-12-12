@@ -3,7 +3,7 @@
 %global commit      6bae4e9c9a4187e88f526696bd0aaa50c2f9ee92
 %global commits     52
 %global snapdate    20261212
-%global tag         0.2.3
+%global tag         0.2.4
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
 %global common_commit c2bc2df44ca1fc2b8247b40fbefc4b5e1393ea86
 
