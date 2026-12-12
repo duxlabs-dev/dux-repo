@@ -5,14 +5,14 @@
     "qt6-qtwayland": "6.10.3-1.fc43"
   },
   "44": {
-    "qt6-qtbase": "6.11.2-4.fc44",
-    "qt6-qtdeclarative": "6.11.2-3.fc44",
-    "qt6-qtwayland": "6.11.2-1.fc44"
+    "qt6-qtbase": "6.11.3-1.fc44",
+    "qt6-qtdeclarative": "6.11.3-1.fc44",
+    "qt6-qtwayland": "6.11.3-1.fc44"
   },
   "45": {
-    "qt6-qtbase": "6.11.2-4.fc45",
-    "qt6-qtdeclarative": "6.11.2-3.fc45",
-    "qt6-qtwayland": "6.11.2-1.fc45"
+    "qt6-qtbase": "6.12.1-1.fc45",
+    "qt6-qtdeclarative": "6.12.1-1.fc45",
+    "qt6-qtwayland": "6.12.1-1.fc45"
   },
   "rawhide": {
     "qt6-qtbase": "6.12.1-1.fc46",

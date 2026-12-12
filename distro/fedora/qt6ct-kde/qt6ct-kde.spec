@@ -2,7 +2,7 @@
 
 Name:           qt6ct-kde
 Version:        0.11
-Release:        24%{?dist}
+Release:        25%{?dist}
 Summary:        Qt 6 Configuration Utility patched for KDE applications
 
 License:        BSD-2-Clause
@@ -58,6 +58,11 @@ behavior with KDE applications.
 # KDE theming: KDE color schemes, icon engine, kdeglobals, QQC2 desktop style
 # KDE theming: single patch for qt6ct 0.11 (from opencode MR !9, adjusted for 0.11)
 %changelog
+* Sat Dec 12 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.11-25
+- rebuild for qt6-qtbase-6.11.3-1.fc44 (f44), qt6-qtdeclarative-6.11.3-1.fc44
+  (f44), qt6-qtwayland-6.11.3-1.fc44 (f44), qt6-qtbase-6.12.1-1.fc45 (f45),
+  qt6-qtdeclarative-6.12.1-1.fc45 (f45), qt6-qtwayland-6.12.1-1.fc45 (f45)
+
 * Wed Dec 09 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.11-24
 - rebuild for qt6-qtbase-6.11.2-4.fc45 (f45)
 

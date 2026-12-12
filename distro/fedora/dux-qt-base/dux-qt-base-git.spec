@@ -8,7 +8,7 @@
 
 Name:           dux-qt-base-git
 Version:        %{tag}^%{commits}.git%(c=%{commit}; echo ${c:0:7})
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Quickshell QML runtime as a shared library with a C entry point (git)
 
 License:        LGPL-3.0-only
@@ -96,6 +96,11 @@ use `#cgo pkg-config: dux-qt-base`.
 %{_libdir}/pkgconfig/dux-qt-base.pc
 
 %changelog
+* Sat Dec 12 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.80^999.gitd62b1ad-2
+- rebuild for qt6-qtbase-6.11.3-1.fc44 (f44), qt6-qtdeclarative-6.11.3-1.fc44
+  (f44), qt6-qtwayland-6.11.3-1.fc44 (f44), qt6-qtbase-6.12.1-1.fc45 (f45),
+  qt6-qtdeclarative-6.12.1-1.fc45 (f45), qt6-qtwayland-6.12.1-1.fc45 (f45)
+
 * Fri Dec 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.80^999.gitd62b1ad-1
 - update to 0.4.80^999.gitd62b1ad
 
