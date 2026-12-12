@@ -3,7 +3,7 @@
 # Standalone Dux Labs text editor; installs the 'dux-edit' binary (and the
 # 'dedit' alias) with the Quickshell UI embedded (-tags withshell).
 pkgname=dux-edit
-version=0.2.2
+version=0.2.3
 revision=1
 build_style=go
 build_wrksrc="core"
@@ -18,7 +18,7 @@ homepage="https://github.com/duxlabs-dev/dux-edit"
 changelog="https://github.com/duxlabs-dev/dux-edit/releases"
 # Release tarball ships the dux-qml-common submodule and vendored Go modules
 distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dux-edit-${version}.tar.gz"
-checksum=f965a886ae7f0b9ff553d77ef6782e07e32db352b527619ad1a0350a93862348
+checksum=eb8b9fbec4f62632bfda25a2a7da1e8b4980db635585c8180c74c3d3d938a3d2
 wrksrc="dux-edit-${version}"
 
 depends="dux-qt-base>=0.4.3 qt6-declarative"
