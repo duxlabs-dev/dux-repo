@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:               dux-icons
-Version:            0.3.2
+Version:            0.4.0
 Release:            1%{?dist}
 Summary:            Icon theme generator that follows your Material colors
 
@@ -43,6 +43,9 @@ CGO_ENABLED=0 make test
 %{_bindir}/dux-icons
 
 %changelog
+* Mon Dec 14 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.0-1
+- update to 0.4.0
+
 * Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.2-1
 - update to 0.3.2
 
