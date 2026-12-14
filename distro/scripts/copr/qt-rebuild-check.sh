@@ -13,6 +13,8 @@ QT_REBUILD_SPECS="${QT_REBUILD_SPECS:-distro/fedora/quickshell/quickshell.spec d
 QT_BASELINE="${QT_BASELINE:-distro/fedora/qt6-baseline.json}"
 DNF="${DNF:-dnf5}"
 GITHUB_OUTPUT="${GITHUB_OUTPUT:-/dev/null}"
+# NVRs a fedora-qt-update dispatch announced; only used to explain mirror lag
+QT_EXPECTED_BUILDS="${QT_EXPECTED_BUILDS:-}"
 
 read -ra PACKAGES <<<"$QT_WATCH_PACKAGES"
 read -ra SPECS <<<"$QT_REBUILD_SPECS"
@@ -49,6 +51,19 @@ query_qt() {
     local rv="$1"
     "$DNF" repoquery -q --releasever="$rv" --repo=fedora,updates --refresh \
         --arch=x86_64 --latest-limit=1 --qf '%{name} %{evr}\n' "${PACKAGES[@]}"
+}
+
+# EVR the dispatch announced for this package in the same dist (fc45 etc.) as the repo EVR
+expected_evr() {
+    local pkg="$1" repo_evr="$2" nvr evr
+    for nvr in $QT_EXPECTED_BUILDS; do
+        [[ "${nvr%-*-*}" == "$pkg" ]] || continue
+        evr="${nvr#"$pkg"-}"
+        if [[ "${evr##*.}" == "${repo_evr##*.}" ]]; then
+            echo "$evr"
+            return
+        fi
+    done
 }
 
 label() {
@@ -98,6 +113,10 @@ for rv in $RELEASEVERS; do
         if [[ -z "$evr" ]]; then
             echo "::error::$pkg not found in $tag repos" >&2
             exit 1
+        fi
+        want=$(expected_evr "$pkg" "$evr")
+        if [[ -n "$want" ]] && newer_than "$want" "$evr"; then
+            echo "::warning::$tag $pkg: mirrors still serve $evr, dispatch announced $want; the watcher dispatches again later"
         fi
         old=$(jq -r --arg rv "$rv" --arg p "$pkg" '.[$rv][$p] // empty' <<<"$BASELINE")
         if [[ -z "$old" ]]; then

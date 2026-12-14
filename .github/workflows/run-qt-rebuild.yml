@@ -49,6 +49,8 @@ jobs:
 
       - name: Check Fedora qt6 versions
         id: check
+        env:
+          QT_EXPECTED_BUILDS: ${{ github.event_name == 'repository_dispatch' && join(github.event.client_payload.builds, ' ') || '' }}
         run: |
           chmod +x distro/scripts/copr/qt-rebuild-check.sh
           distro/scripts/copr/qt-rebuild-check.sh
