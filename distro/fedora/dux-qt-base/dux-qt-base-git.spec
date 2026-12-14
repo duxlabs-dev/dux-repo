@@ -30,6 +30,9 @@ BuildRequires:  cmake(Qt6WaylandClient)
 BuildRequires:  cmake(Qt6Widgets)
 BuildRequires:  qt6-qtbase-private-devel
 BuildRequires:  pkgconfig(CLI11)
+BuildRequires:  cpptrace-devel
+BuildRequires:  libdwarf-devel
+BuildRequires:  pkgconfig(libzstd)
 BuildRequires:  pkgconfig(egl)
 BuildRequires:  pkgconfig(gbm)
 BuildRequires:  pkgconfig(glib-2.0)
@@ -75,7 +78,6 @@ use `#cgo pkg-config: dux-qt-base`.
         -DCMAKE_BUILD_TYPE=RelWithDebInfo \
         -DCMAKE_INSTALL_LIBDIR=%{_lib} \
         -DDISTRIBUTOR="Fedora COPR (%{name})" \
-        -DCRASH_HANDLER=OFF \
         -DGIT_REVISION="%{commit}"
 %cmake_build
 

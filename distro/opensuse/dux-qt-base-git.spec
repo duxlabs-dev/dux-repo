@@ -31,6 +31,9 @@ BuildRequires:  qt6-base-private-devel
 BuildRequires:  qt6-declarative-private-devel
 BuildRequires:  qt6-waylandclient-private-devel
 BuildRequires:  cli11-devel
+BuildRequires:  cpptrace-devel
+BuildRequires:  libdwarf-devel
+BuildRequires:  libzstd-devel
 BuildRequires:  spirv-tools
 BuildRequires:  vulkan-headers
 BuildRequires:  wayland-devel
@@ -84,7 +87,6 @@ cmake -GNinja -B build \
     -DCMAKE_INSTALL_PREFIX=%{_prefix} \
     -DCMAKE_INSTALL_LIBDIR=%{_lib} \
     -DDISTRIBUTOR="openSUSE OBS (%{name})" \
-    -DCRASH_HANDLER=OFF \
     -DGIT_REVISION="${COMMIT:-unknown}"
 cmake --build build
 
