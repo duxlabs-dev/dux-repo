@@ -26,6 +26,7 @@ override_dh_auto_build:
 override_dh_auto_install:
 	install -Dm755 danksearch debian/dux-search/usr/bin/danksearch
 	ln -s danksearch debian/dux-search/usr/bin/dsearch
+	install -Dm644 debian/dsearch.service debian/dux-search/usr/lib/systemd/user/dsearch.service
 
 override_dh_auto_test:
 	# Skip tests for binary release packages

@@ -9,6 +9,8 @@ URL:            https://github.com/duxlabs-dev/dux-search
 Source0:        https://github.com/duxlabs-dev/dux-search/releases/download/v%{version}/dsearch-linux-amd64.gz
 Source1:        https://github.com/duxlabs-dev/dux-search/releases/download/v%{version}/dsearch-linux-arm64.gz
 
+BuildRequires:  systemd-rpm-macros
+
 Provides:       danksearch = %{?epoch:%{epoch}:}%{version}-%{release}
 Obsoletes:      danksearch < %{?epoch:%{epoch}:}%{version}-%{release}
 
@@ -26,15 +28,37 @@ gunzip -c %{SOURCE1} > danksearch
 %endif
 chmod +x danksearch
 
+cat > dsearch.service << 'EOF'
+[Unit]
+Description=dsearch - Fast filesystem search service
+Documentation=https://github.com/duxlabs-dev/dux-search
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/dsearch serve
+Restart=on-failure
+RestartSec=5s
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=dsearch
+
+[Install]
+WantedBy=default.target
+EOF
+
 %build
 
 %install
 install -Dm755 danksearch %{buildroot}%{_bindir}/danksearch
 ln -s danksearch %{buildroot}%{_bindir}/dsearch
+install -Dm644 dsearch.service %{buildroot}%{_userunitdir}/dsearch.service
 
 %files
 %{_bindir}/danksearch
 %{_bindir}/dsearch
+%{_userunitdir}/dsearch.service
 
 %changelog
 * Fri Oct 30 2026 Purian23 <purian23@users.noreply.github.com> - 2.0.0
