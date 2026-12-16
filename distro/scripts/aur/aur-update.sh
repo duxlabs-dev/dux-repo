@@ -27,8 +27,8 @@ PACKAGES=(
     "dux-greeter-bin:duxlabs-dev/dux-greeter:release"
     "dux-icons:duxlabs-dev/dux-icons:release"
     "dux-search-bin:duxlabs-dev/dux-search:release"
-    "dux-qt-base:duxlabs-dev/dux-qt-base:release"
-    "dux-qt-base-bin:duxlabs-dev/dux-qt-base:release"
+    "dux-qt-runtime:duxlabs-dev/dux-qt-runtime:release"
+    "dux-qt-runtime-bin:duxlabs-dev/dux-qt-runtime:release"
     "dux-shell-git:duxlabs-dev/dux-shell:git"
     "dux-calendar-git:duxlabs-dev/dux-calendar:git"
     "dux-edit-git:duxlabs-dev/dux-edit:git"
@@ -36,7 +36,7 @@ PACKAGES=(
     "dux-greeter-git:duxlabs-dev/dux-greeter:git"
     "dux-search-git:duxlabs-dev/dux-search:git"
     "dux-gop-git:duxlabs-dev/dux-gop:git"
-    "dux-qt-base-git:duxlabs-dev/dux-qt-base:git"
+    "dux-qt-runtime-git:duxlabs-dev/dux-qt-runtime:git"
 )
 
 info() { echo "[INFO] $*" >&2; }

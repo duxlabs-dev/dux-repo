@@ -19,8 +19,8 @@ on:
           - dux-greeter-bin
           - dux-icons
           - dux-search-bin
-          - dux-qt-base
-          - dux-qt-base-bin
+          - dux-qt-runtime
+          - dux-qt-runtime-bin
           - dux-shell-git
           - dux-calendar-git
           - dux-edit-git
@@ -28,7 +28,7 @@ on:
           - dux-greeter-git
           - dux-search-git
           - dux-gop-git
-          - dux-qt-base-git
+          - dux-qt-runtime-git
         default: all
       version:
         description: 'Version to publish (release packages; default: latest GitHub release)'
@@ -39,7 +39,7 @@ on:
         required: false
         default: ''
       qtver:
-        description: 'Qt pins for dux-qt-base-bin, comma separated: X for every arch, aarch64:X for one'
+        description: 'Qt pins for dux-qt-runtime-bin, comma separated: X for every arch, aarch64:X for one'
         required: false
         default: ''
       bump_pkgrel:
@@ -60,7 +60,7 @@ on:
     - cron: '30 */6 * * *'
   # From the satellite notify-packaging.yml workflows
   repository_dispatch:
-    types: [greeter-release, suite-release, qt-base-release, arch-qt-rebuild]
+    types: [greeter-release, suite-release, qt-base-release, qt-runtime-release, arch-qt-rebuild]
 
 permissions:
   contents: read
@@ -115,8 +115,8 @@ jobs:
             repository_dispatch)
               case "$DISPATCH_TYPE" in
                 greeter-release) PACKAGES="dux-greeter-bin" ;;
-                qt-base-release) PACKAGES="dux-qt-base dux-qt-base-bin" ;;
-                arch-qt-rebuild) PACKAGES="dux-qt-base dux-qt-base-bin" ;;
+                qt-base-release|qt-runtime-release) PACKAGES="dux-qt-runtime dux-qt-runtime-bin" ;;
+                arch-qt-rebuild) PACKAGES="dux-qt-runtime dux-qt-runtime-bin" ;;
                 suite-release)   PACKAGES=$(distro/scripts/aur/aur-update.sh --list-release | tr '\n' ' ') ;;
                 *) echo "Unknown dispatch type: $DISPATCH_TYPE" >&2; exit 1 ;;
               esac
@@ -157,7 +157,7 @@ jobs:
           for pkg in $PACKAGES; do
             PKG_ARGS=("${ARGS[@]}")
             # only the -bin package carries _qtver pins
-            if [ -n "$QTVER" ] && [ "$pkg" = dux-qt-base-bin ]; then
+            if [ -n "$QTVER" ] && [ "$pkg" = dux-qt-runtime-bin ]; then
               for q in ${QTVER//,/ }; do PKG_ARGS+=("--qtver=$q"); done
             fi
             QUOTED_ARGS=""

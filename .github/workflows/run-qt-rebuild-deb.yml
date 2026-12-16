@@ -68,7 +68,7 @@ jobs:
             ] | map(select($o == "all" or .owner == $o))
             | if length == 0 then error("unknown owner: \($o)") else . end
             | {include: [$plan[] as $item | .[]
-                | select(.owner != "avengemedia" or ($item.package | IN("dux-qt-base", "dux-qt-base-git") | not))
+                | select(.owner != "avengemedia" or ($item.package | IN("dux-qt-runtime", "dux-qt-runtime-git") | not))
                 | . + {item: $item}]}')
           echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
 

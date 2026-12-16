@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Detect Arch (x86_64) and Arch Linux ARM (aarch64) qt6 bumps for the prebuilt dux-qt-base-bin library
+# Detect Arch (x86_64) and Arch Linux ARM (aarch64) qt6 bumps for the prebuilt dux-qt-runtime-bin library
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

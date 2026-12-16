@@ -12,8 +12,8 @@ Source0:        dux-calendar.tar.gz
 
 BuildRequires:  systemd-rpm-macros
 
-Requires:       (libdux-qt-base0-git or libdux-qt-base0)
-Recommends:     libdux-qt-base0-git
+Requires:       (libdux-qt-runtime0-git or libdux-qt-runtime0)
+Recommends:     libdux-qt-runtime0-git
 Requires:       libsecret-1-0
 Requires:       libQt6Quick6
 

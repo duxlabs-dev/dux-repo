@@ -1,0 +1,97 @@
+Source: dux-qt-runtime-git
+Section: libs
+Priority: optional
+Maintainer: Dux Labs <DuxLabsDev@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               cmake,
+               ninja-build,
+               pkgconf,
+               qt6-base-dev (>= 6.8.0),
+               qt6-base-private-dev,
+               qt6-declarative-dev,
+               qt6-declarative-private-dev,
+               qt6-wayland-dev,
+               qt6-wayland-private-dev,
+               qt6-shadertools-dev,
+               spirv-tools,
+               libcli11-dev,
+               libcpptrace-dev,
+               libdwarf-dev,
+               libzstd-dev,
+               libwayland-dev,
+               wayland-protocols (>= 1.41),
+               libxcb1-dev,
+               libxkbcommon-dev,
+               libpipewire-0.3-dev,
+               libpam0g-dev,
+               libpolkit-agent-1-dev,
+               libpolkit-gobject-1-dev,
+               libglib2.0-dev,
+               libdrm-dev,
+               libgbm-dev,
+               libegl-dev,
+               libvulkan-dev
+Standards-Version: 4.6.2
+Homepage: https://github.com/duxlabs-dev/dux-qt-runtime
+Vcs-Browser: https://github.com/duxlabs-dev/dux-qt-runtime
+Vcs-Git: https://github.com/duxlabs-dev/dux-qt-runtime.git
+
+Package: libdux-qt-runtime0-git
+Provides: libdux-qt-runtime0 (= ${binary:Version}),
+          libdux-qt-base0 (= ${binary:Version})
+Conflicts: libdux-qt-runtime0
+Breaks: libdux-qt-base0 (<< ${binary:Version}),
+        libdux-qt-base0-git (<< ${binary:Version})
+Replaces: libdux-qt-runtime0,
+          libdux-qt-base0 (<< ${binary:Version}),
+          libdux-qt-base0-git (<< ${binary:Version})
+Architecture: any
+Multi-Arch: same
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+         qt6-wayland
+Recommends: qt6-svg-plugins
+Description: Quickshell QML runtime as a shared library (git)
+ libdux-qt-runtime is the quickshell QML runtime built as a shared library with
+ a C entry point. dqr_main() runs the quickshell command line inside the
+ calling process so Go and C programs can embed it. QML modules are compiled
+ into the library.
+ .
+ Also ships libdux-qt-base.so.0, which forwards the old dqb_* entry points so
+ programs built against libdux-qt-base keep working.
+
+Package: libdux-qt-runtime-git-dev
+Provides: libdux-qt-runtime-dev (= ${binary:Version})
+Conflicts: libdux-qt-runtime-dev
+Breaks: libdux-qt-base-git-dev (<< ${binary:Version})
+Replaces: libdux-qt-runtime-dev,
+          libdux-qt-base-git-dev (<< ${binary:Version})
+Section: libdevel
+Architecture: any
+Multi-Arch: same
+Depends: ${misc:Depends},
+         libdux-qt-runtime0-git (= ${binary:Version}),
+         pkgconf
+Description: Quickshell QML runtime as a shared library (git) - development files
+ Header and pkg-config file for linking against libdux-qt-runtime. Go consumers
+ use `#cgo pkg-config: dux-qt-runtime`.
+
+Package: libdux-qt-base0-git
+Section: oldlibs
+Architecture: any
+Multi-Arch: same
+Depends: ${misc:Depends},
+         libdux-qt-runtime0-git (= ${binary:Version})
+Description: transitional package for libdux-qt-runtime0-git
+ libdux-qt-base0-git was renamed to libdux-qt-runtime0-git. This empty package
+ can be removed once nothing depends on it.
+
+Package: libdux-qt-base-git-dev
+Section: oldlibs
+Architecture: any
+Multi-Arch: same
+Depends: ${misc:Depends},
+         libdux-qt-runtime-git-dev (= ${binary:Version})
+Description: transitional package for libdux-qt-runtime-git-dev
+ libdux-qt-base-git-dev was renamed to libdux-qt-runtime-git-dev. This empty
+ package can be removed once nothing depends on it.

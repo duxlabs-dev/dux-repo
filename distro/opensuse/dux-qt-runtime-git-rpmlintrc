@@ -1,0 +1,2 @@
+# the git snapshot ships libdux-qt-runtime.so.0 and the libdux-qt-base.so.0 compat library under a -git suffixed name so it can coexist with dux-qt-runtime
+addFilter("libdux-qt-runtime0-git.* shlib-policy-name-error")

@@ -66,8 +66,8 @@ declare -A LEGACY_NAME=(
     [dux-greeter-git]=dms-greeter-git
 )
 LEGACY_OWNER=avengemedia
-# 2.2-era packages with no legacy twin, and the git snapshots that need dux-qt-base: the legacy owner never gets them
-DUXLABS_ONLY=(dux-qt-base dux-qt-base-git dux-files-git dux-edit dux-edit-git dux-icons dankcalendar-git dms-greeter-git)
+# 2.2-era packages with no legacy twin, and the git snapshots that need dux-qt-runtime: the legacy owner never gets them
+DUXLABS_ONLY=(dux-qt-runtime dux-qt-runtime-git dux-files-git dux-edit dux-edit-git dux-icons dankcalendar-git dms-greeter-git)
 
 duxlabs_only() {
     local name="$1" p
@@ -153,8 +153,8 @@ fi
 # Package build flags
 BUILD_QUICKSHELL=false
 BUILD_QUICKSHELL_GIT=false
-BUILD_DUX_QT_BASE=false
-BUILD_DUX_QT_BASE_GIT=false
+BUILD_DUX_QT_RUNTIME=false
+BUILD_DUX_QT_RUNTIME_GIT=false
 BUILD_DUX_GOP=false
 BUILD_DGOP=false
 BUILD_MATUGEN=false
@@ -189,8 +189,8 @@ if [[ "${FORCE_PACKAGE:-}" == "all" ]]; then
     echo "📦 Force-all: enabling builds for every package"
     BUILD_QUICKSHELL=true
     BUILD_QUICKSHELL_GIT=true
-    BUILD_DUX_QT_BASE=true
-    BUILD_DUX_QT_BASE_GIT=true
+    BUILD_DUX_QT_RUNTIME=true
+    BUILD_DUX_QT_RUNTIME_GIT=true
     BUILD_DUX_GOP=true
     BUILD_DGOP=true
     BUILD_MATUGEN=true
@@ -230,12 +230,12 @@ if echo "$CHANGED_FILES" | grep -q "distro/fedora/quickshell/quickshell-git.spec
     BUILD_QUICKSHELL_GIT=true
 fi
 
-if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-qt-base/dux-qt-base.spec"; then
-    BUILD_DUX_QT_BASE=true
+if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime.spec"; then
+    BUILD_DUX_QT_RUNTIME=true
 fi
 
-if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-qt-base/dux-qt-base-git.spec"; then
-    BUILD_DUX_QT_BASE_GIT=true
+if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec"; then
+    BUILD_DUX_QT_RUNTIME_GIT=true
 fi
 
 if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-gop/dux-gop.spec"; then
@@ -362,8 +362,8 @@ if [[ -z "$CHANGED_FILES" ]]; then
 
     echo "$UNCOMMITTED" | grep -q "distro/fedora/quickshell/quickshell.spec" && BUILD_QUICKSHELL=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/quickshell/quickshell-git.spec" && BUILD_QUICKSHELL_GIT=true
-    echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-qt-base/dux-qt-base.spec" && BUILD_DUX_QT_BASE=true
-    echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-qt-base/dux-qt-base-git.spec" && BUILD_DUX_QT_BASE_GIT=true
+    echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime.spec" && BUILD_DUX_QT_RUNTIME=true
+    echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec" && BUILD_DUX_QT_RUNTIME_GIT=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-gop/dux-gop.spec" && BUILD_DUX_GOP=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/matugen/matugen.spec" && BUILD_MATUGEN=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/ghostty/ghostty.spec" && BUILD_GHOSTTY=true
@@ -408,12 +408,12 @@ if [[ "$BUILD_QUICKSHELL_GIT" == true ]] || [[ "$FORCE_PACKAGE" == "quickshell-g
     trigger_build "quickshell-git" "distro/fedora/quickshell/quickshell-git.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
 fi
 
-if [[ "$BUILD_DUX_QT_BASE" == true ]] || [[ "$FORCE_PACKAGE" == "dux-qt-base" ]]; then
-    trigger_build "dux-qt-base" "distro/fedora/dux-qt-base/dux-qt-base.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
+if [[ "$BUILD_DUX_QT_RUNTIME" == true ]] || [[ "$FORCE_PACKAGE" == "dux-qt-runtime" ]]; then
+    trigger_build "dux-qt-runtime" "distro/fedora/dux-qt-runtime/dux-qt-runtime.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
 fi
 
-if [[ "$BUILD_DUX_QT_BASE_GIT" == true ]] || [[ "$FORCE_PACKAGE" == "dux-qt-base-git" ]]; then
-    trigger_build "dux-qt-base-git" "distro/fedora/dux-qt-base/dux-qt-base-git.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
+if [[ "$BUILD_DUX_QT_RUNTIME_GIT" == true ]] || [[ "$FORCE_PACKAGE" == "dux-qt-runtime-git" ]]; then
+    trigger_build "dux-qt-runtime-git" "distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
 fi
 
 if [[ "$BUILD_DUX_GOP" == true ]] || [[ "$FORCE_PACKAGE" == "dux-gop" ]]; then

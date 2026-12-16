@@ -478,11 +478,12 @@ packages:
       directory_name: "dux-greeter-git-source"
       compression: gz
 
-  dux-qt-base:
+  dux-qt-runtime:
     owners: [duxlabs]
     type: stable
+    replaces: dux-qt-base
     upstream:
-      repo: duxlabs-dev/dux-qt-base
+      repo: duxlabs-dev/dux-qt-runtime
       source_type: github_release
     distros:
       - debian
@@ -493,18 +494,19 @@ packages:
         - cmake
         - qt6
     tarball:
-      directory_name: "dux-qt-base-{version}"
+      directory_name: "dux-qt-runtime-{version}"
       compression: gz
 
-  dux-qt-base-git:
+  dux-qt-runtime-git:
     owners: [duxlabs]
     type: git
+    replaces: dux-qt-base-git
     upstream:
-      repo: duxlabs-dev/dux-qt-base
+      repo: duxlabs-dev/dux-qt-runtime
       branch: master
     base_version:
-      from_stable: dux-qt-base
-      fallback: "0.3.2"
+      from_stable: dux-qt-runtime
+      fallback: "0.4.82"
     distros:
       - debian
       - opensuse
@@ -514,7 +516,7 @@ packages:
         - cmake
         - qt6
     tarball:
-      directory_name: "dux-qt-base-git-source"
+      directory_name: "dux-qt-runtime-git-source"
       compression: gz
 
   # ============================================================================
@@ -696,14 +698,14 @@ groups:
     - matugen-snapshot
     - niri
     - quickshell
-    - dux-qt-base
+    - dux-qt-runtime
     - cpptrace
     - xwayland-satellite
 
   all-git:
     - niri-git
     - quickshell-git
-    - dux-qt-base-git
+    - dux-qt-runtime-git
     - xwayland-satellite-git
     - dux-calendar-git
     - dux-files-git
@@ -725,8 +727,8 @@ groups:
     - niri-git
     - quickshell
     - quickshell-git
-    - dux-qt-base
-    - dux-qt-base-git
+    - dux-qt-runtime
+    - dux-qt-runtime-git
     - cpptrace
     - xwayland-satellite
     - xwayland-satellite-git
@@ -767,8 +769,8 @@ groups:
   cpp-packages:
     - quickshell
     - quickshell-git
-    - dux-qt-base
-    - dux-qt-base-git
+    - dux-qt-runtime
+    - dux-qt-runtime-git
     - cpptrace
     - cli11
 

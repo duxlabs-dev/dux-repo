@@ -11,7 +11,7 @@ Vcs-Git: https://github.com/duxlabs-dev/dux-edit.git
 Package: dux-edit
 Architecture: amd64 arm64
 Depends: ${misc:Depends},
-         libdux-qt-base0 (>= 0.4.3) | libdux-qt-base0-git (>= 0.4.3),
+         libdux-qt-runtime0 (>= 0.4.3) | libdux-qt-runtime0-git (>= 0.4.3),
          libqt6quick6
 Recommends: polkitd,
             pkexec,
@@ -25,4 +25,4 @@ Description: Text and document editor for the Dux Labs desktop
  scratchpad and an IDE: tabs, drafts that survive a restart, crash recovery,
  syntax highlighting colored from the desktop theme, Markdown preview,
  spellcheck and saving root-owned files through polkit. A Go core does the
- document work and carries its own QML UI, run on dux-qt-base.
+ document work and carries its own QML UI, run on dux-qt-runtime.

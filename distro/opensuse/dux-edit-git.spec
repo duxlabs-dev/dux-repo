@@ -11,8 +11,8 @@ Source0:        dux-edit.tar.gz
 
 BuildRequires:  make
 
-Requires:       (libdux-qt-base0-git or libdux-qt-base0)
-Recommends:     libdux-qt-base0-git
+Requires:       (libdux-qt-runtime0-git or libdux-qt-runtime0)
+Recommends:     libdux-qt-runtime0-git
 Requires:       libQt6Quick6
 Recommends:     polkit
 Recommends:     hunspell
@@ -26,7 +26,7 @@ Dux Edit is a text and document editor for Wayland that sits between a
 scratchpad and an IDE: tabs, drafts that survive a restart, crash recovery,
 syntax highlighting colored from the desktop theme, Markdown preview,
 spellcheck and saving root-owned files through polkit. A Go core does the
-document work and carries its own QML UI, run on dux-qt-base.
+document work and carries its own QML UI, run on dux-qt-runtime.
 
 This is the git development package built from upstream master.
 

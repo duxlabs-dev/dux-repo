@@ -3,7 +3,7 @@
   <title>Dux Labs Repository</title>
   <description>Apps, the Qt runtime and dependencies for the Dux Modular Shell (DMS) desktop. Every package also installs on its own.
 
-Dux Labs: dux-calendar, dux-files, dux-edit, dux-search, dux-greeter, dux-icons, dux-gop and the dux-qt-base runtime, with -git builds from upstream master for dux-calendar, dux-files, dux-edit, dux-greeter and dux-qt-base.
+Dux Labs: dux-calendar, dux-files, dux-edit, dux-search, dux-greeter, dux-icons, dux-gop and the dux-qt-runtime library, with -git builds from upstream master for dux-calendar, dux-files, dux-edit, dux-greeter and dux-qt-runtime.
 
 Also: ghostty, matugen, niri, quickshell and xwayland-satellite, with -git builds of niri, quickshell and xwayland-satellite.
 
