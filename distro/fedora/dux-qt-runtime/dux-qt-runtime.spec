@@ -1,5 +1,5 @@
 Name:           dux-qt-runtime
-Version:        0.4.82
+Version:        0.4.83
 Release:        1%{?dist}
 Summary:        Quickshell QML runtime as a shared library with a C entry point
 
@@ -98,6 +98,9 @@ use `#cgo pkg-config: dux-qt-runtime`.
 %{_libdir}/pkgconfig/dux-qt-runtime.pc
 
 %changelog
+* Wed Dec 16 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.83-1
+- update to 0.4.83
+
 * Tue Dec 15 2026 Dux Labs <DuxLabsDev@gmail.com> - 0.4.82-1
 - rename from dux-qt-base, keep the libdux-qt-base.so.0 compat library
 
