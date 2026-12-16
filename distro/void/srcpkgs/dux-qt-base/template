@@ -3,7 +3,7 @@
 # Transitional package: pulls in dux-qt-runtime, which replaces it, so
 # `xbps-install -Su` moves existing installs to the new name.
 pkgname=dux-qt-base
-version=0.4.82
+version=0.4.83
 revision=1
 metapackage=yes
 depends="dux-qt-runtime"

@@ -1,6 +1,6 @@
 # Template file for 'dux-qt-runtime'
 pkgname=dux-qt-runtime
-version=0.4.82
+version=0.4.83
 revision=1
 build_style=cmake
 configure_args="-DCMAKE_BUILD_TYPE=RelWithDebInfo
@@ -22,7 +22,7 @@ license="LGPL-3.0-only"
 homepage="https://github.com/duxlabs-dev/dux-qt-runtime"
 changelog="https://github.com/duxlabs-dev/dux-qt-runtime/releases"
 distfiles="https://github.com/duxlabs-dev/dux-qt-runtime/archive/refs/tags/v${version}.tar.gz"
-checksum=7a3614f3a779ac64a4218d34f5fa2504224f50464a9a70a371d6eb6b9427a190
+checksum=fc5a4c0a597d3b36c52dbac9391042699041f42df1ac4b0e7a747614c0787730
 
 post_install() {
 	vlicense LICENSE
