@@ -1,11 +1,11 @@
 %global debug_package %{nil}
 
-%global commit      d5504b56fba15732bac72ef029e1e558c5d482ca
-%global commits     360
-%global snapdate    20261214
+%global commit      1a9bcb72d40336847871f690a5f86d2427def260
+%global commits     362
+%global snapdate    20261215
 %global tag         2.1.3
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
-%global common_commit c38fe5665b41b06fda204377a703de7170f3674d
+%global common_commit 139bd75926639578672aff54eda6cb1a8220c094
 
 Name:               dankcalendar-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
