@@ -67,7 +67,7 @@ fi
 TEMP_DIR=$(mktemp -d "$TEMP_BASE/ppa_build_XXXXXX")
 trap "rm -rf $TEMP_DIR" EXIT
 
-AVAILABLE_PACKAGES=(cpptrace dux-search dux-gop ghostty matugen niri niri-git quickshell quickshell-git dux-qt-base dux-qt-base-git xwayland-satellite xwayland-satellite-git dux-calendar dux-calendar-git dux-files dux-files-git dux-edit dux-edit-git dux-greeter dux-greeter-git dux-icons)
+AVAILABLE_PACKAGES=(cpptrace dux-search dux-gop ghostty matugen niri niri-git quickshell quickshell-git dux-qt-runtime dux-qt-runtime-git xwayland-satellite xwayland-satellite-git dux-calendar dux-calendar-git dux-files dux-files-git dux-edit dux-edit-git dux-greeter dux-greeter-git dux-icons)
 declare -A RENAMED_TO=(
     [danksearch]=dux-search
     [dgop]=dux-gop
@@ -220,9 +220,9 @@ for old in "${!RENAMED_TO[@]}"; do
     OLD_NAME_OF[${RENAMED_TO[$old]}]="$old"
 done
 
-# 2.2-era packages with no legacy twin, and git snapshots that need dux-qt-base; the legacy owner never gets them
+# 2.2-era packages with no legacy twin, and git snapshots that need dux-qt-runtime; the legacy owner never gets them
 case "$PACKAGE" in
-    dux-qt-base|dux-qt-base-git|dux-files-git|dux-edit|dux-edit-git|dux-icons|dux-calendar-git|dux-greeter-git|dankcalendar-git|dms-greeter-git)
+    dux-qt-runtime|dux-qt-runtime-git|dux-files-git|dux-edit|dux-edit-git|dux-icons|dux-calendar-git|dux-greeter-git|dankcalendar-git|dms-greeter-git)
         if [[ "$PPA_OWNER" == "avengemedia" ]]; then
             info "$PACKAGE is not published to ppa:${PPA_OWNER}, nothing to do"
             exit 0
@@ -553,13 +553,13 @@ case "$PACKAGE_KIND" in
     quickshell)
         GIT_REPO="quickshell-mirror/quickshell"
         ;;
-    dux-qt-base)
-        GIT_REPO="duxlabs-dev/dux-qt-base"
+    dux-qt-runtime)
+        GIT_REPO="duxlabs-dev/dux-qt-runtime"
         ;;
-    dux-qt-base-git)
+    dux-qt-runtime-git)
         IS_GIT_PACKAGE=true
-        GIT_REPO="duxlabs-dev/dux-qt-base"
-        SOURCE_DIR="dux-qt-base-source"
+        GIT_REPO="duxlabs-dev/dux-qt-runtime"
+        SOURCE_DIR="dux-qt-runtime-source"
         ;;
     xwayland-satellite)
         GIT_REPO="Supreeeme/xwayland-satellite"
@@ -829,7 +829,7 @@ if [ "$IS_GIT_PACKAGE" = true ] && [ -n "$GIT_REPO" ]; then
         success "Changelog written back to $PACKAGE_DIR/debian/changelog"
         
         rm -rf "$SOURCE_DIR"
-        if [ "$PACKAGE_KIND" = "dux-calendar-git" ] || [ "$PACKAGE_KIND" = "dux-files-git" ] || [ "$PACKAGE_KIND" = "dux-edit-git" ] || [ "$PACKAGE_KIND" = "dux-qt-base-git" ]; then
+        if [ "$PACKAGE_KIND" = "dux-calendar-git" ] || [ "$PACKAGE_KIND" = "dux-files-git" ] || [ "$PACKAGE_KIND" = "dux-edit-git" ] || [ "$PACKAGE_KIND" = "dux-qt-runtime-git" ]; then
             # Native rules expect the upstream tree at package root (same as OBS)
             cp -a "$TEMP_CLONE"/. "$BUILD_DIR/"
             rm -rf "$BUILD_DIR/.git"
@@ -1105,14 +1105,14 @@ fi
 # Handle packages that need pre-built binaries downloaded
 cd "$BUILD_DIR"
 case "$PACKAGE_KIND" in
-    dux-qt-base)
-        info "Downloading dux-qt-base source..."
+    dux-qt-runtime)
+        info "Downloading dux-qt-runtime source..."
         VERSION=$(dpkg-parsechangelog -S Version | sed 's/-[^-]*$//' | sed 's/ppa[0-9]*$//')
         if [ ! -f "CMakeLists.txt" ]; then
-            wget -O dux-qt-base-download.tar.gz "https://github.com/duxlabs-dev/dux-qt-base/archive/refs/tags/v${VERSION}.tar.gz"
-            tar -xzf dux-qt-base-download.tar.gz --strip-components=1
-            rm dux-qt-base-download.tar.gz
-            success "dux-qt-base source extracted"
+            wget -O dux-qt-runtime-download.tar.gz "https://github.com/duxlabs-dev/dux-qt-runtime/archive/refs/tags/v${VERSION}.tar.gz"
+            tar -xzf dux-qt-runtime-download.tar.gz --strip-components=1
+            rm dux-qt-runtime-download.tar.gz
+            success "dux-qt-runtime source extracted"
         fi
         ;;
     dux-icons)

@@ -21,7 +21,7 @@ distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}
 checksum=8425c57cba7bb9a5dbd73b1a6409bc3596869e8c77bef3876cad4bb4bc0ed297
 wrksrc="dux-edit-${version}"
 
-depends="dux-qt-base>=0.4.3 qt6-declarative"
+depends="dux-qt-runtime>=0.4.3 qt6-declarative"
 
 pre_build() {
 	# go.mod needs Go 1.27, newer than Void's go; xbps-src defaults GOTOOLCHAIN to local.

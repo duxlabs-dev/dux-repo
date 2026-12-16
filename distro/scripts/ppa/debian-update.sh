@@ -63,8 +63,8 @@ PACKAGES=(
     "dux-edit-git:duxlabs-dev/dux-edit:git"
     "dux-icons:duxlabs-dev/dux-icons:release"
     "dux-gop:duxlabs-dev/dux-gop:release"
-    "dux-qt-base:duxlabs-dev/dux-qt-base:release"
-    "dux-qt-base-git:duxlabs-dev/dux-qt-base:git"
+    "dux-qt-runtime:duxlabs-dev/dux-qt-runtime:release"
+    "dux-qt-runtime-git:duxlabs-dev/dux-qt-runtime:git"
 )
 
 declare -A OLD_NAME=(

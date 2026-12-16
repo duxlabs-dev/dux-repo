@@ -21,8 +21,8 @@ BuildRequires:      golang >= 1.25
 BuildRequires:      git-core
 BuildRequires:      systemd-rpm-macros
 
-Requires:          (dux-qt-base-git or dux-qt-base)
-Recommends:        dux-qt-base-git
+Requires:          (dux-qt-runtime-git or dux-qt-runtime)
+Recommends:        dux-qt-runtime-git
 Requires:          libsecret
 Requires:          qt6-qtdeclarative
 

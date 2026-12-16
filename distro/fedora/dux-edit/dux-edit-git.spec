@@ -21,8 +21,8 @@ BuildRequires:      golang
 BuildRequires:      git-core
 BuildRequires:      make
 
-Requires:          (dux-qt-base-git or dux-qt-base)
-Recommends:        dux-qt-base-git
+Requires:          (dux-qt-runtime-git or dux-qt-runtime)
+Recommends:        dux-qt-runtime-git
 Requires:          qt6-qtdeclarative
 Recommends:        polkit
 Recommends:        hunspell
@@ -36,7 +36,7 @@ Dux Edit is a text and document editor for Wayland that sits between a
 scratchpad and an IDE: tabs, drafts that survive a restart, crash recovery,
 syntax highlighting colored from the desktop theme, Markdown preview,
 spellcheck and saving root-owned files through polkit. A Go core does the
-document work and carries its own QML UI, run on dux-qt-base.
+document work and carries its own QML UI, run on dux-qt-runtime.
 
 This is the git development package built from upstream master.
 

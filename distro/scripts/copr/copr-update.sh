@@ -327,13 +327,13 @@ else
 fi
 
 # ============================================================================
-# DUX-QT-BASE
+# DUX-QT-RUNTIME
 # ============================================================================
 echo ""
-echo "📦 Checking dux-qt-base..."
+echo "📦 Checking dux-qt-runtime..."
 
-SPEC_FILE="dux-qt-base/dux-qt-base.spec"
-UPSTREAM_REPO="duxlabs-dev/dux-qt-base"
+SPEC_FILE="dux-qt-runtime/dux-qt-runtime.spec"
+UPSTREAM_REPO="duxlabs-dev/dux-qt-runtime"
 
 CURRENT_VERSION=$(grep -oP '^Version:\s+\K[0-9.]+' "$SPEC_FILE" || echo "unknown")
 echo "   Current: $CURRENT_VERSION"
@@ -348,7 +348,7 @@ if [[ -n "$LATEST_VERSION" ]]; then
         sed -i "s/^Version:\s\+.*/Version:        $LATEST_VERSION/" "$SPEC_FILE"
         reset_release "$SPEC_FILE" "$LATEST_VERSION"
         UPDATED=$((UPDATED + 1))
-        UPDATED_PACKAGES+=("dux-qt-base: $CURRENT_VERSION → $LATEST_VERSION")
+        UPDATED_PACKAGES+=("dux-qt-runtime: $CURRENT_VERSION → $LATEST_VERSION")
     else
         echo "   ✓ Already up to date"
     fi
@@ -357,14 +357,14 @@ else
 fi
 
 # ============================================================================
-# DUX-QT-BASE-GIT (Latest Commit)
+# DUX-QT-RUNTIME-GIT (Latest Commit)
 # ============================================================================
 echo ""
-echo "📦 Checking dux-qt-base-git (development)..."
+echo "📦 Checking dux-qt-runtime-git (development)..."
 
-SPEC_FILE="dux-qt-base/dux-qt-base-git.spec"
+SPEC_FILE="dux-qt-runtime/dux-qt-runtime-git.spec"
 
-# %global tag is the latest stable release + 1 patch so the ^ snapshot sorts above dux-qt-base.
+# %global tag is the latest stable release + 1 patch so the ^ snapshot sorts above dux-qt-runtime.
 if [[ -n "$LATEST_VERSION" ]]; then
     DESIRED_GIT_TAG=$(bump_patch_triplet "$LATEST_VERSION")
     CURRENT_GIT_TAG=$(grep -oP '^%global tag\s+\K[0-9.]+' "$SPEC_FILE" || echo "")
@@ -372,7 +372,7 @@ if [[ -n "$LATEST_VERSION" ]]; then
         echo "   ✨ %global tag (ahead of stable $LATEST_VERSION): $CURRENT_GIT_TAG → $DESIRED_GIT_TAG"
         sed -i "s/^%global tag\s\+.*/%global tag         $DESIRED_GIT_TAG/" "$SPEC_FILE"
         UPDATED=$((UPDATED + 1))
-        UPDATED_PACKAGES+=("dux-qt-base-git: tag $CURRENT_GIT_TAG → $DESIRED_GIT_TAG")
+        UPDATED_PACKAGES+=("dux-qt-runtime-git: tag $CURRENT_GIT_TAG → $DESIRED_GIT_TAG")
     fi
 fi
 
@@ -398,7 +398,7 @@ if [[ -n "$LATEST_COMMIT" ]]; then
         sed -i "s/^%global snapdate\s\+.*/%global snapdate    $LATEST_SNAPDATE/" "$SPEC_FILE"
         reset_release "$SPEC_FILE" "$(grep -oP '^%global tag\s+\K[0-9.]+' "$SPEC_FILE")^${COMMIT_COUNT}.git${LATEST_SHORT_COMMIT:0:7}"
         UPDATED=$((UPDATED + 1))
-        UPDATED_PACKAGES+=("dux-qt-base-git: ${CURRENT_COMMIT:0:7} → ${LATEST_SHORT_COMMIT}")
+        UPDATED_PACKAGES+=("dux-qt-runtime-git: ${CURRENT_COMMIT:0:7} → ${LATEST_SHORT_COMMIT}")
     else
         echo "   ✓ Already up to date"
     fi
@@ -880,7 +880,7 @@ UPSTREAM_REPO="duxlabs-dev/dux-edit"
 CURRENT_VERSION=$(grep -oP '^Version:\s+\K[0-9.]+' "$SPEC_FILE" || echo "unknown")
 echo "   Current: $CURRENT_VERSION"
 
-# No upstream release yet (v0.1.0 pending): fetch-version.sh exits 1 then, so tolerate it like dux-qt-base
+# No upstream release yet (v0.1.0 pending): fetch-version.sh exits 1 then, so tolerate it like dux-qt-runtime
 LATEST_TAG=$("$SCRIPT_DIR/../common/fetch-version.sh" "$UPSTREAM_REPO" "release" 2>/dev/null || echo "")
 LATEST_VERSION="${LATEST_TAG#v}"
 
@@ -1244,8 +1244,8 @@ if [[ -n "${COPR_REBUILD_COUNT:-}" || -n "${COPR_REBUILD_PACKAGE:-}" ]]; then
     ALL_SPECS_BUMP=(
         distro/fedora/quickshell/quickshell.spec
         distro/fedora/quickshell/quickshell-git.spec
-        distro/fedora/dux-qt-base/dux-qt-base.spec
-        distro/fedora/dux-qt-base/dux-qt-base-git.spec
+        distro/fedora/dux-qt-runtime/dux-qt-runtime.spec
+        distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec
         distro/fedora/dux-gop/dux-gop.spec
         distro/fedora/matugen/matugen.spec
         distro/fedora/ghostty/ghostty.spec
@@ -1268,8 +1268,8 @@ if [[ -n "${COPR_REBUILD_COUNT:-}" || -n "${COPR_REBUILD_PACKAGE:-}" ]]; then
     case "${COPR_REBUILD_PACKAGE}" in
         quickshell) _copr_bump_spec_release distro/fedora/quickshell/quickshell.spec ;;
         quickshell-git) _copr_bump_spec_release distro/fedora/quickshell/quickshell-git.spec ;;
-        dux-qt-base) _copr_bump_spec_release distro/fedora/dux-qt-base/dux-qt-base.spec ;;
-        dux-qt-base-git) _copr_bump_spec_release distro/fedora/dux-qt-base/dux-qt-base-git.spec ;;
+        dux-qt-runtime) _copr_bump_spec_release distro/fedora/dux-qt-runtime/dux-qt-runtime.spec ;;
+        dux-qt-runtime-git) _copr_bump_spec_release distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec ;;
         dux-gop) _copr_bump_spec_release distro/fedora/dux-gop/dux-gop.spec ;;
         matugen) _copr_bump_spec_release distro/fedora/matugen/matugen.spec ;;
         ghostty) _copr_bump_spec_release distro/fedora/ghostty/ghostty.spec ;;

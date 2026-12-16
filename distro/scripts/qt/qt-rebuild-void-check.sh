@@ -8,7 +8,7 @@ cd "$REPO_ROOT"
 
 QT_WATCH_PACKAGES="${QT_WATCH_PACKAGES:-qt6-base qt6-declarative qt6-wayland}"
 QT_ARCHES="${QT_ARCHES:-x86_64}"
-QT_REBUILD_TEMPLATES="${QT_REBUILD_TEMPLATES:-distro/void/srcpkgs/dux-qt-base/template}"
+QT_REBUILD_TEMPLATES="${QT_REBUILD_TEMPLATES:-distro/void/srcpkgs/dux-qt-runtime/template}"
 QT_BASELINE="${QT_BASELINE:-distro/void/qt6-baseline.json}"
 VOID_REPO="${VOID_REPO:-https://repo-default.voidlinux.org/current}"
 GITHUB_OUTPUT="${GITHUB_OUTPUT:-/dev/null}"

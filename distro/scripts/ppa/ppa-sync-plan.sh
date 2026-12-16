@@ -35,8 +35,8 @@ PACKAGES=(
     "dux-gop:duxlabs-dev/dux-gop:release"
     "dux-greeter:duxlabs-dev/dux-greeter:release"
     "dux-greeter-git:duxlabs-dev/dux-greeter:git"
-    "dux-qt-base:duxlabs-dev/dux-qt-base:release"
-    "dux-qt-base-git:duxlabs-dev/dux-qt-base:git"
+    "dux-qt-runtime:duxlabs-dev/dux-qt-runtime:release"
+    "dux-qt-runtime-git:duxlabs-dev/dux-qt-runtime:git"
 )
 
 # On duxlabs the old names ship as transitional binaries, which must sort above the last upload under the old name
@@ -47,6 +47,8 @@ declare -A OLD_NAME=(
     [dux-gop]=dgop
     [dux-greeter]=dms-greeter
     [dux-greeter-git]=dms-greeter-git
+    [dux-qt-runtime]=dux-qt-base
+    [dux-qt-runtime-git]=dux-qt-base-git
 )
 
 # Release assets that must exist before a stable upload is planned ("<package>:<asset with {version}>").
@@ -237,8 +239,8 @@ include_package() {
 
 TARGETS=()
 
-# 2.2-era packages with no legacy twin, and git snapshots that need dux-qt-base; the legacy owner never gets them
-DUXLABS_ONLY=(dux-qt-base dux-qt-base-git dux-files-git dux-edit dux-edit-git dux-icons dux-calendar-git dux-greeter-git)
+# 2.2-era packages with no legacy twin, and git snapshots that need dux-qt-runtime; the legacy owner never gets them
+DUXLABS_ONLY=(dux-qt-runtime dux-qt-runtime-git dux-files-git dux-edit dux-edit-git dux-icons dux-calendar-git dux-greeter-git)
 
 duxlabs_only() {
     local name="$1" p

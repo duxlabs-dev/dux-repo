@@ -11,7 +11,7 @@ Each builds from source from its upstream release.
 | `dux-files` | `dfiles` | [duxlabs-dev/dux-files](https://github.com/duxlabs-dev/dux-files) | File manager |
 | `dux-edit` | `dux-edit`, `dedit` | [duxlabs-dev/dux-edit](https://github.com/duxlabs-dev/dux-edit) | Text and document editor |
 | `dux-icons` | `dux-icons` | [duxlabs-dev/dux-icons](https://github.com/duxlabs-dev/dux-icons) | Icon theme generator (Material colors) |
-| `dux-qt-base` | `libdux-qt-base.so.0` | [duxlabs-dev/dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base) | Quickshell QML runtime shared library (`-devel` split) |
+| `dux-qt-runtime` | `libdux-qt-runtime.so.0` | [duxlabs-dev/dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime) | Quickshell QML runtime shared library (`-devel` split) |
 | `dux-greeter` | `dms-greeter` | [duxlabs-dev/dux-greeter](https://github.com/duxlabs-dev/dux-greeter) | greetd login screen (stable release) |
 | `dux-greeter-git` | `dms-greeter` | [duxlabs-dev/dux-greeter](https://github.com/duxlabs-dev/dux-greeter) | greetd login screen (master snapshot) |
 
@@ -19,12 +19,12 @@ Each builds from source from its upstream release.
 standalone app. The `dms` / `dms-git` Void packages live in the
 [Dux Shell repo](https://github.com/duxlabs-dev/dux-shell/tree/master/distro/void).
 
-`run-xbps.yml` builds every package here (`run-qt-rebuild-void.yml` bumps `dux-qt-base` when Void moves qt6), the greeter from a fresh
+`run-xbps.yml` builds every package here (`run-qt-rebuild-void.yml` bumps `dux-qt-runtime` when Void moves qt6), the greeter from a fresh
 `dux-greeter` clone (`distro/scripts/void/void-build.sh`), and publishes them
 all to `https://void.duxlabs.dev/dux-repo/current`.
 
 In `dux-repo/current` the old names (`dgop`, `danksearch`, `dankcalendar`,
-`dms-greeter`, `dms-greeter-git`) are transitional meta packages:
+`dms-greeter`, `dms-greeter-git`, `dux-qt-base`) are transitional meta packages:
 `xbps-install -Su` moves existing installs to the new names.
 
 While `LEGACY_MIRROR` is on, the same run also builds the old names as real

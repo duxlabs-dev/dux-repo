@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: "0 */6 * * *" # Every 6 hours (00:00, 06:00, 12:00, 18:00 UTC)
   repository_dispatch:
-    types: [greeter-git, greeter-release, suite-release, qt-base-release]
+    types: [greeter-git, greeter-release, suite-release, qt-base-release, qt-runtime-release]
   workflow_dispatch:
     inputs:
       package:
@@ -20,7 +20,7 @@ on:
           - dux-gop
           - dux-files
           - dux-edit
-          - dux-qt-base
+          - dux-qt-runtime
           - dux-greeter
           - dux-greeter-git
           - dux-icons
@@ -73,13 +73,13 @@ jobs:
           SELECTED: ${{ github.event.inputs.package || 'all' }}
         run: |
           # Transitional old-name metas last: xbps-src needs their targets built first.
-          ALL="dux-gop dux-search dux-calendar dux-files dux-qt-base dux-edit dux-icons dux-greeter-git dux-greeter dgop danksearch dankcalendar dms-greeter-git dms-greeter"
+          ALL="dux-gop dux-search dux-calendar dux-files dux-qt-runtime dux-edit dux-icons dux-greeter-git dux-greeter dux-qt-base dgop danksearch dankcalendar dms-greeter-git dms-greeter"
           case "$EVENT_NAME" in
             repository_dispatch)
               case "$DISPATCH_TYPE" in
                 greeter-git)     PACKAGES="dux-greeter-git" ;;
                 greeter-release) PACKAGES="dux-greeter" ;;
-                qt-base-release) PACKAGES="dux-qt-base" ;;
+                qt-base-release|qt-runtime-release) PACKAGES="dux-qt-runtime dux-qt-base" ;;
                 suite-release)   PACKAGES="$ALL" ;;
                 *) echo "Unknown dispatch type: $DISPATCH_TYPE" >&2; exit 1 ;;
               esac
@@ -87,6 +87,8 @@ jobs:
             *)
               if [ "$SELECTED" = "all" ]; then
                 PACKAGES="$ALL"
+              elif [ "$SELECTED" = "dux-qt-runtime" ]; then
+                PACKAGES="dux-qt-runtime dux-qt-base"
               else
                 PACKAGES="$SELECTED"
               fi
@@ -240,7 +242,7 @@ jobs:
             (cd "$VOID_PACKAGES_DIR" && ./xbps-src pkg "$pkg") &&
             rm -f "$REPOSITORY_DIR/current/$file" &&
             cp -L "$VOID_PACKAGES_DIR/hostdir/binpkgs/$file" "$REPOSITORY_DIR/current/" || return 1
-            # subpackages (dux-qt-base-devel) ship next to the main package
+            # subpackages (dux-qt-runtime-devel) ship next to the main package
             local sub="${pkg}-devel-${ver}_${rev}.x86_64.xbps"
             if [ -f "$VOID_PACKAGES_DIR/hostdir/binpkgs/$sub" ]; then
               rm -f "$REPOSITORY_DIR/current/$sub" &&

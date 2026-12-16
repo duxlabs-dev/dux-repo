@@ -1,0 +1,12 @@
+dux-qt-runtime-git (0.4.83+git1007.1e4dee0ppa1) stonking; urgency=medium
+
+  * rename from dux-qt-base-git, libdux-qt-base0-git and libdux-qt-base-git-dev
+    become transitional packages
+
+ -- Dux Labs <DuxLabsDev@gmail.com>  Tue, 15 Dec 2026 10:00:00 +0000
+
+dux-qt-base-git (0.3.2+git913.032cf5eppa1) stonking; urgency=medium
+
+  * Git snapshot (commit 913: 032cf5e)
+
+ -- Dux Labs <DuxLabsDev@gmail.com>  Sat, 07 Nov 2026 10:00:00 +0000

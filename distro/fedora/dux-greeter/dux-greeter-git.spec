@@ -30,8 +30,8 @@ BuildRequires:  systemd-rpm-macros
 
 Requires:       greetd
 Requires(post): greetd
-Requires:       (dux-qt-base-git or dux-qt-base)
-Recommends:     dux-qt-base-git
+Requires:       (dux-qt-runtime-git or dux-qt-runtime)
+Recommends:     dux-qt-runtime-git
 Requires:       policycoreutils-python-utils
 Requires(pre):  shadow-utils
 Requires(post): shadow-utils

@@ -1,0 +1,12 @@
+dux-qt-runtime (0.4.82ppa1) stonking; urgency=medium
+
+  * rename from dux-qt-base, libdux-qt-base0 and libdux-qt-base-dev
+    become transitional packages
+
+ -- Dux Labs <DuxLabsDev@gmail.com>  Tue, 15 Dec 2026 10:00:00 +0000
+
+dux-qt-base (0.3.2ppa1) stonking; urgency=medium
+
+  * initial library packaging
+
+ -- Dux Labs <DuxLabsDev@gmail.com>  Sat, 07 Nov 2026 10:00:00 +0000

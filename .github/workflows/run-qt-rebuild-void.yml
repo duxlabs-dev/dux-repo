@@ -1,6 +1,6 @@
 name: Rebuild for Void Qt updates
 
-# Our XBPS repo builds dux-qt-base against whatever qt6 Void ships; Void does
+# Our XBPS repo builds dux-qt-runtime against whatever qt6 Void ships; Void does
 # not rebuild it for us, so a qt6 bump there needs a template revision bump and
 # a fresh build. Checks hourly, like the Fedora, Debian and Arch watchers.
 
@@ -48,7 +48,7 @@ jobs:
           BUMPED: ${{ steps.check.outputs.bumped }}
           SUMMARY: ${{ steps.check.outputs.summary }}
         run: |
-          git add distro/void/qt6-baseline.json distro/void/srcpkgs/dux-qt-base/template
+          git add distro/void/qt6-baseline.json distro/void/srcpkgs/dux-qt-runtime/template
           if [[ "$BUMPED" == "true" ]]; then
             git commit -m "ci: rebuild void qt packages for $SUMMARY"
           else

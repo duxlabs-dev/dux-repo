@@ -42,7 +42,7 @@ if [[ $# -lt 1 ]]; then
     error "Usage: $0 <package-name>"
     echo ""
     echo "Available packages:"
-    echo "  cli11, quickshell, quickshell-git, dux-qt-base, dux-qt-base-git, dux-calendar, dux-calendar-git, dux-files, dux-files-git,"
+    echo "  cli11, quickshell, quickshell-git, dux-qt-runtime, dux-qt-runtime-git, dux-calendar, dux-calendar-git, dux-files, dux-files-git,"
     echo "  dux-edit, dux-edit-git, dux-greeter, dux-greeter-git, dux-icons,"
     echo "  dux-gop, matugen, ghostty, dux-search, material-symbols-fonts, qt6ct-kde,"
     echo "  greetd, gtk4-layer-shell, cava, alacritty, xwayland-satellite (EL10 only)"
@@ -61,7 +61,7 @@ declare -A LEGACY_NAME=(
 )
 if [[ "$COPR_OWNER" == "avengemedia" ]]; then
     case "$PACKAGE" in
-        dux-qt-base|dux-qt-base-git|dux-files-git|dux-edit|dux-edit-git|dux-icons|dux-calendar-git|dux-greeter-git|dankcalendar-git|dms-greeter-git)
+        dux-qt-runtime|dux-qt-runtime-git|dux-files-git|dux-edit|dux-edit-git|dux-icons|dux-calendar-git|dux-greeter-git|dankcalendar-git|dms-greeter-git)
             error "$PACKAGE is not published to the legacy $COPR_OWNER project"
             exit 1
             ;;
@@ -83,8 +83,8 @@ if [[ "$PACKAGE" == "material-symbols-fonts" ]]; then
     SPEC_FILE="$REPO_ROOT/distro/fedora/fonts/material-symbols-fonts.spec"
 elif [[ "$PACKAGE" == "quickshell-git" ]]; then
     SPEC_FILE="$REPO_ROOT/distro/fedora/quickshell/quickshell-git.spec"
-elif [[ "$PACKAGE" == "dux-qt-base-git" ]]; then
-    SPEC_FILE="$REPO_ROOT/distro/fedora/dux-qt-base/dux-qt-base-git.spec"
+elif [[ "$PACKAGE" == "dux-qt-runtime-git" ]]; then
+    SPEC_FILE="$REPO_ROOT/distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec"
 elif [[ "$PACKAGE" == "dux-calendar-git" ]]; then
     SPEC_FILE="$REPO_ROOT/distro/fedora/dux-calendar/dux-calendar-git.spec"
 elif [[ "$PACKAGE" == "dux-files-git" ]]; then

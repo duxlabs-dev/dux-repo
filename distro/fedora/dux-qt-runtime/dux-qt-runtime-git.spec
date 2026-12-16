@@ -1,0 +1,286 @@
+# dux-qt-runtime git snapshots (Fedora/Copr). Conflicts with stable dux-qt-runtime; packages that need the runtime accept either one.
+# %%global commit/commits/snapdate/tag are rewritten by copr-update.sh; tag is one patch above the latest stable release.
+
+%global commit      1e4dee0527af4718b30093e6d2d5c5992ed857b3
+%global commits     1007
+%global snapdate    20261216
+%global tag         0.4.83
+
+Name:           dux-qt-runtime-git
+Version:        %{tag}^%{commits}.git%(c=%{commit}; echo ${c:0:7})
+Release:        1%{?dist}
+Summary:        Quickshell QML runtime as a shared library with a C entry point (git)
+
+License:        LGPL-3.0-only
+URL:            https://github.com/duxlabs-dev/dux-qt-runtime
+Source0:        %{url}/archive/%{commit}/dux-qt-runtime-%{commit}.tar.gz
+
+BuildRequires:  cmake
+BuildRequires:  gcc-c++
+BuildRequires:  ninja-build
+BuildRequires:  pkgconfig
+BuildRequires:  cmake(Qt6Core) >= 6.8.0
+BuildRequires:  cmake(Qt6DBus)
+BuildRequires:  cmake(Qt6Network)
+BuildRequires:  cmake(Qt6Qml)
+BuildRequires:  cmake(Qt6Quick)
+BuildRequires:  cmake(Qt6QuickControls2)
+BuildRequires:  cmake(Qt6ShaderTools)
+BuildRequires:  cmake(Qt6WaylandClient)
+BuildRequires:  cmake(Qt6Widgets)
+BuildRequires:  qt6-qtbase-private-devel
+BuildRequires:  pkgconfig(CLI11)
+BuildRequires:  cpptrace-devel
+BuildRequires:  libdwarf-devel
+BuildRequires:  pkgconfig(libzstd)
+BuildRequires:  pkgconfig(egl)
+BuildRequires:  pkgconfig(gbm)
+BuildRequires:  pkgconfig(glib-2.0)
+BuildRequires:  pkgconfig(gobject-2.0)
+BuildRequires:  pkgconfig(libdrm)
+BuildRequires:  pkgconfig(libpipewire-0.3)
+BuildRequires:  pkgconfig(pam)
+BuildRequires:  pkgconfig(polkit-agent-1)
+BuildRequires:  pkgconfig(polkit-gobject-1)
+BuildRequires:  pkgconfig(wayland-client)
+BuildRequires:  pkgconfig(wayland-protocols) >= 1.41
+BuildRequires:  pkgconfig(xcb)
+BuildRequires:  pkgconfig(xkbcommon)
+BuildRequires:  spirv-tools
+BuildRequires:  vulkan-headers
+BuildRequires:  wayland-devel
+
+Requires:       qt6-qtwayland%{?_isa}
+Recommends:     qt6-qtsvg%{?_isa}
+
+Provides:       dux-qt-base-git = %{version}-%{release}
+Obsoletes:      dux-qt-base-git < %{version}-%{release}
+Conflicts:      dux-qt-runtime
+Conflicts:      dux-qt-base
+
+%description
+Quickshell QML runtime, built as libdux-qt-runtime.so from the master branch.
+Exposes the quickshell command line as dqr_main() so Go and C programs can
+embed it. QML modules are compiled into the library. Also ships
+libdux-qt-base.so.0, which forwards the old dqb_* entry points so programs
+built against dux-qt-base keep working.
+
+%package        devel
+Summary:        Development files for %{name}
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+Requires:       pkgconfig
+Provides:       dux-qt-base-git-devel = %{version}-%{release}
+Obsoletes:      dux-qt-base-git-devel < %{version}-%{release}
+Conflicts:      dux-qt-runtime-devel
+Conflicts:      dux-qt-base-devel
+
+%description    devel
+Header and pkg-config file for linking against libdux-qt-runtime. Go consumers
+use `#cgo pkg-config: dux-qt-runtime`.
+
+%prep
+%autosetup -n dux-qt-runtime-%{commit} -p1
+
+%build
+%cmake -GNinja \
+        -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DCMAKE_INSTALL_LIBDIR=%{_lib} \
+        -DDISTRIBUTOR="Fedora COPR (%{name})" \
+        -DGIT_REVISION="%{commit}"
+%cmake_build
+
+%install
+%cmake_install
+
+%files
+%license LICENSE LICENSE-GPL
+%doc README.md UPSTREAM.md
+%{_libdir}/libdux-qt-runtime.so.0
+%{_libdir}/libdux-qt-runtime.so.0.*
+%{_libdir}/libdux-qt-base.so.0
+%{_datadir}/dux-qt-runtime/
+
+%files devel
+%doc BUILD.md
+%{_includedir}/dux-qt-runtime/
+%{_libdir}/libdux-qt-runtime.so
+%{_libdir}/pkgconfig/dux-qt-runtime.pc
+
+%changelog
+* Tue Dec 15 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.82^1004.git12a2de6-1
+- update to 0.4.82^1004.git12a2de6
+
+* Mon Dec 14 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.82^1003.gitea3d793-1
+- update to 0.4.82^1003.gitea3d793
+
+* Sat Dec 12 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.81^1001.gitbd5007c-1
+- update to 0.4.81^1001.gitbd5007c
+
+* Sat Dec 12 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.80^999.gitd62b1ad-2
+- rebuild for qt6-qtbase-6.11.3-1.fc44 (f44), qt6-qtdeclarative-6.11.3-1.fc44
+  (f44), qt6-qtwayland-6.11.3-1.fc44 (f44), qt6-qtbase-6.12.1-1.fc45 (f45),
+  qt6-qtdeclarative-6.12.1-1.fc45 (f45), qt6-qtwayland-6.12.1-1.fc45 (f45)
+
+* Fri Dec 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.80^999.gitd62b1ad-1
+- update to 0.4.80^999.gitd62b1ad
+
+* Fri Dec 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.79^996.git56cc551-1
+- update to 0.4.79^996.git56cc551
+
+* Fri Dec 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^994.gitd02219b-1
+- update to 0.4.78^994.gitd02219b
+
+* Fri Dec 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^993.git17eca70-1
+- update to 0.4.78^993.git17eca70
+
+* Wed Dec 09 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^991.git5045e5a-1
+- update to 0.4.78^991.git5045e5a
+
+* Wed Dec 09 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^990.git937fcdb-4
+- rebuild for qt6-qtbase-6.11.2-4.fc45 (f45)
+
+* Tue Dec 08 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^990.git937fcdb-3
+- rebuild for qt6-qtbase-6.11.2-4.fc44 (f44)
+
+* Mon Dec 07 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^990.git937fcdb-1
+- update to 0.4.78^990.git937fcdb
+
+* Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^988.git6c2af17-2
+- rebuild for qt6-qtbase-6.12.1-1.fc46 (rawhide),
+  qt6-qtdeclarative-6.12.1-1.fc46 (rawhide), qt6-qtwayland-6.12.1-1.fc46
+  (rawhide)
+
+* Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.78^988.git6c2af17-1
+- update to 0.4.78^988.git6c2af17
+
+* Sun Dec 06 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.77^986.gitfd3f447-1
+- update to 0.4.77^986.gitfd3f447
+
+* Sat Dec 05 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.76^983.gitf6514df-2
+- rebuild for qt6-qtbase-6.12.0-2.fc46 (rawhide)
+
+* Mon Nov 30 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.76^983.gitf6514df-1
+- update to 0.4.76^983.gitf6514df
+
+* Sun Nov 29 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.75^981.git6579f42-1
+- update to 0.4.75^981.git6579f42
+
+* Sat Nov 28 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.75^980.git053a45d-1
+- update to 0.4.75^980.git053a45d
+
+* Sat Nov 28 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.75^979.git8fe0fab-1
+- update to 0.4.75^979.git8fe0fab
+
+* Fri Nov 27 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.75^978.git3a8054f-1
+- update to 0.4.75^978.git3a8054f
+
+* Fri Nov 27 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.74^969.gitbdefeaa-1
+- update to 0.4.74^969.gitbdefeaa
+
+* Wed Nov 25 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.74^968.git710bf79-1
+- update to 0.4.74^968.git710bf79
+
+* Wed Nov 25 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.74^967.git1f768a3-1
+- update to 0.4.74^967.git1f768a3
+
+* Sun Nov 22 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.74^966.git0ea003e-1
+- update to 0.4.74^966.git0ea003e
+
+* Sat Nov 21 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.73^965.git43b158f-1
+- update to 0.4.73^965.git43b158f
+
+* Fri Nov 20 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.73^963.gitff6ffc4-1
+- update to 0.4.73^963.gitff6ffc4
+
+* Fri Nov 20 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.73^962.git75d4524-1
+- update to 0.4.73^962.git75d4524
+
+* Fri Nov 20 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.7.1^960.git0ed1bfd-1
+- update to 0.4.7.1^960.git0ed1bfd
+
+* Thu Nov 19 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.7.1^959.git54bd060-1
+- update to 0.4.7.1^959.git54bd060
+
+* Wed Nov 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.7.1^958.gitcd7f727-1
+- update to 0.4.7.1^958.gitcd7f727
+
+* Wed Nov 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.7.1^957.git6e0d766-1
+- update to 0.4.7.1^957.git6e0d766
+
+* Wed Nov 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.8^955.gitf7e8816-1
+- update to 0.4.8^955.gitf7e8816
+
+* Tue Nov 17 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.8^953.git8a8c694-1
+- update to 0.4.8^953.git8a8c694
+
+* Tue Nov 17 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.7^951.git070a588-1
+- update to 0.4.7^951.git070a588
+
+* Mon Nov 16 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.6^949.git429ec2b-1
+- update to 0.4.6^949.git429ec2b
+
+* Sun Nov 15 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.6^948.giteddabb1-1
+- update to 0.4.6^948.giteddabb1
+
+* Fri Nov 13 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.5^946.git7734c4c-1
+- update to 0.4.5^946.git7734c4c
+
+* Fri Nov 13 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.4^945.gita879ec6-2
+- rebuild for qt6-qtdeclarative-6.11.2-3.fc44 (f44)
+
+* Fri Nov 13 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.4^945.gita879ec6-1
+- update to 0.4.4^945.gita879ec6
+
+* Fri Nov 13 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.3^942.git00aac06-1
+- update to 0.4.3^942.git00aac06
+
+* Thu Nov 12 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.3^941.git53c2830-1
+- update to 0.4.3^941.git53c2830
+
+* Thu Nov 12 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.2^939.gitc15e6fc-2
+- rebuild for qt6-qtdeclarative-6.11.2-3.fc45 (f45)
+
+* Wed Nov 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.2^939.gitc15e6fc-1
+- update to 0.4.2^939.gitc15e6fc
+
+* Wed Nov 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.1^938.gite201265-2
+- rebuild for qt6-qtdeclarative-6.12.0-2.fc46 (rawhide)
+
+* Wed Nov 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.1^938.gite201265-1
+- update to 0.4.1^938.gite201265
+
+* Wed Nov 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.10^936.git5f41fd5-1
+- update to 0.3.10^936.git5f41fd5
+
+* Wed Nov 11 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.9^935.git549921b-1
+- update to 0.3.9^935.git549921b
+
+* Tue Nov 10 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.8^934.git2015943-1
+- update to 0.3.8^934.git2015943
+
+* Tue Nov 10 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.8^933.gitcabe723-1
+- update to 0.3.8^933.gitcabe723
+
+* Tue Nov 10 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.6^930.git6a3a736-1
+- update to 0.3.6^930.git6a3a736
+
+* Tue Nov 10 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.6^927.git93a1772-1
+- update to 0.3.6^927.git93a1772
+
+* Mon Nov 09 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.5^921.git73f963e-1
+- update to 0.3.5^921.git73f963e
+
+* Sun Nov 08 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.5^920.gitdbeec85-1
+- update to 0.3.5^920.gitdbeec85
+
+* Sun Nov 08 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.5^919.gita496d89-1
+- update to 0.3.5^919.gita496d89
+
+* Sat Nov 07 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.3^917.git64ec3a8-1
+- update to 0.3.3^917.git64ec3a8
+
+* Sat Nov 07 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.3.3^916.git67f3cc6-1
+- update to 0.3.3^916.git67f3cc6
+
+* Sat Nov 07 2026 Avenge Media <AvengeMedia.US@gmail.com> - 0.3.3^897.git032cf5e-1
+- initial git snapshot packaging

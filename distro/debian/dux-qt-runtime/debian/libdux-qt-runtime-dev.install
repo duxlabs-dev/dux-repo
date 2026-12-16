@@ -1,0 +1,3 @@
+usr/include/dux-qt-runtime
+usr/lib/*/libdux-qt-runtime.so
+usr/lib/*/pkgconfig/dux-qt-runtime.pc

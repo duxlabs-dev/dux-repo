@@ -16,9 +16,9 @@ PPA_NAME="${PPA_NAME:-dux-repo}"
 PPA_ARCHIVES="${PPA_ARCHIVES:-$PPA_OWNER/$PPA_NAME}"
 PPA_SERIES="${PPA_SERIES:-resolute stonking}"
 LAUNCHPAD_API="${LAUNCHPAD_API:-https://api.launchpad.net/1.0}"
-QT_DEB_PACKAGES="${QT_DEB_PACKAGES:-quickshell quickshell-git dux-qt-base dux-qt-base-git}"
+QT_DEB_PACKAGES="${QT_DEB_PACKAGES:-quickshell quickshell-git dux-qt-runtime dux-qt-runtime-git}"
 # source package -> binary package whose Depends carry the qt6-base-private-abi
-declare -A QT_DEB_BINARY=([dux-qt-base]=libdux-qt-base0 [dux-qt-base-git]=libdux-qt-base0-git)
+declare -A QT_DEB_BINARY=([dux-qt-runtime]=libdux-qt-runtime0 [dux-qt-runtime-git]=libdux-qt-runtime0-git)
 QT_BASELINE="${QT_BASELINE:-distro/qt6-baseline-deb.json}"
 GITHUB_OUTPUT="${GITHUB_OUTPUT:-/dev/null}"
 
