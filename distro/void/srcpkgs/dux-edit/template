@@ -1,14 +1,14 @@
 # Template file for 'dux-edit'
 #
-# Standalone Dux Labs text editor; installs the 'dux-edit' binary (and the
-# 'dedit' alias) with the Quickshell UI embedded (-tags withshell).
+# Standalone Dux Labs text editor; installs the 'dedit' binary with the
+# Quickshell UI embedded (-tags withshell).
 pkgname=dux-edit
 version=0.2.4
 revision=1
 build_style=go
 build_wrksrc="core"
 go_import_path="github.com/duxlabs-dev/dux-edit/core"
-go_package="${go_import_path}/cmd/dux-edit"
+go_package="${go_import_path}/cmd/dedit"
 go_build_tags="withshell"
 go_ldflags="-X main.Version=${version}"
 short_desc="Text and document editor for the Dux Labs desktop"
@@ -17,9 +17,9 @@ license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-edit"
 changelog="https://github.com/duxlabs-dev/dux-edit/releases"
 # Release tarball ships the dux-qml-common submodule and vendored Go modules
-distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dux-edit-${version}.tar.gz"
+distfiles="https://github.com/duxlabs-dev/dux-edit/releases/download/v${version}/dedit-${version}.tar.gz"
 checksum=8425c57cba7bb9a5dbd73b1a6409bc3596869e8c77bef3876cad4bb4bc0ed297
-wrksrc="dux-edit-${version}"
+wrksrc="dedit-${version}"
 
 depends="dux-qt-runtime>=0.4.3 qt6-declarative"
 
@@ -35,8 +35,6 @@ pre_build() {
 }
 
 post_install() {
-	ln -sf dux-edit "${DESTDIR}/usr/bin/dedit"
-
 	# Desktop integration (UI is embedded in the binary; no QML install)
 	vinstall "${wrksrc}/assets/dev.duxlabs.edit.desktop" 644 usr/share/applications
 	vinstall "${wrksrc}/assets/dev.duxlabs.edit.svg" 644 usr/share/icons/hicolor/scalable/apps
@@ -48,9 +46,9 @@ post_install() {
 	vmkdir usr/share/zsh/site-functions
 	vmkdir usr/share/fish/vendor_completions.d
 	if [ -z "$CROSS_BUILD" ]; then
-		"${DESTDIR}/usr/bin/dux-edit" completion bash > "${DESTDIR}/usr/share/bash-completion/completions/dux-edit"
-		"${DESTDIR}/usr/bin/dux-edit" completion zsh  > "${DESTDIR}/usr/share/zsh/site-functions/_dux-edit"
-		"${DESTDIR}/usr/bin/dux-edit" completion fish > "${DESTDIR}/usr/share/fish/vendor_completions.d/dux-edit.fish"
+		"${DESTDIR}/usr/bin/dedit" completion bash > "${DESTDIR}/usr/share/bash-completion/completions/dedit"
+		"${DESTDIR}/usr/bin/dedit" completion zsh  > "${DESTDIR}/usr/share/zsh/site-functions/_dedit"
+		"${DESTDIR}/usr/bin/dedit" completion fish > "${DESTDIR}/usr/share/fish/vendor_completions.d/dedit.fish"
 	fi
 
 	vlicense "${wrksrc}/LICENSE"

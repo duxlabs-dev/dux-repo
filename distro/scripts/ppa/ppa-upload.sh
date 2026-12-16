@@ -1264,29 +1264,29 @@ case "$PACKAGE_KIND" in
         RELEASE_URL="https://github.com/duxlabs-dev/dux-edit/releases/download/v${VERSION}"
 
         for arch in amd64 arm64; do
-            if [ ! -f "dux-edit-${arch}" ]; then
-                info "Downloading dux-edit binary for ${arch}..."
-                if ! wget -O "dux-edit-${arch}.gz" "${RELEASE_URL}/dux-edit-linux-${arch}.gz"; then
-                    error "Failed to download dux-edit-linux-${arch}.gz"
+            if [ ! -f "dedit-${arch}" ]; then
+                info "Downloading dedit binary for ${arch}..."
+                if ! wget -O "dedit-${arch}.gz" "${RELEASE_URL}/dedit-linux-${arch}.gz"; then
+                    error "Failed to download dedit-linux-${arch}.gz"
                     exit 1
                 fi
-                gunzip "dux-edit-${arch}.gz"
-                chmod +x "dux-edit-${arch}"
+                gunzip "dedit-${arch}.gz"
+                chmod +x "dedit-${arch}"
                 success "${arch} binary downloaded"
             fi
         done
 
         # Desktop, metainfo and polkit files and the license come from the release source tarball
         if [ ! -d "assets" ]; then
-            info "Extracting assets from dux-edit-${VERSION}.tar.gz..."
-            if ! wget -O dux-edit-src.tar.gz "${RELEASE_URL}/dux-edit-${VERSION}.tar.gz"; then
-                error "Failed to download dux-edit-${VERSION}.tar.gz"
+            info "Extracting assets from dedit-${VERSION}.tar.gz..."
+            if ! wget -O dedit-src.tar.gz "${RELEASE_URL}/dedit-${VERSION}.tar.gz"; then
+                error "Failed to download dedit-${VERSION}.tar.gz"
                 exit 1
             fi
-            tar -xzf dux-edit-src.tar.gz --strip-components=1 \
-                "dux-edit-${VERSION}/assets" \
-                "dux-edit-${VERSION}/LICENSE"
-            rm -f dux-edit-src.tar.gz
+            tar -xzf dedit-src.tar.gz --strip-components=1 \
+                "dedit-${VERSION}/assets" \
+                "dedit-${VERSION}/LICENSE"
+            rm -f dedit-src.tar.gz
             success "Assets extracted"
         fi
         ;;

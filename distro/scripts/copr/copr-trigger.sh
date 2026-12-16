@@ -472,7 +472,7 @@ fi
 if [[ "$BUILD_DUX_EDIT" == true ]] || [[ "$FORCE_PACKAGE" == "dux-edit" ]]; then
     DUX_EDIT_VERSION=$(grep -oP '^Version:\s+\K[0-9.]+' distro/fedora/dux-edit/dux-edit.spec || echo "")
     if [[ -n "$DUX_EDIT_VERSION" ]] && curl -sfIL -o /dev/null \
-        "https://github.com/duxlabs-dev/dux-edit/releases/download/v${DUX_EDIT_VERSION}/dux-edit-${DUX_EDIT_VERSION}.tar.gz"; then
+        "https://github.com/duxlabs-dev/dux-edit/releases/download/v${DUX_EDIT_VERSION}/dedit-${DUX_EDIT_VERSION}.tar.gz"; then
         trigger_build "dux-edit" "distro/fedora/dux-edit/dux-edit.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
     else
         echo "⏭️  Skipping dux-edit: no upstream release tarball for v${DUX_EDIT_VERSION:-?} yet"

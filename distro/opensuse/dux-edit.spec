@@ -8,8 +8,8 @@ Summary:        Text and document editor for the Dux Labs desktop
 License:        MIT
 URL:            https://github.com/duxlabs-dev/dux-edit
 Source0:        dux-edit-%{version}.tar.gz
-Source1:        https://github.com/duxlabs-dev/dux-edit/releases/download/v%{version}/dux-edit-linux-amd64.gz
-Source2:        https://github.com/duxlabs-dev/dux-edit/releases/download/v%{version}/dux-edit-linux-arm64.gz
+Source1:        https://github.com/duxlabs-dev/dux-edit/releases/download/v%{version}/dedit-linux-amd64.gz
+Source2:        https://github.com/duxlabs-dev/dux-edit/releases/download/v%{version}/dedit-linux-arm64.gz
 
 Requires:       (libdux-qt-runtime0 >= 0.4.3 or libdux-qt-runtime0-git >= 0.4.3)
 Recommends:     libdux-qt-runtime0
@@ -31,22 +31,21 @@ document work and carries its own QML UI, run on dux-qt-runtime.
 %prep
 %setup -q -n dux-edit-%{version}
 %ifarch x86_64
-gunzip -c %{SOURCE1} > dux-edit
+gunzip -c %{SOURCE1} > dedit
 %endif
 %ifarch aarch64
-gunzip -c %{SOURCE2} > dux-edit
+gunzip -c %{SOURCE2} > dedit
 %endif
-chmod +x dux-edit
+chmod +x dedit
 
 %build
 mkdir -p completions
-./dux-edit completion bash > completions/dux-edit
-./dux-edit completion zsh > completions/_dux-edit
-./dux-edit completion fish > completions/dux-edit.fish
+./dedit completion bash > completions/dedit
+./dedit completion zsh > completions/_dedit
+./dedit completion fish > completions/dedit.fish
 
 %install
-install -Dm755 dux-edit %{buildroot}%{_bindir}/dux-edit
-ln -sf dux-edit %{buildroot}%{_bindir}/dedit
+install -Dm755 dedit %{buildroot}%{_bindir}/dedit
 
 install -Dm644 assets/dev.duxlabs.edit.svg \
     %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.edit.svg
@@ -60,16 +59,15 @@ install -Dm644 assets/dev.duxlabs.edit.metainfo.xml \
 install -Dm644 assets/dev.duxlabs.edit.policy \
     %{buildroot}%{_datadir}/polkit-1/actions/dev.duxlabs.edit.policy
 
-install -Dm644 completions/dux-edit \
-    %{buildroot}%{_datadir}/bash-completion/completions/dux-edit
-install -Dm644 completions/_dux-edit \
-    %{buildroot}%{_datadir}/zsh/site-functions/_dux-edit
-install -Dm644 completions/dux-edit.fish \
-    %{buildroot}%{_datadir}/fish/vendor_completions.d/dux-edit.fish
+install -Dm644 completions/dedit \
+    %{buildroot}%{_datadir}/bash-completion/completions/dedit
+install -Dm644 completions/_dedit \
+    %{buildroot}%{_datadir}/zsh/site-functions/_dedit
+install -Dm644 completions/dedit.fish \
+    %{buildroot}%{_datadir}/fish/vendor_completions.d/dedit.fish
 
 %files
 %license LICENSE
-%{_bindir}/dux-edit
 %{_bindir}/dedit
 %{_datadir}/applications/dev.duxlabs.edit.desktop
 %{_datadir}/metainfo/dev.duxlabs.edit.metainfo.xml
@@ -82,13 +80,13 @@ install -Dm644 completions/dux-edit.fish \
 %{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.edit.svg
 %dir %{_datadir}/bash-completion
 %dir %{_datadir}/bash-completion/completions
-%{_datadir}/bash-completion/completions/dux-edit
+%{_datadir}/bash-completion/completions/dedit
 %dir %{_datadir}/zsh
 %dir %{_datadir}/zsh/site-functions
-%{_datadir}/zsh/site-functions/_dux-edit
+%{_datadir}/zsh/site-functions/_dedit
 %dir %{_datadir}/fish
 %dir %{_datadir}/fish/vendor_completions.d
-%{_datadir}/fish/vendor_completions.d/dux-edit.fish
+%{_datadir}/fish/vendor_completions.d/dedit.fish
 
 %changelog
 * Tue Nov 17 2026 Dux Labs <DuxLabsDev@gmail.com> - 0.1.0-1

@@ -172,7 +172,7 @@ packages:
     build:
       language: go
       binary_release: true
-      binary_template: "dux-edit-linux-{arch}.gz"
+      binary_template: "dedit-linux-{arch}.gz"
     tarball:
       directory_name: "dux-edit-{version}"
       compression: gz

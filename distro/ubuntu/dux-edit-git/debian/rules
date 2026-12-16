@@ -23,15 +23,14 @@ override_dh_auto_build:
 		GOTOOLCHAIN=local CGO_ENABLED=0 go build -mod=vendor \
 		-tags withshell \
 		-ldflags="-s -w -X main.Version=$(UPSTREAM_VERSION) -X main.BuildTime=$(BUILD_TIME) -X main.Commit=$(COMMIT_HASH)" \
-		-o ../dux-edit ./cmd/dux-edit
+		-o ../dedit ./cmd/dedit
 	mkdir -p completions
-	./dux-edit completion bash > completions/dux-edit
-	./dux-edit completion zsh > completions/_dux-edit
-	./dux-edit completion fish > completions/dux-edit.fish
+	./dedit completion bash > completions/dedit
+	./dedit completion zsh > completions/_dedit
+	./dedit completion fish > completions/dedit.fish
 
 override_dh_auto_install:
-	install -Dm755 dux-edit debian/dux-edit-git/usr/bin/dux-edit
-	ln -sf dux-edit debian/dux-edit-git/usr/bin/dedit
+	install -Dm755 dedit debian/dux-edit-git/usr/bin/dedit
 	install -Dm644 assets/dev.duxlabs.edit.desktop \
 		debian/dux-edit-git/usr/share/applications/dev.duxlabs.edit.desktop
 	install -Dm644 assets/dev.duxlabs.edit.svg \
@@ -40,16 +39,16 @@ override_dh_auto_install:
 		debian/dux-edit-git/usr/share/metainfo/dev.duxlabs.edit.metainfo.xml
 	install -Dm644 assets/dev.duxlabs.edit.policy \
 		debian/dux-edit-git/usr/share/polkit-1/actions/dev.duxlabs.edit.policy
-	install -Dm644 completions/dux-edit \
-		debian/dux-edit-git/usr/share/bash-completion/completions/dux-edit
-	install -Dm644 completions/_dux-edit \
-		debian/dux-edit-git/usr/share/zsh/site-functions/_dux-edit
-	install -Dm644 completions/dux-edit.fish \
-		debian/dux-edit-git/usr/share/fish/vendor_completions.d/dux-edit.fish
+	install -Dm644 completions/dedit \
+		debian/dux-edit-git/usr/share/bash-completion/completions/dedit
+	install -Dm644 completions/_dedit \
+		debian/dux-edit-git/usr/share/zsh/site-functions/_dedit
+	install -Dm644 completions/dedit.fish \
+		debian/dux-edit-git/usr/share/fish/vendor_completions.d/dedit.fish
 
 override_dh_auto_test:
 	# Skip tests for git snapshot packaging
 
 override_dh_auto_clean:
-	rm -rf dux-edit completions .cache .go core/internal/shellembed/dist
+	rm -rf dedit completions .cache .go core/internal/shellembed/dist
 	dh_auto_clean

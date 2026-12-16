@@ -60,17 +60,16 @@ cd core
 CGO_ENABLED=0 go build \
     -tags withshell \
     -ldflags="-s -w -X main.Version=${VERSION} -X main.BuildTime=${BUILD_TIME} -X main.Commit=${COMMIT}" \
-    -o ../dux-edit ./cmd/dux-edit
+    -o ../dedit ./cmd/dedit
 cd ..
 
 mkdir -p completions
-./dux-edit completion bash > completions/dux-edit
-./dux-edit completion zsh > completions/_dux-edit
-./dux-edit completion fish > completions/dux-edit.fish
+./dedit completion bash > completions/dedit
+./dedit completion zsh > completions/_dedit
+./dedit completion fish > completions/dedit.fish
 
 %install
-install -Dm755 dux-edit %{buildroot}%{_bindir}/dux-edit
-ln -sf dux-edit %{buildroot}%{_bindir}/dedit
+install -Dm755 dedit %{buildroot}%{_bindir}/dedit
 
 install -Dm644 assets/dev.duxlabs.edit.svg \
     %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.edit.svg
@@ -84,17 +83,16 @@ install -Dm644 assets/dev.duxlabs.edit.metainfo.xml \
 install -Dm644 assets/dev.duxlabs.edit.policy \
     %{buildroot}%{_datadir}/polkit-1/actions/dev.duxlabs.edit.policy
 
-install -Dm644 completions/dux-edit \
-    %{buildroot}%{_datadir}/bash-completion/completions/dux-edit
-install -Dm644 completions/_dux-edit \
-    %{buildroot}%{_datadir}/zsh/site-functions/_dux-edit
-install -Dm644 completions/dux-edit.fish \
-    %{buildroot}%{_datadir}/fish/vendor_completions.d/dux-edit.fish
+install -Dm644 completions/dedit \
+    %{buildroot}%{_datadir}/bash-completion/completions/dedit
+install -Dm644 completions/_dedit \
+    %{buildroot}%{_datadir}/zsh/site-functions/_dedit
+install -Dm644 completions/dedit.fish \
+    %{buildroot}%{_datadir}/fish/vendor_completions.d/dedit.fish
 
 %files
 %license LICENSE
 %doc README.md
-%{_bindir}/dux-edit
 %{_bindir}/dedit
 %{_datadir}/applications/dev.duxlabs.edit.desktop
 %{_datadir}/metainfo/dev.duxlabs.edit.metainfo.xml
@@ -107,13 +105,13 @@ install -Dm644 completions/dux-edit.fish \
 %{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.edit.svg
 %dir %{_datadir}/bash-completion
 %dir %{_datadir}/bash-completion/completions
-%{_datadir}/bash-completion/completions/dux-edit
+%{_datadir}/bash-completion/completions/dedit
 %dir %{_datadir}/zsh
 %dir %{_datadir}/zsh/site-functions
-%{_datadir}/zsh/site-functions/_dux-edit
+%{_datadir}/zsh/site-functions/_dedit
 %dir %{_datadir}/fish
 %dir %{_datadir}/fish/vendor_completions.d
-%{_datadir}/fish/vendor_completions.d/dux-edit.fish
+%{_datadir}/fish/vendor_completions.d/dedit.fish
 
 %changelog
 * Fri Dec 04 2026 purian23 <purian23@gmail.com> - 0.2.3+git33.a1edf761-2
