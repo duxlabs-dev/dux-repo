@@ -1,14 +1,20 @@
 {
   "obs": {
     "Debian_13": {
+      "dux-qt-runtime": "6.8.2",
+      "dux-qt-runtime-git": "6.8.2",
       "quickshell": "6.8.2",
       "quickshell-git": "6.8.2"
     },
     "Debian_Testing": {
+      "dux-qt-runtime": "6.11.2",
+      "dux-qt-runtime-git": "6.11.2",
       "quickshell": "6.11.2",
       "quickshell-git": "6.11.2"
     },
     "Debian_Unstable": {
+      "dux-qt-runtime": "6.11.2",
+      "dux-qt-runtime-git": "6.11.2",
       "quickshell": "6.11.2",
       "quickshell-git": "6.11.2"
     }
