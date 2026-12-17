@@ -1,11 +1,11 @@
 %global debug_package %{nil}
 
-%global commit      5e8a38273667f8a5426a97f4038e79bbf42c9c78
-%global commits     371
+%global commit      6b272dea6a2217b99be347a0a760b76a9bef2ea4
+%global commits     373
 %global snapdate    20261217
 %global tag         2.1.3
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
-%global common_commit d1f3b35ce898ad353ce3560d904a21e71d35e820
+%global common_commit cddb8adeba11c4a37baba41ac57869d9c04ac1b5
 
 Name:               dux-calendar-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
