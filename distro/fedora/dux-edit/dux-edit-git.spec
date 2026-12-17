@@ -1,11 +1,11 @@
 %global debug_package %{nil}
 
-%global commit      f93fda89c50dc9c56c64148e15512c515a43fb9c
-%global commits     74
+%global commit      1360e2a6e055ecba88ab8bcde6fdb229e5e870ce
+%global commits     75
 %global snapdate    20261217
 %global tag         0.2.7
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
-%global common_commit 91da78d41a3177fd2eb2366a27c8ddcb9fe1e130
+%global common_commit d1f3b35ce898ad353ce3560d904a21e71d35e820
 
 Name:               dux-edit-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})

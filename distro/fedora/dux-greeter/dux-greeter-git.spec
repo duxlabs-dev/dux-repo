@@ -3,12 +3,12 @@
 
 %global debug_package %{nil}
 
-%global commit      b1877a1e59977b139574bc6f21e829ed0d154d8f
-%global commits     175
+%global commit      ef740bb83097ffda628d7d28c14cfa11ea084ab4
+%global commits     176
 %global snapdate    20261217
 %global tag         2.1.3
 # dux-qml-common submodule commit (GitHub archives ship submodules empty)
-%global common_commit 91da78d41a3177fd2eb2366a27c8ddcb9fe1e130
+%global common_commit d1f3b35ce898ad353ce3560d904a21e71d35e820
 
 %global pkg_summary DMS Greeter for greetd (git)
 
