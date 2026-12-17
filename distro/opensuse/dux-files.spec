@@ -13,7 +13,8 @@ Source2:        https://github.com/duxlabs-dev/dux-files/releases/download/v%{ve
 
 BuildRequires:  systemd-rpm-macros
 
-Requires:       (quickshell-git or quickshell)
+Requires:       (libdux-qt-runtime0 or libdux-qt-runtime0-git)
+Recommends:     libdux-qt-runtime0
 Requires:       libQt6Quick6
 Recommends:     polkit
 Recommends:     gvfs

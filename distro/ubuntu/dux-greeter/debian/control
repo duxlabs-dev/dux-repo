@@ -12,7 +12,7 @@ Package: dux-greeter
 Architecture: amd64 arm64
 Depends: ${misc:Depends},
   greetd,
-  quickshell-git | quickshell
+  libdux-qt-runtime0 | libdux-qt-runtime0-git
 Suggests: niri | hyprland | sway
 Conflicts: dux-greeter-git,
            dms-greeter-git

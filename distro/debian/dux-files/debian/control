@@ -11,7 +11,7 @@ Vcs-Git: https://github.com/duxlabs-dev/dux-files.git
 Package: dux-files
 Architecture: amd64 arm64
 Depends: ${misc:Depends},
-         quickshell-git | quickshell,
+         libdux-qt-runtime0 | libdux-qt-runtime0-git,
          libqt6quick6
 Recommends: polkitd,
             pkexec,

@@ -23,7 +23,8 @@ BuildRequires:  systemd-rpm-macros
 
 Requires:       greetd
 Requires(post): greetd
-Requires:       (quickshell-git or quickshell)
+Requires:       (libdux-qt-runtime0 or libdux-qt-runtime0-git)
+Recommends:     libdux-qt-runtime0
 Requires(pre):  /usr/sbin/useradd
 Requires(pre):  /usr/sbin/groupadd
 

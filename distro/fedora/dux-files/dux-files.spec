@@ -14,7 +14,8 @@ BuildRequires:      golang
 BuildRequires:      make
 BuildRequires:      systemd-rpm-macros
 
-Requires:          (quickshell-git or quickshell)
+Requires:          (dux-qt-runtime or dux-qt-runtime-git)
+Recommends:        dux-qt-runtime
 Requires:          qt6-qtdeclarative
 Recommends:        polkit
 Recommends:        gvfs

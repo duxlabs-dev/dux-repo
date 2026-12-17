@@ -21,7 +21,7 @@ distfiles="https://github.com/duxlabs-dev/dux-files/releases/download/v${version
 checksum=0d90a4c3e9338db1a6fecffbf86e91b9e07d545d4b7edb8cb14d757887fc6cf5
 wrksrc="dfiles-${version}"
 
-depends="quickshell qt6-declarative"
+depends="dux-qt-runtime qt6-declarative"
 
 pre_build() {
 	# go.mod needs Go 1.27, newer than Void's go; xbps-src defaults GOTOOLCHAIN to local.

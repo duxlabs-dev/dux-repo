@@ -13,7 +13,8 @@ Source0:            %{url}/releases/download/v%{version}/dankcalendar-%{version}
 BuildRequires:      golang
 BuildRequires:      systemd-rpm-macros
 
-Requires:          (quickshell-git or quickshell)
+Requires:          (dux-qt-runtime or dux-qt-runtime-git)
+Recommends:        dux-qt-runtime
 Requires:          libsecret
 Requires:          qt6-qtdeclarative
 

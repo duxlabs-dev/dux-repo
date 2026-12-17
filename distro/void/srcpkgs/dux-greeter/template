@@ -27,7 +27,7 @@ conflicts="dux-greeter-git"
 replaces="dms-greeter>=0"
 provides="dms-greeter-${version}_${revision}"
 
-depends="greetd quickshell acl-progs dbus elogind pam_rundir mesa-dri"
+depends="greetd dux-qt-runtime acl-progs dbus elogind pam_rundir mesa-dri"
 
 # Cache dir the greeter uses as $HOME (owned by greetd's _greeter user);
 # also holds the extracted embedded UI.

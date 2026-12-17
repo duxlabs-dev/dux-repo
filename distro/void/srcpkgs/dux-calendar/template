@@ -21,7 +21,7 @@ distfiles="https://github.com/duxlabs-dev/dux-calendar/releases/download/v${vers
 checksum=490daf4f86069c03000f03f2863a9e4a0bd63efb4c23ab104b39c794f053c66e
 wrksrc="dankcalendar-${version}"
 
-depends="quickshell libsecret qt6-declarative"
+depends="dux-qt-runtime libsecret qt6-declarative"
 replaces="dankcalendar>=0"
 provides="dankcalendar-${version}_${revision}"
 

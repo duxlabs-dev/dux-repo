@@ -11,7 +11,7 @@ Vcs-Git: https://github.com/duxlabs-dev/dux-calendar.git
 Package: dux-calendar
 Architecture: amd64 arm64
 Depends: ${misc:Depends},
-         quickshell-git | quickshell,
+         libdux-qt-runtime0 | libdux-qt-runtime0-git,
          libsecret-1-0,
          libqt6quick6
 Conflicts: dux-calendar-git,
