@@ -73,13 +73,13 @@ jobs:
           SELECTED: ${{ github.event.inputs.package || 'all' }}
         run: |
           # Transitional old-name metas last: xbps-src needs their targets built first.
-          ALL="dux-gop dux-search dux-calendar dux-files dux-qt-runtime dux-edit dux-icons dux-greeter-git dux-greeter dux-qt-base dgop danksearch dankcalendar dms-greeter-git dms-greeter"
+          ALL="dux-gop dux-search dux-calendar dux-files dux-qt-runtime dux-edit dux-icons dux-greeter-git dux-greeter dgop danksearch dankcalendar dms-greeter-git dms-greeter"
           case "$EVENT_NAME" in
             repository_dispatch)
               case "$DISPATCH_TYPE" in
                 greeter-git)     PACKAGES="dux-greeter-git" ;;
                 greeter-release) PACKAGES="dux-greeter" ;;
-                qt-base-release|qt-runtime-release) PACKAGES="dux-qt-runtime dux-qt-base" ;;
+                qt-base-release|qt-runtime-release) PACKAGES="dux-qt-runtime" ;;
                 suite-release)   PACKAGES="$ALL" ;;
                 *) echo "Unknown dispatch type: $DISPATCH_TYPE" >&2; exit 1 ;;
               esac
@@ -87,8 +87,6 @@ jobs:
             *)
               if [ "$SELECTED" = "all" ]; then
                 PACKAGES="$ALL"
-              elif [ "$SELECTED" = "dux-qt-runtime" ]; then
-                PACKAGES="dux-qt-runtime dux-qt-base"
               else
                 PACKAGES="$SELECTED"
               fi

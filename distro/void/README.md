@@ -24,7 +24,7 @@ standalone app. The `dms` / `dms-git` Void packages live in the
 all to `https://void.duxlabs.dev/dux-repo/current`.
 
 In `dux-repo/current` the old names (`dgop`, `danksearch`, `dankcalendar`,
-`dms-greeter`, `dms-greeter-git`, `dux-qt-base`) are transitional meta packages:
+`dms-greeter`, `dms-greeter-git`) are transitional meta packages:
 `xbps-install -Su` moves existing installs to the new names.
 
 While `LEGACY_MIRROR` is on, the same run also builds the old names as real

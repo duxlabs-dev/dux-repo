@@ -21,7 +21,6 @@ TEMPLATES=(
     "srcpkgs/dux-edit:duxlabs-dev/dux-edit"
     "srcpkgs/dux-icons:duxlabs-dev/dux-icons"
     "srcpkgs/dux-qt-runtime:duxlabs-dev/dux-qt-runtime"
-    "srcpkgs/dux-qt-base:duxlabs-dev/dux-qt-runtime"
     "srcpkgs/dgop:duxlabs-dev/dux-gop"
     "srcpkgs/danksearch:duxlabs-dev/dux-search"
     "srcpkgs/dankcalendar:duxlabs-dev/dux-calendar"
