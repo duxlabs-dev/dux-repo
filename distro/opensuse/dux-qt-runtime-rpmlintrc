@@ -1,2 +1,0 @@
-# libdux-qt-runtime0 also ships the libdux-qt-base.so.0 compat library
-addFilter("libdux-qt-runtime0.* shlib-policy-name-error")

@@ -43,6 +43,7 @@ Depends: ${shlibs:Depends},
          ${misc:Depends},
          qt6-wayland
 Recommends: qt6-svg-plugins
+Provides: libdux-qt-base0 (= ${binary:Version})
 Breaks: libdux-qt-base0 (<< ${binary:Version})
 Replaces: libdux-qt-base0 (<< ${binary:Version})
 Conflicts: libdux-qt-base0-git
@@ -51,9 +52,6 @@ Description: Quickshell QML runtime as a shared library
  a C entry point. dqr_main() runs the quickshell command line inside the
  calling process so Go and C programs can embed it. QML modules are compiled
  into the library.
- .
- Also ships libdux-qt-base.so.0, which forwards the old dqb_* entry points so
- programs built against libdux-qt-base keep working.
 
 Package: libdux-qt-runtime-dev
 Section: libdevel
@@ -62,28 +60,9 @@ Multi-Arch: same
 Depends: ${misc:Depends},
          libdux-qt-runtime0 (= ${binary:Version}),
          pkgconf
+Provides: libdux-qt-base-dev (= ${binary:Version})
 Breaks: libdux-qt-base-dev (<< ${binary:Version})
 Replaces: libdux-qt-base-dev (<< ${binary:Version})
 Description: Quickshell QML runtime as a shared library - development files
  Header and pkg-config file for linking against libdux-qt-runtime. Go consumers
  use `#cgo pkg-config: dux-qt-runtime`.
-
-Package: libdux-qt-base0
-Section: oldlibs
-Architecture: any
-Multi-Arch: same
-Depends: ${misc:Depends},
-         libdux-qt-runtime0 (= ${binary:Version})
-Description: transitional package for libdux-qt-runtime0
- libdux-qt-base0 was renamed to libdux-qt-runtime0. This empty package can be
- removed once nothing depends on it.
-
-Package: libdux-qt-base-dev
-Section: oldlibs
-Architecture: any
-Multi-Arch: same
-Depends: ${misc:Depends},
-         libdux-qt-runtime-dev (= ${binary:Version})
-Description: transitional package for libdux-qt-runtime-dev
- libdux-qt-base-dev was renamed to libdux-qt-runtime-dev. This empty package
- can be removed once nothing depends on it.

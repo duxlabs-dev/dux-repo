@@ -38,7 +38,8 @@ Vcs-Git: https://github.com/duxlabs-dev/dux-qt-runtime.git
 
 Package: libdux-qt-runtime0-git
 Provides: libdux-qt-runtime0 (= ${binary:Version}),
-          libdux-qt-base0 (= ${binary:Version})
+          libdux-qt-base0 (= ${binary:Version}),
+          libdux-qt-base0-git (= ${binary:Version})
 Conflicts: libdux-qt-runtime0
 Breaks: libdux-qt-base0 (<< ${binary:Version}),
         libdux-qt-base0-git (<< ${binary:Version})
@@ -56,12 +57,10 @@ Description: Quickshell QML runtime as a shared library (git)
  a C entry point. dqr_main() runs the quickshell command line inside the
  calling process so Go and C programs can embed it. QML modules are compiled
  into the library.
- .
- Also ships libdux-qt-base.so.0, which forwards the old dqb_* entry points so
- programs built against libdux-qt-base keep working.
 
 Package: libdux-qt-runtime-git-dev
-Provides: libdux-qt-runtime-dev (= ${binary:Version})
+Provides: libdux-qt-runtime-dev (= ${binary:Version}),
+          libdux-qt-base-git-dev (= ${binary:Version})
 Conflicts: libdux-qt-runtime-dev
 Breaks: libdux-qt-base-git-dev (<< ${binary:Version})
 Replaces: libdux-qt-runtime-dev,
@@ -75,23 +74,3 @@ Depends: ${misc:Depends},
 Description: Quickshell QML runtime as a shared library (git) - development files
  Header and pkg-config file for linking against libdux-qt-runtime. Go consumers
  use `#cgo pkg-config: dux-qt-runtime`.
-
-Package: libdux-qt-base0-git
-Section: oldlibs
-Architecture: any
-Multi-Arch: same
-Depends: ${misc:Depends},
-         libdux-qt-runtime0-git (= ${binary:Version})
-Description: transitional package for libdux-qt-runtime0-git
- libdux-qt-base0-git was renamed to libdux-qt-runtime0-git. This empty package
- can be removed once nothing depends on it.
-
-Package: libdux-qt-base-git-dev
-Section: oldlibs
-Architecture: any
-Multi-Arch: same
-Depends: ${misc:Depends},
-         libdux-qt-runtime-git-dev (= ${binary:Version})
-Description: transitional package for libdux-qt-runtime-git-dev
- libdux-qt-base-git-dev was renamed to libdux-qt-runtime-git-dev. This empty
- package can be removed once nothing depends on it.

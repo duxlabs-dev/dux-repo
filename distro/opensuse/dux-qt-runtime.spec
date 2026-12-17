@@ -64,8 +64,7 @@ Conflicts:      libdux-qt-base%{sover}-git
 %description -n %{libname}
 Quickshell QML runtime, built as libdux-qt-runtime.so. Exposes the quickshell
 command line as dqr_main() so Go and C programs can embed it. QML modules are
-compiled into the library. Also ships libdux-qt-base.so.0, which forwards the
-old dqb_* entry points so programs built against dux-qt-base keep working.
+compiled into the library.
 
 %package        devel
 Summary:        Development files for %{name}
@@ -101,7 +100,6 @@ DESTDIR=%{buildroot} cmake --install build
 %doc README.md UPSTREAM.md
 %{_libdir}/libdux-qt-runtime.so.%{sover}
 %{_libdir}/libdux-qt-runtime.so.%{sover}.*
-%{_libdir}/libdux-qt-base.so.%{sover}
 %{_datadir}/dux-qt-runtime/
 
 %files devel
