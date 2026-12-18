@@ -5,7 +5,7 @@
 
 Name:           dux-search
 Version:        2.2.1
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        %{pkg_summary}
 
 License:        MIT
@@ -112,6 +112,12 @@ EOF
 fi
 
 %changelog
+* Fri Dec 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.1-3
+- ci: COPR rebuild bump (workflow)
+
+* Fri Dec 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.1-2
+- ci: COPR rebuild bump (workflow)
+
 * Fri Dec 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.1-1
 - update to 2.2.1
 
