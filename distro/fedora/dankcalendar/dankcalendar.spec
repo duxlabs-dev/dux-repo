@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:               dankcalendar
-Version:            2.2.0
+Version:            2.2.1
 Release:            1%{?dist}
 Summary:            Calendar app for the Dux Labs desktop
 
@@ -89,6 +89,9 @@ install -Dm644 completions/dcal.fish \
 %{_datadir}/fish/vendor_completions.d/dcal.fish
 
 %changelog
+* Fri Dec 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.1-1
+- update to 2.2.1
+
 * Thu Dec 17 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.0-1
 - update to 2.2.0
 
