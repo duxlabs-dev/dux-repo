@@ -2,7 +2,7 @@
 #
 # Package 'dux-search' installs the 'dsearch' binary (built from cmd/dsearch).
 pkgname=dux-search
-version=2.2.0
+version=2.2.1
 revision=1
 build_style=go
 go_import_path="github.com/duxlabs-dev/dux-search"
@@ -13,7 +13,7 @@ maintainer="Dux Labs <DuxLabsDev@gmail.com>"
 license="MIT"
 homepage="https://duxlabs.dev/docs/dsearch/"
 distfiles="https://github.com/duxlabs-dev/dux-search/archive/refs/tags/v${version}.tar.gz"
-checksum=334040251e0f8282df57f1fd1729c9cb319feba0ba0367a504d6cc199ddadb5f
+checksum=909ae3abfc3553266735b5acc37e2f968f89b142be37c830344f72b961ef3fb3
 wrksrc="dux-search-${version}"
 replaces="danksearch>=0"
 provides="danksearch-${version}_${revision}"
