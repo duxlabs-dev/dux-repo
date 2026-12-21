@@ -16,6 +16,7 @@ body:
         - label: Hyprland
         - label: MangoWC (dwl)
         - label: Sway
+        - label: Umbriel
         - label: Other (specify below)
     validations:
       required: true
@@ -29,6 +30,9 @@ body:
         - label: Debian
         - label: Ubuntu
         - label: OpenSUSE
+        - label: Linux Mint
+        - label: aerynOS
+        - label: PikaOS
         - label: Other (specify below)
     validations:
       required: true

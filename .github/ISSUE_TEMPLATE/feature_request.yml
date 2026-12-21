@@ -35,6 +35,9 @@ body:
         - label: Ubuntu
         - label: CentOS
         - label: openSUSE
+        - label: Linux Mint
+        - label: aerynOS
+        - label: PikaOS
         - label: Other (specify below)
     validations:
       required: false
