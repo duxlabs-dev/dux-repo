@@ -19,8 +19,6 @@ on:
           - dux-greeter-bin
           - dux-icons
           - dux-search-bin
-          - dux-qt-runtime
-          - dux-qt-runtime-bin
           - dux-shell-git
           - dux-calendar-git
           - dux-edit-git
@@ -36,10 +34,6 @@ on:
         default: ''
       pkgrel:
         description: 'pkgrel to set (rebuilds; default: 1 on a new version)'
-        required: false
-        default: ''
-      qtver:
-        description: 'Qt pins for dux-qt-runtime-bin, comma separated: X for every arch, aarch64:X for one'
         required: false
         default: ''
       bump_pkgrel:
@@ -60,7 +54,7 @@ on:
     - cron: '30 */6 * * *'
   # From the satellite notify-packaging.yml workflows
   repository_dispatch:
-    types: [greeter-release, suite-release, qt-base-release, qt-runtime-release, arch-qt-rebuild]
+    types: [greeter-release, suite-release]
 
 permissions:
   contents: read
@@ -115,8 +109,6 @@ jobs:
             repository_dispatch)
               case "$DISPATCH_TYPE" in
                 greeter-release) PACKAGES="dux-greeter-bin" ;;
-                qt-base-release|qt-runtime-release) PACKAGES="dux-qt-runtime dux-qt-runtime-bin" ;;
-                arch-qt-rebuild) PACKAGES="dux-qt-runtime dux-qt-runtime-bin" ;;
                 suite-release)   PACKAGES=$(distro/scripts/aur/aur-update.sh --list-release | tr '\n' ' ') ;;
                 *) echo "Unknown dispatch type: $DISPATCH_TYPE" >&2; exit 1 ;;
               esac
@@ -139,12 +131,10 @@ jobs:
         env:
           PACKAGES: ${{ steps.plan.outputs.packages }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # workflow_dispatch inputs, or the arch-qt-rebuild client_payload
           VERSION: ${{ github.event.inputs.version }}
           PKGREL: ${{ github.event.inputs.pkgrel }}
-          QTVER: ${{ github.event.inputs.qtver || github.event.client_payload.qtver }}
-          BUMP_PKGREL: ${{ github.event.inputs.bump_pkgrel || github.event.client_payload.bump_pkgrel }}
-          MESSAGE: ${{ github.event.inputs.message || github.event.client_payload.message }}
+          BUMP_PKGREL: ${{ github.event.inputs.bump_pkgrel }}
+          MESSAGE: ${{ github.event.inputs.message }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
         run: |
           ARGS=()
@@ -155,13 +145,8 @@ jobs:
           [ "$DRY_RUN" != true ] || ARGS+=(--dry-run)
           FAILED=()
           for pkg in $PACKAGES; do
-            PKG_ARGS=("${ARGS[@]}")
-            # only the -bin package carries _qtver pins
-            if [ -n "$QTVER" ] && [ "$pkg" = dux-qt-runtime-bin ]; then
-              for q in ${QTVER//,/ }; do PKG_ARGS+=("--qtver=$q"); done
-            fi
             QUOTED_ARGS=""
-            [ ${#PKG_ARGS[@]} -eq 0 ] || QUOTED_ARGS=$(printf "'%s' " "${PKG_ARGS[@]}")
+            [ ${#ARGS[@]} -eq 0 ] || QUOTED_ARGS=$(printf "'%s' " "${ARGS[@]}")
             echo "::group::$pkg"
             if su builder -c "cd '$GITHUB_WORKSPACE' && GITHUB_TOKEN='$GITHUB_TOKEN' AUR_RETRIES='$AUR_RETRIES' distro/scripts/aur/aur-update.sh '$pkg' $QUOTED_ARGS"; then
               echo "- $pkg: ok" >> "$GITHUB_STEP_SUMMARY"
