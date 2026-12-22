@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
-# Update one AUR package: bump pkgver/pkgrel/_qtver, refresh checksums and .SRCINFO, push.
-# Usage: aur-update.sh <package> [--version=X] [--pkgrel=N|--bump-pkgrel] [--qtver=[ARCH:]X]... [--message=TEXT] [--dry-run]
+# Update one AUR package: bump pkgver/pkgrel, refresh checksums and .SRCINFO, push.
+# Usage: aur-update.sh <package> [--version=X] [--pkgrel=N|--bump-pkgrel] [--message=TEXT] [--dry-run]
 #   release packages track the latest GitHub release when --version is absent
 #   git packages only take --pkgrel (their pkgver() runs at build time)
-#   --qtver=X pins every _qtver* line, --qtver=aarch64:X only _qtver_aarch64; repeatable
 #   --bump-pkgrel adds one to the current pkgrel (rebuilds)
 # Env: AUR_GIT_BASE (ssh://aur@aur.archlinux.org), AUR_RETRIES (8), GITHUB_TOKEN
 set -euo pipefail
@@ -27,8 +26,6 @@ PACKAGES=(
     "dux-greeter-bin:duxlabs-dev/dux-greeter:release"
     "dux-icons:duxlabs-dev/dux-icons:release"
     "dux-search-bin:duxlabs-dev/dux-search:release"
-    "dux-qt-runtime:duxlabs-dev/dux-qt-runtime:release"
-    "dux-qt-runtime-bin:duxlabs-dev/dux-qt-runtime:release"
     "dux-shell-git:duxlabs-dev/dux-shell:git"
     "dux-calendar-git:duxlabs-dev/dux-calendar:git"
     "dux-edit-git:duxlabs-dev/dux-edit:git"
@@ -55,7 +52,6 @@ PACKAGE=""
 VERSION=""
 PKGREL=""
 BUMP_PKGREL=false
-QTVERS=()
 MESSAGE=""
 DRY_RUN=false
 for arg in "$@"; do
@@ -63,7 +59,6 @@ for arg in "$@"; do
     --version=*) VERSION="${arg#*=}"; VERSION="${VERSION#v}" ;;
     --pkgrel=*) PKGREL="${arg#*=}" ;;
     --bump-pkgrel) BUMP_PKGREL=true ;;
-    --qtver=*) QTVERS+=("${arg#*=}") ;;
     --message=*) MESSAGE="${arg#*=}" ;;
     --dry-run) DRY_RUN=true ;;
     --list) list_packages all; exit 0 ;;
@@ -128,8 +123,7 @@ git config user.email "$COMMIT_AUTHOR_EMAIL"
 
 CURRENT_VERSION=$(sed -nE 's/^pkgver=([^ ]+).*/\1/p' PKGBUILD | head -1)
 CURRENT_PKGREL=$(sed -nE 's/^pkgrel=([0-9]+).*/\1/p' PKGBUILD | head -1)
-CURRENT_QTVER=$(sed -nE 's/^_qtver(_[a-z0-9_]+)?=([^ ]+).*/\1=\2/p' PKGBUILD | tr '\n' ' ')
-info "Current: $PACKAGE $CURRENT_VERSION-$CURRENT_PKGREL${CURRENT_QTVER:+ (qt $CURRENT_QTVER)}"
+info "Current: $PACKAGE $CURRENT_VERSION-$CURRENT_PKGREL"
 
 NEW_VERSION="$CURRENT_VERSION"
 if [[ "$KIND" == release ]]; then
@@ -148,22 +142,6 @@ fi
 
 VERSION_CHANGED=false
 [[ "$NEW_VERSION" == "$CURRENT_VERSION" ]] || VERSION_CHANGED=true
-QTVER_CHANGED=false
-QTVER_SUMMARY=""
-declare -A QTVER_FOR=()
-for spec in "${QTVERS[@]}"; do
-    [[ -n "$CURRENT_QTVER" ]] || fail "$PACKAGE has no _qtver to pin"
-    pattern='^_qtver(_[a-z0-9_]+)?='
-    value="$spec"
-    if [[ "$spec" == *:* ]]; then
-        pattern="^_qtver_${spec%%:*}="
-        value="${spec#*:}"
-        grep -qE "$pattern" PKGBUILD || fail "$PACKAGE has no ${pattern#^}"
-    fi
-    QTVER_FOR[$pattern]="$value"
-    grep -E "$pattern" PKGBUILD | grep -qv "=$value\$" && QTVER_CHANGED=true
-    QTVER_SUMMARY+="${QTVER_SUMMARY:+, }${spec}"
-done
 
 NEW_PKGREL="$CURRENT_PKGREL"
 if [[ -n "$PKGREL" ]]; then
@@ -172,11 +150,9 @@ elif [[ "$BUMP_PKGREL" == true ]]; then
     NEW_PKGREL=$((CURRENT_PKGREL + 1))
 elif [[ "$VERSION_CHANGED" == true ]]; then
     NEW_PKGREL=1
-elif [[ "$QTVER_CHANGED" == true ]]; then
-    NEW_PKGREL=$((CURRENT_PKGREL + 1))
 fi
 
-if [[ "$VERSION_CHANGED" == false && "$QTVER_CHANGED" == false && "$NEW_PKGREL" == "$CURRENT_PKGREL" ]]; then
+if [[ "$VERSION_CHANGED" == false && "$NEW_PKGREL" == "$CURRENT_PKGREL" ]]; then
     info "$PACKAGE is up to date ($CURRENT_VERSION-$CURRENT_PKGREL)"
     echo "updated=false" >>"$GITHUB_OUTPUT"
     exit 0
@@ -184,11 +160,8 @@ fi
 
 sed -i -E "s/^pkgver=.*/pkgver=$NEW_VERSION/" PKGBUILD
 sed -i -E "s/^pkgrel=.*/pkgrel=$NEW_PKGREL/" PKGBUILD
-for pattern in "${!QTVER_FOR[@]}"; do
-    sed -i -E "s/($pattern).*/\1${QTVER_FOR[$pattern]}/" PKGBUILD
-done
 
-if [[ "$VERSION_CHANGED" == true || "$QTVER_CHANGED" == true ]]; then
+if [[ "$VERSION_CHANGED" == true ]]; then
     info "Refreshing checksums"
     retry "updpkgsums" updpkgsums
 fi
@@ -197,8 +170,6 @@ makepkg --printsrcinfo >.SRCINFO
 if [[ -z "$MESSAGE" ]]; then
     if [[ "$VERSION_CHANGED" == true ]]; then
         MESSAGE="update to $NEW_VERSION"
-    elif [[ "$QTVER_CHANGED" == true ]]; then
-        MESSAGE="rebuild for qt $QTVER_SUMMARY"
     else
         MESSAGE="bump pkgrel to $NEW_PKGREL"
     fi
