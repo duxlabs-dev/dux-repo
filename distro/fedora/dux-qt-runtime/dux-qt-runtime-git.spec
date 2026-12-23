@@ -1,8 +1,8 @@
 # dux-qt-runtime git snapshots (Fedora/Copr). Conflicts with stable dux-qt-runtime; packages that need the runtime accept either one.
 # %%global commit/commits/snapdate/tag are rewritten by copr-update.sh; tag is one patch above the latest stable release.
 
-%global commit      cdb9026a7c4f657d0bef255dc22f2e0beb0a7a56
-%global commits     1056
+%global commit      7f84b7edb82296416b17c19f1424f9a76d33e4a9
+%global commits     1057
 %global snapdate    20261223
 %global tag         0.4.90
 
@@ -104,6 +104,9 @@ use `#cgo pkg-config: dux-qt-runtime`.
 %{_libdir}/pkgconfig/dux-qt-runtime.pc
 
 %changelog
+* Wed Dec 23 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.90^1057.git7f84b7e-1
+- update to 0.4.90^1057.git7f84b7e
+
 * Wed Dec 23 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.90^1056.gitcdb9026-1
 - update to 0.4.90^1056.gitcdb9026
 
