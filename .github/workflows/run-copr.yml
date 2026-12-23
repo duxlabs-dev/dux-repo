@@ -37,6 +37,7 @@ on:
           - quickshell-git
           - dux-qt-runtime
           - dux-qt-runtime-git
+          - dux-qt-runtime-el10
           - qt6ct-kde
           - xwayland-satellite
           - xwayland-satellite-git

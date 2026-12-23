@@ -352,6 +352,17 @@ if [[ -n "$LATEST_VERSION" ]]; then
     else
         echo "   ✓ Already up to date"
     fi
+
+    # The EL 10 release build tracks the same version
+    EL10_SPEC="dux-qt-runtime/dux-qt-runtime-el10.spec"
+    EL10_VERSION=$(grep -oP '^Version:\s+\K[0-9.]+' "$EL10_SPEC" || echo "unknown")
+    if version_is_newer "$LATEST_VERSION" "$EL10_VERSION"; then
+        echo "   ✨ Update available (el10): $EL10_VERSION → $LATEST_VERSION"
+        sed -i "s/^Version:\s\+.*/Version:        $LATEST_VERSION/" "$EL10_SPEC"
+        reset_release "$EL10_SPEC" "$LATEST_VERSION"
+        UPDATED=$((UPDATED + 1))
+        UPDATED_PACKAGES+=("dux-qt-runtime-el10: $EL10_VERSION → $LATEST_VERSION")
+    fi
 else
     echo "   ⚠ Could not fetch latest version (no release tag yet?)"
 fi
@@ -1246,6 +1257,7 @@ if [[ -n "${COPR_REBUILD_COUNT:-}" || -n "${COPR_REBUILD_PACKAGE:-}" ]]; then
         distro/fedora/quickshell/quickshell-git.spec
         distro/fedora/dux-qt-runtime/dux-qt-runtime.spec
         distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec
+        distro/fedora/dux-qt-runtime/dux-qt-runtime-el10.spec
         distro/fedora/dux-gop/dux-gop.spec
         distro/fedora/matugen/matugen.spec
         distro/fedora/ghostty/ghostty.spec
@@ -1270,6 +1282,7 @@ if [[ -n "${COPR_REBUILD_COUNT:-}" || -n "${COPR_REBUILD_PACKAGE:-}" ]]; then
         quickshell-git) _copr_bump_spec_release distro/fedora/quickshell/quickshell-git.spec ;;
         dux-qt-runtime) _copr_bump_spec_release distro/fedora/dux-qt-runtime/dux-qt-runtime.spec ;;
         dux-qt-runtime-git) _copr_bump_spec_release distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec ;;
+        dux-qt-runtime-el10) _copr_bump_spec_release distro/fedora/dux-qt-runtime/dux-qt-runtime-el10.spec ;;
         dux-gop) _copr_bump_spec_release distro/fedora/dux-gop/dux-gop.spec ;;
         matugen) _copr_bump_spec_release distro/fedora/matugen/matugen.spec ;;
         ghostty) _copr_bump_spec_release distro/fedora/ghostty/ghostty.spec ;;

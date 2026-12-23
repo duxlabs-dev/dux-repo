@@ -20,7 +20,7 @@ fi
 # Chroots a package must never build in: Fedora ships these itself, or EL 10 libraries are too old
 chroot_denylist() {
     case "$1" in
-        greetd|gtk4-layer-shell|cava|alacritty|xwayland-satellite) echo "fedora-*" ;;
+        greetd|gtk4-layer-shell|cava|alacritty|xwayland-satellite|dux-qt-runtime-el10) echo "fedora-*" ;;
         # 1.4 needs GTK >= 4.18 and libadwaita >= 1.7; EL 10 has 4.16 / 1.6
         ghostty) echo "epel-*,centos-stream-*" ;;
     esac
@@ -67,7 +67,7 @@ declare -A LEGACY_NAME=(
 )
 LEGACY_OWNER=avengemedia
 # 2.2-era packages with no legacy twin, and the git snapshots that need dux-qt-runtime: the legacy owner never gets them
-DUXLABS_ONLY=(dux-qt-runtime dux-qt-runtime-git dux-files-git dux-edit dux-edit-git dux-icons dankcalendar-git dms-greeter-git)
+DUXLABS_ONLY=(dux-qt-runtime dux-qt-runtime-git dux-qt-runtime-el10 dux-files-git dux-edit dux-edit-git dux-icons dankcalendar-git dms-greeter-git)
 
 duxlabs_only() {
     local name="$1" p
@@ -155,6 +155,7 @@ BUILD_QUICKSHELL=false
 BUILD_QUICKSHELL_GIT=false
 BUILD_DUX_QT_RUNTIME=false
 BUILD_DUX_QT_RUNTIME_GIT=false
+BUILD_DUX_QT_RUNTIME_EL10=false
 BUILD_DUX_GOP=false
 BUILD_DGOP=false
 BUILD_MATUGEN=false
@@ -191,6 +192,7 @@ if [[ "${FORCE_PACKAGE:-}" == "all" ]]; then
     BUILD_QUICKSHELL_GIT=true
     BUILD_DUX_QT_RUNTIME=true
     BUILD_DUX_QT_RUNTIME_GIT=true
+    BUILD_DUX_QT_RUNTIME_EL10=true
     BUILD_DUX_GOP=true
     BUILD_DGOP=true
     BUILD_MATUGEN=true
@@ -236,6 +238,10 @@ fi
 
 if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec"; then
     BUILD_DUX_QT_RUNTIME_GIT=true
+fi
+
+if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime-el10.spec"; then
+    BUILD_DUX_QT_RUNTIME_EL10=true
 fi
 
 if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-gop/dux-gop.spec"; then
@@ -364,6 +370,7 @@ if [[ -z "$CHANGED_FILES" ]]; then
     echo "$UNCOMMITTED" | grep -q "distro/fedora/quickshell/quickshell-git.spec" && BUILD_QUICKSHELL_GIT=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime.spec" && BUILD_DUX_QT_RUNTIME=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec" && BUILD_DUX_QT_RUNTIME_GIT=true
+    echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-qt-runtime/dux-qt-runtime-el10.spec" && BUILD_DUX_QT_RUNTIME_EL10=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-gop/dux-gop.spec" && BUILD_DUX_GOP=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/matugen/matugen.spec" && BUILD_MATUGEN=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/ghostty/ghostty.spec" && BUILD_GHOSTTY=true
@@ -414,6 +421,10 @@ fi
 
 if [[ "$BUILD_DUX_QT_RUNTIME_GIT" == true ]] || [[ "$FORCE_PACKAGE" == "dux-qt-runtime-git" ]]; then
     trigger_build "dux-qt-runtime-git" "distro/fedora/dux-qt-runtime/dux-qt-runtime-git.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
+fi
+
+if [[ "$BUILD_DUX_QT_RUNTIME_EL10" == true ]] || [[ "$FORCE_PACKAGE" == "dux-qt-runtime-el10" ]]; then
+    trigger_build "dux-qt-runtime-el10" "distro/fedora/dux-qt-runtime/dux-qt-runtime-el10.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
 fi
 
 if [[ "$BUILD_DUX_GOP" == true ]] || [[ "$FORCE_PACKAGE" == "dux-gop" ]]; then
