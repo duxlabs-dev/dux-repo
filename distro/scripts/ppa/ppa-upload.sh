@@ -502,12 +502,13 @@ get_latest_tag() {
             return
         fi
     fi
-    TEMP_REPO=$(mktemp -d "$TEMP_BASE/ppa_tag_XXXXXX")
-    if git clone --depth=1 --quiet "https://github.com/$repo.git" "$TEMP_REPO" 2>/dev/null; then
-        LATEST_TAG=$(cd "$TEMP_REPO" && git describe --tags --abbrev=0 2>/dev/null | sed 's/^v//' || echo "")
-        rm -rf "$TEMP_REPO"
-        echo "$LATEST_TAG"
-    fi
+    # Not API rate limited; highest plain version tag, same filter as fetch-version.sh
+    git ls-remote --tags --refs "https://github.com/$repo.git" 2>/dev/null \
+        | sed 's|.*refs/tags/||' \
+        | grep -E '^v?[0-9]+(\.[0-9]+)*$' \
+        | sed 's/^v//' \
+        | sort -V \
+        | tail -n1 || true
 }
 
 IS_GIT_PACKAGE=false
@@ -1063,6 +1064,10 @@ elif [ -n "$GIT_REPO" ] && [ "${SKIP_VERSION_UPDATE:-false}" != "true" ]; then
         else
             info "Version already at latest tag: $LATEST_TAG"
         fi
+    elif [ "${SKIP_VERSION_UPDATE:-false}" != "true" ] && { [ -n "${GITHUB_ACTIONS:-}" ] || [ -n "${CI:-}" ]; }; then
+        # The committed changelog lags the PPA, so its version is never right to publish from CI
+        error "Could not determine latest tag for $GIT_REPO"
+        exit 1
     elif [ -n "${REBUILD_RELEASE:-}" ] && [ "${SKIP_VERSION_UPDATE:-false}" != "true" ]; then
         # Upstream tag lookup failed (e.g. repo rename) but operator passed an explicit rebuild number
         CURRENT_VERSION=$(dpkg-parsechangelog -S Version 2>/dev/null || echo "")

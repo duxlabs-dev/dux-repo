@@ -194,6 +194,7 @@ jobs:
 
       - name: Upload target
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TARGET: ${{ matrix.target }}
           PPA_OWNER: ${{ matrix.owner }}
           PPA_NAME: ${{ matrix.ppa }}
