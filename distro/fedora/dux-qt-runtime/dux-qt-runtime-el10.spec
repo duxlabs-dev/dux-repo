@@ -3,7 +3,7 @@
 %global qt_next     6.11
 
 Name:           dux-qt-runtime-el10
-Version:        0.4.92
+Version:        0.4.93
 Release:        1%{?dist}
 Summary:        Quickshell QML runtime as a shared library with a C entry point (EL 10 releases)
 
@@ -86,6 +86,9 @@ rm %{buildroot}%{_libdir}/libdux-qt-runtime.so %{buildroot}%{_libdir}/pkgconfig/
 %{_datadir}/dux-qt-runtime/
 
 %changelog
+* Wed Dec 30 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.93-1
+- update to 0.4.93
+
 * Tue Dec 29 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 0.4.92-1
 - update to 0.4.92
 
