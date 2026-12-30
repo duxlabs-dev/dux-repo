@@ -3,7 +3,7 @@
 # Standalone Dux Labs file manager; installs the 'dfiles' binary with the
 # Quickshell UI embedded (-tags withshell).
 pkgname=dux-files
-version=2.2.1
+version=2.2.2
 revision=1
 build_style=go
 build_wrksrc="core"
@@ -18,7 +18,7 @@ homepage="https://github.com/duxlabs-dev/dux-files"
 changelog="https://github.com/duxlabs-dev/dux-files/releases"
 # Release tarball ships the dank-qml-common submodule and vendored Go modules
 distfiles="https://github.com/duxlabs-dev/dux-files/releases/download/v${version}/dfiles-${version}.tar.gz"
-checksum=f57113cb4b66f1acc6dd985a0887ca128c33f62a01f5f48c9d67bbf559475cd5
+checksum=02bbb6e1e5067ad15336798b52a1e14c3a4e58135a7a8c75626e8a11b040b215
 wrksrc="dfiles-${version}"
 
 depends="dux-qt-runtime qt6-declarative"
