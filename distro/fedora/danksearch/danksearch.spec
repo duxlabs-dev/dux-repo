@@ -4,7 +4,7 @@
 %global pkg_summary Blazingly fast and efficient file system search tool
 
 Name:           danksearch
-Version:        2.2.1
+Version:        2.2.2
 Release:        1%{?dist}
 Summary:        %{pkg_summary}
 
@@ -109,6 +109,9 @@ EOF
 fi
 
 %changelog
+* Wed Dec 30 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.2-1
+- update to 2.2.2
+
 * Fri Dec 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.1-1
 - update to 2.2.1
 

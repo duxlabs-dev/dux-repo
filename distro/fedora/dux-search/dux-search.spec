@@ -4,8 +4,8 @@
 %global pkg_summary Blazingly fast and efficient file system search tool
 
 Name:           dux-search
-Version:        2.2.1
-Release:        3%{?dist}
+Version:        2.2.2
+Release:        1%{?dist}
 Summary:        %{pkg_summary}
 
 License:        MIT
@@ -112,6 +112,9 @@ EOF
 fi
 
 %changelog
+* Wed Dec 30 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.2-1
+- update to 2.2.2
+
 * Fri Dec 18 2026 github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com> - 2.2.1-3
 - ci: COPR rebuild bump (workflow)
 
