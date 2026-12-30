@@ -2,7 +2,7 @@
 #
 # Package 'danksearch' installs the 'dsearch' binary (built from cmd/dsearch).
 pkgname=danksearch
-version=2.2.1
+version=2.2.2
 revision=1
 build_style=go
 go_import_path="github.com/duxlabs-dev/dux-search"
@@ -13,7 +13,7 @@ maintainer="AvengeMedia <AvengeMedia.US@gmail.com>"
 license="MIT"
 homepage="https://duxlabs.dev/docs/dsearch/"
 distfiles="https://github.com/duxlabs-dev/dux-search/archive/refs/tags/v${version}.tar.gz"
-checksum=909ae3abfc3553266735b5acc37e2f968f89b142be37c830344f72b961ef3fb3
+checksum=8061f284075979545897e20938a359ad75ff5cac3c6805ed5eea2cd6c670ae22
 wrksrc="dux-search-${version}"
 
 post_install() {

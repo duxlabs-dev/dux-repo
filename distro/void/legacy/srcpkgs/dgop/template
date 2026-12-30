@@ -2,7 +2,7 @@
 #
 # Stateless system and process monitoring tool with a top-like TUI, CLI, and REST API.
 pkgname=dgop
-version=2.2.1
+version=2.2.2
 revision=1
 build_style=go
 go_import_path="github.com/duxlabs-dev/dux-gop"
@@ -13,7 +13,7 @@ maintainer="AvengeMedia <AvengeMedia.US@gmail.com>"
 license="MIT"
 homepage="https://github.com/duxlabs-dev/dux-gop"
 distfiles="https://github.com/duxlabs-dev/dux-gop/archive/refs/tags/v${version}.tar.gz"
-checksum=d21cf48a3e62925347d8d98932f9570f29622bd30703d7baedeb85a5a03bb695
+checksum=57f44e929468b1509fdf2bf4a98b5864136397ddf067fae68c1214db975dea5a
 wrksrc="dux-gop-${version}"
 
 post_install() {
