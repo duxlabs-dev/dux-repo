@@ -253,6 +253,12 @@ fi
 GREETD_CONFIG="/etc/greetd/config.toml"
 CONFIG_STATUS="Not modified (already configured)"
 
+# Sync before 2.2.2 could leave this file owned by the user who ran it
+if [ -f "$GREETD_CONFIG" ] && [ ! -L "$GREETD_CONFIG" ] && [ ! -O "$GREETD_CONFIG" ]; then
+    chown root:root "$GREETD_CONFIG" || true
+    chmod 644 "$GREETD_CONFIG" || true
+fi
+
 COMPOSITOR=""
 for candidate in niri Hyprland sway; do
     if command -v "$candidate" >/dev/null 2>&1; then

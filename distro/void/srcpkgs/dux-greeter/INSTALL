@@ -1,0 +1,11 @@
+config="etc/greetd/config.toml"
+
+case "$ACTION" in
+post)
+	# Sync before 2.2.2 could leave this file owned by the user who ran it
+	if [ -f "$config" ] && [ ! -L "$config" ] && [ ! -O "$config" ]; then
+		chown root:root "$config" || true
+		chmod 644 "$config" || true
+	fi
+	;;
+esac
