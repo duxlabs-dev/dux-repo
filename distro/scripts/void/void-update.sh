@@ -20,6 +20,7 @@ TEMPLATES=(
     "srcpkgs/dux-files:duxlabs-dev/dux-files"
     "srcpkgs/dux-edit:duxlabs-dev/dux-edit"
     "srcpkgs/dux-icons:duxlabs-dev/dux-icons"
+    "srcpkgs/dux-music:duxlabs-dev/dux-music"
     "srcpkgs/dux-qt-runtime:duxlabs-dev/dux-qt-runtime"
     "srcpkgs/dgop:duxlabs-dev/dux-gop"
     "srcpkgs/danksearch:duxlabs-dev/dux-search"

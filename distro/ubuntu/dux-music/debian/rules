@@ -1,0 +1,48 @@
+#!/usr/bin/make -f
+
+DEB_HOST_ARCH := $(shell dpkg-architecture -qDEB_HOST_ARCH)
+
+# Prebuilt usr/ trees from the release: binary, desktop entry, metainfo, icon and licenses
+# Both ship in the source package; ppa-upload.sh downloads them (Launchpad has no network)
+ifeq ($(DEB_HOST_ARCH),amd64)
+    TREE_FILE := $(wildcard dmusic-*-x86_64.tar.gz)
+else ifeq ($(DEB_HOST_ARCH),arm64)
+    TREE_FILE := $(wildcard dmusic-*-aarch64.tar.gz)
+else
+    $(error Unsupported architecture: $(DEB_HOST_ARCH))
+endif
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	test -f "$(TREE_FILE)" || (echo "ERROR: prebuilt tarball for $(DEB_HOST_ARCH) not found!" && exit 1)
+	mkdir -p tree completions
+	tar -C tree -xzf $(TREE_FILE)
+	tree/usr/bin/dmusic completion bash > completions/dmusic
+	tree/usr/bin/dmusic completion zsh > completions/_dmusic
+	tree/usr/bin/dmusic completion fish > completions/dmusic.fish
+
+override_dh_auto_install:
+	install -Dm755 tree/usr/bin/dmusic debian/dux-music/usr/bin/dmusic
+	install -Dm644 tree/usr/share/applications/dev.duxlabs.music.desktop \
+		debian/dux-music/usr/share/applications/dev.duxlabs.music.desktop
+	install -Dm644 tree/usr/share/icons/hicolor/scalable/apps/dev.duxlabs.music.svg \
+		debian/dux-music/usr/share/icons/hicolor/scalable/apps/dev.duxlabs.music.svg
+	install -Dm644 tree/usr/share/metainfo/dev.duxlabs.music.metainfo.xml \
+		debian/dux-music/usr/share/metainfo/dev.duxlabs.music.metainfo.xml
+	install -Dm644 tree/usr/share/licenses/dux-music/THIRD_PARTY_LICENSES \
+		debian/dux-music/usr/share/doc/dux-music/THIRD_PARTY_LICENSES
+	install -Dm644 completions/dmusic \
+		debian/dux-music/usr/share/bash-completion/completions/dmusic
+	install -Dm644 completions/_dmusic \
+		debian/dux-music/usr/share/zsh/site-functions/_dmusic
+	install -Dm644 completions/dmusic.fish \
+		debian/dux-music/usr/share/fish/vendor_completions.d/dmusic.fish
+
+override_dh_auto_test:
+	# Skip tests for binary release packages
+
+override_dh_auto_clean:
+	rm -rf tree completions
+	dh_auto_clean

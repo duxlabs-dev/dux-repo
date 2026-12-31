@@ -1,0 +1,45 @@
+#!/usr/bin/make -f
+
+export GOCACHE = $(CURDIR)/.cache/go-build
+export GOPATH = $(CURDIR)/.go
+export HOME = $(CURDIR)
+export GOTOOLCHAIN = local
+export GOFLAGS = -buildmode=pie -trimpath -mod=vendor
+
+DEB_VERSION := $(shell dpkg-parsechangelog -S Version)
+UPSTREAM_VERSION := $(shell echo $(DEB_VERSION) | sed 's/\.db[0-9]*$$//' | sed 's/ppa[0-9]*$$//')
+COMMIT_HASH := $(shell echo $(UPSTREAM_VERSION) | sed -n 's/.*\.\([a-f0-9]\{7,8\}\)$$/\1/p')
+
+DEB_HOST_ARCH := $(shell dpkg-architecture -qDEB_HOST_ARCH)
+GO_HOST_ARCH := $(if $(filter arm64,$(DEB_HOST_ARCH)),arm64,amd64)
+export PATH := $(CURDIR)/.go-toolchain/$(GO_HOST_ARCH)/go/bin:$(PATH)
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	# Embeds the UI, builds the binary and collects the bundled licenses.
+	$(MAKE) build QTRUNTIME=0 VERSION="$(UPSTREAM_VERSION)" COMMIT="$(COMMIT_HASH)"
+	mkdir -p completions
+	core/bin/dmusic completion bash > completions/dmusic
+	core/bin/dmusic completion zsh > completions/_dmusic
+	core/bin/dmusic completion fish > completions/dmusic.fish
+
+override_dh_auto_install:
+	$(MAKE) install QTRUNTIME=0 PREFIX=/usr \
+		DESTDIR=$(CURDIR)/debian/dux-music-git \
+		LICENSE_DIR=/usr/share/doc/dux-music-git
+	# debian/copyright already carries it
+	rm debian/dux-music-git/usr/share/doc/dux-music-git/LICENSE
+	install -Dm644 completions/dmusic \
+		debian/dux-music-git/usr/share/bash-completion/completions/dmusic
+	install -Dm644 completions/_dmusic \
+		debian/dux-music-git/usr/share/zsh/site-functions/_dmusic
+	install -Dm644 completions/dmusic.fish \
+		debian/dux-music-git/usr/share/fish/vendor_completions.d/dmusic.fish
+
+override_dh_auto_test:
+	# Skip tests for git snapshot packaging
+
+override_dh_auto_clean:
+	rm -rf completions .cache .go core/bin core/internal/shellembed/dist

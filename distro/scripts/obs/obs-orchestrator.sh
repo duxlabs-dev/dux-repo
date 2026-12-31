@@ -197,6 +197,12 @@ build_package() {
         obs_version=$(echo "$json_output" | jq -r '.[0].obs_version // empty' 2>/dev/null)
         version=$(echo "$json_output" | jq -r '.[0].upstream_version // empty' 2>/dev/null)
 
+        if [[ "$(echo "$json_output" | jq -r '.[0].reason // empty' 2>/dev/null)" == "awaiting_release" ]]; then
+            log_info "$pkg has no release to build yet, skipping"
+            rm -f "$check_output"
+            return 0
+        fi
+
         if [[ -z "$version" && -n "$obs_version" ]]; then
             version=$(strip_db_suffixes "$obs_version")
             log_warn "Upstream version unavailable; using OBS base for rebuild: $version"

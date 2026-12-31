@@ -18,12 +18,15 @@ on:
           - dux-files-bin
           - dux-greeter-bin
           - dux-icons
+          - dux-music
+          - dux-music-bin
           - dux-search-bin
           - dux-shell-git
           - dux-calendar-git
           - dux-edit-git
           - dux-files-git
           - dux-greeter-git
+          - dux-music-git
           - dux-search-git
           - dux-gop-git
           - dux-qt-runtime-git

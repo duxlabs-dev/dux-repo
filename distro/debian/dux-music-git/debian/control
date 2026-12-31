@@ -1,0 +1,45 @@
+Source: dux-music-git
+Section: sound
+Priority: optional
+Maintainer: Dux Labs <DuxLabsDev@gmail.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://github.com/duxlabs-dev/dux-music
+Vcs-Browser: https://github.com/duxlabs-dev/dux-music
+Vcs-Git: https://github.com/duxlabs-dev/dux-music.git
+
+Package: dux-music-git
+Architecture: any
+Depends: ${misc:Depends},
+         libdux-qt-runtime0-git | libdux-qt-runtime0,
+         libqt6quick6,
+         qml6-module-qt-labs-folderlistmodel,
+         qml6-module-qtcore,
+         qml6-module-qtqml,
+         qml6-module-qtqml-models,
+         qml6-module-qtquick,
+         qml6-module-qtquick-controls,
+         qml6-module-qtquick-effects,
+         qml6-module-qtquick-layouts,
+         qml6-module-qtquick-shapes,
+         qml6-module-qtquick-templates,
+         qml6-module-qtquick-window
+Recommends: mpv,
+            ffmpeg,
+            qt6-image-formats-plugins,
+            xdg-utils
+Suggests: yt-dlp,
+          pipewire-bin,
+          wireplumber,
+          gnome-keyring,
+          fonts-noto-cjk
+Conflicts: dux-music
+Replaces: dux-music
+Provides: dmusic
+Description: Music player for local files, music servers and YouTube Music (git)
+ Dux Music plays local files and streams from Navidrome, Subsonic, Jellyfin
+ and YouTube Music in one library, with synced lyrics, offline copies, gapless
+ playback, an equalizer and scrobbling. A Go daemon does the playback, through
+ mpv when it is installed, and carries its own QML UI, run on dux-qt-runtime.
+ .
+ This is the git development package built from upstream master.

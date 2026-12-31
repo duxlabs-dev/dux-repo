@@ -43,7 +43,7 @@ if [[ $# -lt 1 ]]; then
     echo ""
     echo "Available packages:"
     echo "  cli11, quickshell, quickshell-git, dux-qt-runtime, dux-qt-runtime-git, dux-calendar, dux-calendar-git, dux-files, dux-files-git,"
-    echo "  dux-edit, dux-edit-git, dux-greeter, dux-greeter-git, dux-icons,"
+    echo "  dux-edit, dux-edit-git, dux-music, dux-music-git, dux-greeter, dux-greeter-git, dux-icons,"
     echo "  dux-gop, matugen, ghostty, dux-search, material-symbols-fonts, qt6ct-kde,"
     echo "  greetd, gtk4-layer-shell, cava, alacritty, xwayland-satellite, dux-qt-runtime-el10 (EL10 only)"
     exit 1
@@ -61,7 +61,7 @@ declare -A LEGACY_NAME=(
 )
 if [[ "$COPR_OWNER" == "avengemedia" ]]; then
     case "$PACKAGE" in
-        dux-qt-runtime|dux-qt-runtime-git|dux-qt-runtime-el10|dux-files-git|dux-edit|dux-edit-git|dux-icons|dux-calendar-git|dux-greeter-git|dankcalendar-git|dms-greeter-git)
+        dux-qt-runtime|dux-qt-runtime-git|dux-qt-runtime-el10|dux-files-git|dux-edit|dux-edit-git|dux-music|dux-music-git|dux-icons|dux-calendar-git|dux-greeter-git|dankcalendar-git|dms-greeter-git)
             error "$PACKAGE is not published to the legacy $COPR_OWNER project"
             exit 1
             ;;
@@ -93,6 +93,8 @@ elif [[ "$PACKAGE" == "dux-files-git" ]]; then
     SPEC_FILE="$REPO_ROOT/distro/fedora/dux-files/dux-files-git.spec"
 elif [[ "$PACKAGE" == "dux-edit-git" ]]; then
     SPEC_FILE="$REPO_ROOT/distro/fedora/dux-edit/dux-edit-git.spec"
+elif [[ "$PACKAGE" == "dux-music-git" ]]; then
+    SPEC_FILE="$REPO_ROOT/distro/fedora/dux-music/dux-music-git.spec"
 elif [[ "$PACKAGE" == "dux-greeter-git" ]]; then
     SPEC_FILE="$REPO_ROOT/distro/fedora/dux-greeter/dux-greeter-git.spec"
 elif [[ "$PACKAGE" == "dankcalendar-git" ]]; then

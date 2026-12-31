@@ -249,6 +249,12 @@ EOF
             log_info "  dux-edit-git OBS base ahead of stable tag (${_de_base_prev} → ${base_version})"
         fi
 
+        if [[ "$package" == "dux-music-git" && -n "$base_version" ]]; then
+            local _dm_base_prev="$base_version"
+            base_version=$(bump_patch_triplet "$base_version")
+            log_info "  dux-music-git OBS base ahead of stable tag (${_dm_base_prev} → ${base_version})"
+        fi
+
         # Build git version string (without .db suffix - only add that when building)
         upstream_version="${base_version}+git${commit_count}.${upstream_commit}"
         log_info "  Upstream version: $upstream_version"
@@ -378,6 +384,23 @@ EOF
 
                 log_info "  Latest release: $upstream_version"
             fi
+        fi
+
+        # Older releases can't be built with this packaging
+        local newer_than=$(echo "$config" | yq eval '.upstream.newer_than // ""' -)
+        if [[ -n "$newer_than" && "$(printf '%s\n' "$upstream_version" "$newer_than" | sort -V | tail -1)" == "$newer_than" ]]; then
+            log_info "$package: waiting for a release newer than $newer_than → SKIPPED"
+            UPDATE_RESULTS+=("$(cat <<EOF
+{
+  "package": "$package",
+  "needs_update": false,
+  "reason": "awaiting_release",
+  "upstream_version": null,
+  "obs_version": null
+}
+EOF
+            )")
+            return 0
         fi
 
         # Don't add .db suffix yet - only add it when building/uploading

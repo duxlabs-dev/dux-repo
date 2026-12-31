@@ -110,7 +110,8 @@ packages:
 
 - `vendor_deps: true` — vendor Go/Rust dependencies into the source tarball (OBS builds are offline)
 - `bundle_go_toolchain: true` — download go.dev tarballs (version from upstream `core/go.mod`) into `.go-toolchain/{amd64,arm64}/go`; `debian/rules` and the spec put `.go-toolchain/<arch>/go/bin` on `PATH`
-- `binary_release: true` — download prebuilt `<pkg>-linux-{amd64,arm64}.gz` release assets instead of building (`binary_template` overrides the name)
+- `binary_release: true` — download prebuilt `<pkg>-linux-{amd64,arm64}.gz` release assets instead of building (`binary_template` overrides the name; `{arch}` is amd64/arm64, `{machine}` x86_64/aarch64)
+- `upstream.newer_than: "X"` — skip a stable package until upstream releases a version above X
 - `debian_epoch: N` — emit `N:` in `debian/changelog` versions (packages that already carry an epoch, e.g. dux-greeter)
 
 **openSUSE Release:** OBS replaces the spec `Release:` with `<CI_CNT>.<B_CNT>`, which restarts at 1 for a new package and for each new Version. A spec may set `Release: N.<CI_CNT>.<B_CNT>` to sort above a renamed predecessor; `obs-build-opensuse.sh` keeps that line.
@@ -133,8 +134,8 @@ Same source, incremented `.db` suffix. Use for packaging fixes, dependency updat
 
 ## Packages
 
-**Stable:** dux-calendar, dux-edit, dux-files, dux-gop, dux-greeter, dux-icons, dux-qt-runtime, dux-search, ghostty, matugen, niri (Debian), quickshell, xwayland-satellite
-**Git:** dux-calendar-git, dux-edit-git, dux-files-git, dux-greeter-git, dux-qt-runtime-git, niri-git, quickshell-git, xwayland-satellite-git
+**Stable:** dux-calendar, dux-edit, dux-files, dux-gop, dux-greeter, dux-icons, dux-music, dux-qt-runtime, dux-search, ghostty, matugen, niri (Debian), quickshell, xwayland-satellite
+**Git:** dux-calendar-git, dux-edit-git, dux-files-git, dux-greeter-git, dux-music-git, dux-qt-runtime-git, niri-git, quickshell-git, xwayland-satellite-git
 **Snapshot (stable):** quickshell (stable) uses [snapshots.yaml](../../snapshots.yaml) to track the upstream commit until a newer release than `base_version` appears.
 
 ## Testing

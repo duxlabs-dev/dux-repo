@@ -61,6 +61,8 @@ PACKAGES=(
     "dux-files-git:duxlabs-dev/dux-files:git"
     "dux-edit:duxlabs-dev/dux-edit:release"
     "dux-edit-git:duxlabs-dev/dux-edit:git"
+    "dux-music:duxlabs-dev/dux-music:release"
+    "dux-music-git:duxlabs-dev/dux-music:git"
     "dux-icons:duxlabs-dev/dux-icons:release"
     "dux-gop:duxlabs-dev/dux-gop:release"
     "dux-qt-runtime:duxlabs-dev/dux-qt-runtime:release"

@@ -24,6 +24,7 @@ on:
           - dux-greeter
           - dux-greeter-git
           - dux-icons
+          - dux-music
         default: 'all'
       force_rebuild:
         description: 'Force rebuilding packages even if they already exist in the repository'
@@ -73,7 +74,7 @@ jobs:
           SELECTED: ${{ github.event.inputs.package || 'all' }}
         run: |
           # Transitional old-name metas last: xbps-src needs their targets built first.
-          ALL="dux-gop dux-search dux-calendar dux-files dux-qt-runtime dux-edit dux-icons dux-greeter-git dux-greeter dgop danksearch dankcalendar dms-greeter-git dms-greeter"
+          ALL="dux-gop dux-search dux-calendar dux-files dux-qt-runtime dux-edit dux-icons dux-music dux-greeter-git dux-greeter dgop danksearch dankcalendar dms-greeter-git dms-greeter"
           case "$EVENT_NAME" in
             repository_dispatch)
               case "$DISPATCH_TYPE" in
@@ -232,6 +233,11 @@ jobs:
             ver=$(grep -E '^version=' "$VOID_PACKAGES_DIR/srcpkgs/$pkg/template" | cut -d= -f2 | tr -d '"') &&
             rev=$(grep -E '^revision=' "$VOID_PACKAGES_DIR/srcpkgs/$pkg/template" | cut -d= -f2 | tr -d '"') &&
             file="${pkg}-${ver}_${rev}.x86_64.xbps" || return 1
+            # A zero checksum marks a template with no packaged upstream release yet.
+            if grep -qE '^checksum=0{64}$' "$VOID_PACKAGES_DIR/srcpkgs/$pkg/template"; then
+              echo "⏭️ $pkg has no packaged release yet, skipping build."
+              return 0
+            fi
             if [ -f "$REPOSITORY_DIR/current/$file" ] && [ "$FORCE_REBUILD" != "true" ]; then
               echo "✅ $file already exists, skipping build."
               return 0

@@ -50,6 +50,8 @@ All channels build for **x86_64** and **aarch64** (openSUSE Slowroll is x86_64 o
 - **dux-files-git** - Dux Files built from upstream master
 - **dux-edit** - Text and document editor with tabs, crash recovery, syntax highlighting and Markdown preview (`dedit`)
 - **dux-edit-git** - Dux Edit built from upstream master
+- **dux-music** - Music player for local files, Subsonic and Jellyfin servers and YouTube Music (`dmusic`)
+- **dux-music-git** - Dux Music built from upstream master
 - **dux-gop** - System package manager integration tool (`dgop`)
 - **dux-greeter** / **dux-greeter-git** - greetd greeter (`dms-greeter`)
 - **dux-icons** - Icon theme generator that recolors app, folder and file type icons from your Material colors (`dux-icons`)
@@ -59,7 +61,7 @@ All channels build for **x86_64** and **aarch64** (openSUSE Slowroll is x86_64 o
 
 > **📖 Full installation guide**: [duxlabs.dev/docs/dms/installation](https://duxlabs.dev/docs/dms/installation)
 
-Adding dux-repo and a DMS channel is enough: installing `dms` (or `dms-git`) pulls in its dependencies. Add any of the apps above with the same package manager, e.g. `dux-files dux-edit dux-calendar dux-greeter ghostty`.
+Adding dux-repo and a DMS channel is enough: installing `dms` (or `dms-git`) pulls in its dependencies. Add any of the apps above with the same package manager, e.g. `dux-files dux-edit dux-music dux-calendar dux-greeter ghostty`.
 
 <details>
 <summary><b>Fedora 43+ (Copr)</b></summary>
@@ -138,7 +140,7 @@ On the first sync `xbps-install` shows the repository signing key and asks you t
 ```bash
 sudo pacman -S dux-shell          # DMS stable, from Arch extra
 # or the nightly build and apps from the AUR, e.g. with paru:
-paru -S dux-shell-git dux-files-bin dux-edit-bin dux-calendar-bin
+paru -S dux-shell-git dux-files-bin dux-edit-bin dux-music-bin dux-calendar-bin
 ```
 
 </details>

@@ -404,8 +404,10 @@ if is_binary_release "$PACKAGE"; then
     
     if [[ -n "$BINARY_TEMPLATE" ]]; then
         AMD64_BINARY="${BINARY_TEMPLATE//\{arch\}/amd64}"
+        AMD64_BINARY="${AMD64_BINARY//\{machine\}/x86_64}"
         AMD64_BINARY="${AMD64_BINARY//\{version\}/$BASE_VERSION}"
         ARM64_BINARY="${BINARY_TEMPLATE//\{arch\}/arm64}"
+        ARM64_BINARY="${ARM64_BINARY//\{machine\}/aarch64}"
         ARM64_BINARY="${ARM64_BINARY//\{version\}/$BASE_VERSION}"
     else
         AMD64_BINARY="${PACKAGE}-linux-amd64.gz"

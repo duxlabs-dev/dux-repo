@@ -20,6 +20,8 @@ on:
           - dux-greeter
           - dux-greeter-git
           - dux-icons
+          - dux-music
+          - dux-music-git
           - dux-search
           - ghostty
           - matugen

@@ -30,6 +30,8 @@ PACKAGES=(
     "dux-files-git:duxlabs-dev/dux-files:git"
     "dux-edit:duxlabs-dev/dux-edit:release"
     "dux-edit-git:duxlabs-dev/dux-edit:git"
+    "dux-music:duxlabs-dev/dux-music:release"
+    "dux-music-git:duxlabs-dev/dux-music:git"
     "dux-icons:duxlabs-dev/dux-icons:release"
     "dux-search:duxlabs-dev/dux-search:release"
     "dux-gop:duxlabs-dev/dux-gop:release"
@@ -54,6 +56,13 @@ declare -A OLD_NAME=(
 # Release assets that must exist before a stable upload is planned ("<package>:<asset with {version}>").
 RELEASE_REQUIRED_ASSETS=(
     "dux-greeter:dank-greeter-{version}.tar.gz"
+    "dux-music:dmusic-{version}-x86_64.tar.gz"
+    "dux-music:dmusic-{version}-aarch64.tar.gz"
+)
+
+# Releases up to and including this version predate our packaging ("<package>:<version>").
+RELEASES_NOT_PACKAGED=(
+    "dux-music:0.1.1"
 )
 
 while [[ $# -gt 0 ]]; do
@@ -154,6 +163,20 @@ release_assets_available() {
     return 0
 }
 
+# True when the release is too old for our packaging.
+release_predates_packaging() {
+    local package="$1"
+    local version="$2"
+    local entry last
+
+    for entry in "${RELEASES_NOT_PACKAGED[@]}"; do
+        [[ "${entry%%:*}" == "$package" ]] || continue
+        last="${entry#*:}"
+        [[ "$(printf '%s\n' "$version" "$last" | sort -V | tail -1)" == "$last" ]] && return 0
+    done
+    return 1
+}
+
 ppa_suffix() {
     local version="$1"
     if [[ "$version" =~ ppa([0-9]+)$ ]]; then
@@ -240,7 +263,7 @@ include_package() {
 TARGETS=()
 
 # 2.2-era packages with no legacy twin, and git snapshots that need dux-qt-runtime; the legacy owner never gets them
-DUXLABS_ONLY=(dux-qt-runtime dux-qt-runtime-git dux-files-git dux-edit dux-edit-git dux-icons dux-calendar-git dux-greeter-git)
+DUXLABS_ONLY=(dux-qt-runtime dux-qt-runtime-git dux-files-git dux-edit dux-edit-git dux-music dux-music-git dux-icons dux-calendar-git dux-greeter-git)
 
 duxlabs_only() {
     local name="$1" p
@@ -278,6 +301,10 @@ for pkg_info in "${PACKAGES[@]}"; do
             expected_base="$(expected_release_base "$package" "$repo" "$series")"
             if [[ -z "$expected_base" ]]; then
                 echo "${package}/${series}: no upstream release, skipping" >&2
+                continue
+            fi
+            if release_predates_packaging "$package" "$expected_base"; then
+                echo "${package}/${series}: release ${expected_base} predates the packaging, skipping" >&2
                 continue
             fi
             expected_label="$expected_base"

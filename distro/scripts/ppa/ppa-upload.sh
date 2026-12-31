@@ -67,7 +67,7 @@ fi
 TEMP_DIR=$(mktemp -d "$TEMP_BASE/ppa_build_XXXXXX")
 trap "rm -rf $TEMP_DIR" EXIT
 
-AVAILABLE_PACKAGES=(cpptrace dux-search dux-gop ghostty matugen niri niri-git quickshell quickshell-git dux-qt-runtime dux-qt-runtime-git xwayland-satellite xwayland-satellite-git dux-calendar dux-calendar-git dux-files dux-files-git dux-edit dux-edit-git dux-greeter dux-greeter-git dux-icons)
+AVAILABLE_PACKAGES=(cpptrace dux-search dux-gop ghostty matugen niri niri-git quickshell quickshell-git dux-qt-runtime dux-qt-runtime-git xwayland-satellite xwayland-satellite-git dux-calendar dux-calendar-git dux-files dux-files-git dux-edit dux-edit-git dux-music dux-music-git dux-greeter dux-greeter-git dux-icons)
 declare -A RENAMED_TO=(
     [danksearch]=dux-search
     [dgop]=dux-gop
@@ -222,7 +222,7 @@ done
 
 # 2.2-era packages with no legacy twin, and git snapshots that need dux-qt-runtime; the legacy owner never gets them
 case "$PACKAGE" in
-    dux-qt-runtime|dux-qt-runtime-git|dux-files-git|dux-edit|dux-edit-git|dux-icons|dux-calendar-git|dux-greeter-git|dankcalendar-git|dms-greeter-git)
+    dux-qt-runtime|dux-qt-runtime-git|dux-files-git|dux-edit|dux-edit-git|dux-music|dux-music-git|dux-icons|dux-calendar-git|dux-greeter-git|dankcalendar-git|dms-greeter-git)
         if [[ "$PPA_OWNER" == "avengemedia" ]]; then
             info "$PACKAGE is not published to ppa:${PPA_OWNER}, nothing to do"
             exit 0
@@ -597,6 +597,15 @@ case "$PACKAGE_KIND" in
         GIT_REPO="duxlabs-dev/dux-edit"
         SOURCE_DIR="dux-edit"
         ;;
+    dux-music)
+        # dux-music uses pre-built binary releases
+        GIT_REPO="duxlabs-dev/dux-music"
+        ;;
+    dux-music-git)
+        IS_GIT_PACKAGE=true
+        GIT_REPO="duxlabs-dev/dux-music"
+        SOURCE_DIR="dux-music"
+        ;;
     dux-greeter)
         GIT_REPO="duxlabs-dev/dux-greeter"
         NO_LINTIAN="true"
@@ -773,6 +782,12 @@ if [ "$IS_GIT_PACKAGE" = true ] && [ -n "$GIT_REPO" ]; then
             UPSTREAM_VERSION="$(bump_patch_triplet "$UPSTREAM_VERSION")"
             info "dux-edit-git Debian base ahead of stable tag (${_DE_PRE} → ${UPSTREAM_VERSION})"
         fi
+
+        if [ "$PACKAGE_NAME" = "dux-music-git" ]; then
+            _DM_PRE="$UPSTREAM_VERSION"
+            UPSTREAM_VERSION="$(bump_patch_triplet "$UPSTREAM_VERSION")"
+            info "dux-music-git Debian base ahead of stable tag (${_DM_PRE} → ${UPSTREAM_VERSION})"
+        fi
         
         info "Updating changelog with git commit info..."
         BASE_VERSION="${DEB_EPOCH}${UPSTREAM_VERSION}+git${GIT_COMMIT_COUNT}.${GIT_COMMIT_HASH}"
@@ -830,7 +845,7 @@ if [ "$IS_GIT_PACKAGE" = true ] && [ -n "$GIT_REPO" ]; then
         success "Changelog written back to $PACKAGE_DIR/debian/changelog"
         
         rm -rf "$SOURCE_DIR"
-        if [ "$PACKAGE_KIND" = "dux-calendar-git" ] || [ "$PACKAGE_KIND" = "dux-files-git" ] || [ "$PACKAGE_KIND" = "dux-edit-git" ] || [ "$PACKAGE_KIND" = "dux-qt-runtime-git" ]; then
+        if [ "$PACKAGE_KIND" = "dux-calendar-git" ] || [ "$PACKAGE_KIND" = "dux-files-git" ] || [ "$PACKAGE_KIND" = "dux-edit-git" ] || [ "$PACKAGE_KIND" = "dux-music-git" ] || [ "$PACKAGE_KIND" = "dux-qt-runtime-git" ]; then
             # Native rules expect the upstream tree at package root (same as OBS)
             cp -a "$TEMP_CLONE"/. "$BUILD_DIR/"
             rm -rf "$BUILD_DIR/.git"
@@ -880,7 +895,7 @@ if [ "$IS_GIT_PACKAGE" = true ] && [ -n "$GIT_REPO" ]; then
             fi
         fi
 
-        if [ "$PACKAGE_KIND" = "dux-calendar-git" ] || [ "$PACKAGE_KIND" = "dux-files-git" ] || [ "$PACKAGE_KIND" = "dux-edit-git" ] || [ "$PACKAGE_KIND" = "dux-greeter-git" ]; then
+        if [ "$PACKAGE_KIND" = "dux-calendar-git" ] || [ "$PACKAGE_KIND" = "dux-files-git" ] || [ "$PACKAGE_KIND" = "dux-edit-git" ] || [ "$PACKAGE_KIND" = "dux-music-git" ] || [ "$PACKAGE_KIND" = "dux-greeter-git" ]; then
             if [ -f "$SOURCE_DIR/core/go.mod" ]; then
                 info "Vendoring Go dependencies (Launchpad has no internet access)..."
                 cd "$SOURCE_DIR/core"
@@ -1294,6 +1309,29 @@ case "$PACKAGE_KIND" in
             rm -f dedit-src.tar.gz
             success "Assets extracted"
         fi
+        ;;
+    dux-music)
+        info "Downloading pre-built trees for dux-music..."
+        VERSION=$(dpkg-parsechangelog -S Version | sed 's/-[^-]*$//' | sed 's/ppa[0-9]*$//')
+        RELEASE_URL="https://github.com/duxlabs-dev/dux-music/releases/download/v${VERSION}"
+
+        # Each holds the binary, desktop, metainfo and icon files and the licenses
+        for arch in x86_64 aarch64; do
+            TREE_TGZ="dmusic-${VERSION}-${arch}.tar.gz"
+            if [ ! -f "$TREE_TGZ" ]; then
+                info "Downloading ${TREE_TGZ}..."
+                if ! wget -O "$TREE_TGZ" "${RELEASE_URL}/${TREE_TGZ}"; then
+                    error "Failed to download ${TREE_TGZ}"
+                    exit 1
+                fi
+            fi
+            # Releases up to 0.1.1 still have the old app id
+            if ! tar -tzf "$TREE_TGZ" usr/share/applications/dev.duxlabs.music.desktop >/dev/null; then
+                error "${TREE_TGZ} has no dev.duxlabs.music.desktop; dux-music ${VERSION} can't be packaged"
+                exit 1
+            fi
+            success "${arch} tree downloaded"
+        done
         ;;
     dux-greeter)
         info "Downloading vendored release tarball for dux-greeter..."

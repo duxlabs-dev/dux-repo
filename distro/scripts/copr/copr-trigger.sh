@@ -67,7 +67,7 @@ declare -A LEGACY_NAME=(
 )
 LEGACY_OWNER=avengemedia
 # 2.2-era packages with no legacy twin, and the git snapshots that need dux-qt-runtime: the legacy owner never gets them
-DUXLABS_ONLY=(dux-qt-runtime dux-qt-runtime-git dux-qt-runtime-el10 dux-files-git dux-edit dux-edit-git dux-icons dankcalendar-git dms-greeter-git)
+DUXLABS_ONLY=(dux-qt-runtime dux-qt-runtime-git dux-qt-runtime-el10 dux-files-git dux-edit dux-edit-git dux-music dux-music-git dux-icons dankcalendar-git dms-greeter-git)
 
 duxlabs_only() {
     local name="$1" p
@@ -171,6 +171,8 @@ BUILD_DUX_FILES=false
 BUILD_DUX_FILES_GIT=false
 BUILD_DUX_EDIT=false
 BUILD_DUX_EDIT_GIT=false
+BUILD_DUX_MUSIC=false
+BUILD_DUX_MUSIC_GIT=false
 BUILD_DUX_GREETER=false
 BUILD_DUX_GREETER_GIT=false
 BUILD_DUX_ICONS=false
@@ -208,6 +210,8 @@ if [[ "${FORCE_PACKAGE:-}" == "all" ]]; then
     BUILD_DUX_FILES_GIT=true
     BUILD_DUX_EDIT=true
     BUILD_DUX_EDIT_GIT=true
+    BUILD_DUX_MUSIC=true
+    BUILD_DUX_MUSIC_GIT=true
     BUILD_DUX_GREETER=true
     BUILD_DUX_GREETER_GIT=true
     BUILD_DUX_ICONS=true
@@ -308,6 +312,15 @@ if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-edit/dux-edit-git.spec"; t
     BUILD_DUX_EDIT_GIT=true
 fi
 
+if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-music/dux-music.spec"; then
+    BUILD_DUX_MUSIC=true
+fi
+
+# Not the stable build too: it waits for a release newer than 0.1.1
+if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-music/dux-music-git.spec"; then
+    BUILD_DUX_MUSIC_GIT=true
+fi
+
 if echo "$CHANGED_FILES" | grep -q "distro/fedora/dux-greeter/dux-greeter.spec"; then
     BUILD_DUX_GREETER=true
 fi
@@ -382,6 +395,8 @@ if [[ -z "$CHANGED_FILES" ]]; then
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-files/dux-files-git.spec" && BUILD_DUX_FILES_GIT=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-edit/dux-edit.spec" && BUILD_DUX_EDIT=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-edit/dux-edit-git.spec" && BUILD_DUX_EDIT_GIT=true
+    echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-music/dux-music.spec" && BUILD_DUX_MUSIC=true
+    echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-music/dux-music-git.spec" && BUILD_DUX_MUSIC_GIT=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-greeter/dux-greeter.spec" && BUILD_DUX_GREETER=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-greeter/dux-greeter-git.spec" && BUILD_DUX_GREETER_GIT=true
     echo "$UNCOMMITTED" | grep -q "distro/fedora/dux-icons/dux-icons.spec" && BUILD_DUX_ICONS=true
@@ -493,6 +508,22 @@ fi
 
 if [[ "$BUILD_DUX_EDIT_GIT" == true ]] || [[ "$FORCE_PACKAGE" == "dux-edit-git" ]]; then
     trigger_build "dux-edit-git" "distro/fedora/dux-edit/dux-edit-git.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
+fi
+
+# Same, and releases up to 0.1.1 have the old app id: wait for a newer one
+if [[ "$BUILD_DUX_MUSIC" == true ]] || [[ "$FORCE_PACKAGE" == "dux-music" ]]; then
+    DUX_MUSIC_VERSION=$(grep -oP '^Version:\s+\K[0-9.]+' distro/fedora/dux-music/dux-music.spec || echo "")
+    if [[ "$(printf '%s\n' "$DUX_MUSIC_VERSION" 0.1.1 | sort -V | tail -1)" != 0.1.1 ]] && curl -sfIL -o /dev/null \
+        "https://github.com/duxlabs-dev/dux-music/releases/download/v${DUX_MUSIC_VERSION}/dux-music-${DUX_MUSIC_VERSION}.tar.gz"; then
+        trigger_build "dux-music" "distro/fedora/dux-music/dux-music.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
+    else
+        echo "⏭️  Skipping dux-music: no upstream release tarball for v${DUX_MUSIC_VERSION:-?} newer than 0.1.1 yet"
+        BUILDS_SKIPPED=$((BUILDS_SKIPPED + 1))
+    fi
+fi
+
+if [[ "$BUILD_DUX_MUSIC_GIT" == true ]] || [[ "$FORCE_PACKAGE" == "dux-music-git" ]]; then
+    trigger_build "dux-music-git" "distro/fedora/dux-music/dux-music-git.spec" && BUILDS_TRIGGERED=$((BUILDS_TRIGGERED + 1))
 fi
 
 if [[ "$BUILD_DUX_GREETER" == true ]] || [[ "$FORCE_PACKAGE" == "dux-greeter" ]]; then

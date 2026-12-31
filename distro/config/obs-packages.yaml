@@ -177,6 +177,25 @@ packages:
       directory_name: "dux-edit-{version}"
       compression: gz
 
+  dux-music:
+    owners: [duxlabs]
+    type: stable
+    upstream:
+      repo: duxlabs-dev/dux-music
+      source_type: github_release
+      # Releases up to 0.1.1 have the old app id
+      newer_than: "0.1.1"
+    distros:
+      - debian
+      - opensuse
+    build:
+      language: go
+      binary_release: true
+      binary_template: "dmusic-{version}-{machine}.tar.gz"
+    tarball:
+      directory_name: "dux-music-{version}"
+      compression: gz
+
   dux-greeter:
     owners: [duxlabs]
     replaces: dms-greeter
@@ -455,6 +474,26 @@ packages:
       directory_name: "dux-edit"
       compression: gz
 
+  dux-music-git:
+    owners: [duxlabs]
+    type: git
+    upstream:
+      repo: duxlabs-dev/dux-music
+      branch: master
+    base_version:
+      from_stable: dux-music
+    distros:
+      - debian
+      - opensuse
+    build:
+      language: go
+      go_version: "1.27"
+      vendor_deps: true
+      bundle_go_toolchain: true
+    tarball:
+      directory_name: "dux-music"
+      compression: gz
+
   dux-greeter-git:
     owners: [duxlabs]
     replaces: dms-greeter-git
@@ -690,6 +729,7 @@ groups:
     - dux-calendar
     - dux-files
     - dux-edit
+    - dux-music
     - dux-icons
     - dux-greeter
     - dux-gop
@@ -710,6 +750,7 @@ groups:
     - dux-calendar-git
     - dux-files-git
     - dux-edit-git
+    - dux-music-git
     - dux-greeter-git
 
   all:
@@ -717,6 +758,7 @@ groups:
     - dux-calendar
     - dux-files
     - dux-edit
+    - dux-music
     - dux-icons
     - dux-greeter
     - dux-gop
@@ -735,6 +777,7 @@ groups:
     - dux-calendar-git
     - dux-files-git
     - dux-edit-git
+    - dux-music-git
     - dux-greeter-git
 
   debian-only:
@@ -759,10 +802,12 @@ groups:
     - dux-calendar
     - dux-files
     - dux-edit
+    - dux-music
     - dux-gop
     - dux-calendar-git
     - dux-files-git
     - dux-edit-git
+    - dux-music-git
     - dux-greeter
     - dux-greeter-git
 
@@ -779,5 +824,6 @@ groups:
     - dux-calendar
     - dux-files
     - dux-edit
+    - dux-music
     - dux-greeter
     - dux-gop
