@@ -4,7 +4,7 @@
 # Quickshell UI embedded (-tags withshell).
 # The zero checksum means no packaged release yet; void-update.sh fills it in.
 pkgname=dux-music
-version=0.1.1
+version=0.2.0
 revision=1
 build_style=go
 build_wrksrc="core"
@@ -19,7 +19,7 @@ homepage="https://github.com/duxlabs-dev/dux-music"
 changelog="https://github.com/duxlabs-dev/dux-music/releases"
 # Release tarball ships the submodules and vendored Go modules
 distfiles="https://github.com/duxlabs-dev/dux-music/releases/download/v${version}/dux-music-${version}.tar.gz"
-checksum=0000000000000000000000000000000000000000000000000000000000000000
+checksum=9d9e8abb9f81d1538923e6a11d9766a11344b2af9bbf34bf12c4c38b0708ffc0
 
 depends="dux-qt-runtime qt6-declarative"
 
