@@ -126,14 +126,8 @@ install -Dm644 completions/dfiles.fish \
 %dir %{_datadir}/icons/hicolor/scalable
 %dir %{_datadir}/icons/hicolor/scalable/apps
 %{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.files.svg
-%dir %{_datadir}/bash-completion
-%dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/dfiles
-%dir %{_datadir}/zsh
-%dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_dfiles
-%dir %{_datadir}/fish
-%dir %{_datadir}/fish/vendor_completions.d
 %{_datadir}/fish/vendor_completions.d/dfiles.fish
 
 %changelog

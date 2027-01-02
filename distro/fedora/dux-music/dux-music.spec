@@ -73,14 +73,8 @@ install -Dm644 completions/dmusic.fish \
 %{_datadir}/applications/dev.duxlabs.music.desktop
 %{_datadir}/metainfo/dev.duxlabs.music.metainfo.xml
 %{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.music.svg
-%dir %{_datadir}/bash-completion
-%dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/dmusic
-%dir %{_datadir}/zsh
-%dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_dmusic
-%dir %{_datadir}/fish
-%dir %{_datadir}/fish/vendor_completions.d
 %{_datadir}/fish/vendor_completions.d/dmusic.fish
 
 %changelog

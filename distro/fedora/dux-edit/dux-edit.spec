@@ -88,14 +88,8 @@ install -Dm644 completions/dedit.fish \
 %dir %{_datadir}/icons/hicolor/scalable
 %dir %{_datadir}/icons/hicolor/scalable/apps
 %{_datadir}/icons/hicolor/scalable/apps/dev.duxlabs.edit.svg
-%dir %{_datadir}/bash-completion
-%dir %{_datadir}/bash-completion/completions
 %{_datadir}/bash-completion/completions/dedit
-%dir %{_datadir}/zsh
-%dir %{_datadir}/zsh/site-functions
 %{_datadir}/zsh/site-functions/_dedit
-%dir %{_datadir}/fish
-%dir %{_datadir}/fish/vendor_completions.d
 %{_datadir}/fish/vendor_completions.d/dedit.fish
 
 %changelog
