@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
-%global commit      ca9954ad994c58d414dcc2e59a15de1ade9de106
-%global commits     577
+%global commit      95a282fd43d552beecb566bede53650ae9448796
+%global commits     580
 %global snapdate    20270101
 %global tag         0.2.1
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
