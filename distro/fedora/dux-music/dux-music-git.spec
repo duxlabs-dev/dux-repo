@@ -1,11 +1,11 @@
 %global debug_package %{nil}
 
-%global commit      95a282fd43d552beecb566bede53650ae9448796
-%global commits     580
-%global snapdate    20270101
+%global commit      46f4dd7b9ddf8c33bb489dce245a051949a348e4
+%global commits     581
+%global snapdate    20270102
 %global tag         0.2.1
 # dux-qml-common submodule commit for %%{commit} (GitHub archives ship submodules empty)
-%global common_commit ea26fe53eb3ab0d1ceb3b72c9bc12fe4b528cacc
+%global common_commit 26db7894ae66e3a2be2492e430eb8b7edd2dbd07
 
 Name:               dux-music-git
 Version:            %{tag}+git%{commits}.%(c=%{commit}; echo ${c:0:8})
